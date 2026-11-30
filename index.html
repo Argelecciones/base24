@@ -220,11 +220,11 @@ async function datosSheet(camId){
   const ids=[...new Set(leg.map(l=>l.filtro))].sort();
   return {titulo:cam.nombre_camara,total:parseInt(cam.total_bancas)||0,renov:cam.renovacion,leg,filtros:ids.map(i=>[i,nombreDistrito(i)]),filtroTodos:'Todos los distritos',colDist:'Distrito'};
 }
-async function datosApi(tipo){
+const API_EXCLUIR=['HCDN3242']; async function datosApi(tipo){
   const r=await fetch(tipo==='dip'?'data/diputados.json':'data/senadores.json');if(!r.ok)throw new Error('ArgentinaDatos '+r.status);
   const raw=await r.json();let leg;
   if(tipo==='dip'){
-    leg=raw.filter(d=>{const fin=toD(d.periodoMandato&&d.periodoMandato.fin),ce=toD(d.ceseFecha);return (!fin||fin>=hoy)&&!(ce&&ce<hoy)}).map(d=>{
+    leg=raw.filter(d=>{const fin=toD(d.periodoMandato&&d.periodoMandato.fin),ce=toD(d.ceseFecha);return (!fin||fin>=hoy)&&!(ce&&ce<hoy)&&d.juramentoFecha&&!API_EXCLUIR.includes(d.id)}).filter((d,i,a)=>{const ini=x=>(x.periodoBloque&&x.periodoBloque.inicio)||'';return !a.some(o=>o!==d&&o.id===d.id&&ini(o)>ini(d))}).map(d=>{
       const bn=(d.bloque||'').trim()||'Sin bloque';const mand=`${yr(d.periodoMandato&&d.periodoMandato.inicio)}–${yr(d.periodoMandato&&d.periodoMandato.fin)}`;
       return {display:`${d.apellido}, ${d.nombre}`,sort:d.apellido+' '+d.nombre,bloqueId:norm(bn),bloqueNombre:bn,color:colorBloque(bn),filtro:d.provincia,filtroNombre:d.provincia,mand,cargo:'',lineas:[`${d.provincia} · Mandato ${mand}`]};
     });
