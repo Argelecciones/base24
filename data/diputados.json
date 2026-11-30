@@ -1,23 +1,23 @@
 [
   {
     "apellido": "Matzkin",
+    "banca": 246,
     "bloque": "La Libertad Avanza",
     "ceseFecha": "2029-12-09T00:00:00-03:00",
-    "foto": "https://api.argentinadatos.com/static/diputados/diputados/HCDN-GEN-matzkin|martin|lapampa-2026.png",
+    "foto": "https://pub-4c226c54890240cca628798756d01e0d.r2.dev/congreso/fotos/matzkin-martin.png?v=385f0dae",
     "genero": "",
     "id": "HCDN-GEN-matzkin|martin|lapampa-2026",
-    "juramentoFecha": "2026-06-24T00:00:00Z",
-    "nombre": "Martín",
+    "juramentoFecha": "",
+    "nombre": "Martin",
     "periodoBloque": {
       "fin": "2029-12-09T00:00:00-03:00",
-      "inicio": "2026-12-10T00:00:00-03:00"
+      "inicio": "2026-06-24T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2026-01-01T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2026-06-24T00:00:00-03:00"
     },
-    "provincia": "La Pampa",
-    "banca": 246
+    "provincia": "La Pampa"
   },
   {
     "apellido": "Granados",
@@ -106,8 +106,8 @@
       "inicio": "2024-08-07T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -1413,8 +1413,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Entre Rios"
   },
@@ -1509,8 +1509,8 @@
       "inicio": "2026-02-12T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2026-02-12T00:00:00-03:00"
     },
     "provincia": "Cordoba"
   },
@@ -1813,15 +1813,15 @@
     "foto": "https://api.argentinadatos.com/static/diputados/diputados/HCDN0732.png",
     "genero": "F",
     "id": "HCDN0732",
-    "juramentoFecha": "2025-12-03T00:00:00Z",
+    "juramentoFecha": "",
     "nombre": "Maria Graciela",
     "periodoBloque": {
       "fin": "2029-12-09T00:00:00-03:00",
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Formosa"
   },
@@ -2202,8 +2202,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -2434,7 +2434,7 @@
     "foto": "https://api.argentinadatos.com/static/diputados/diputados/HCDN0841.png",
     "genero": "M",
     "id": "HCDN0841",
-    "juramentoFecha": "2025-12-03T00:00:00Z",
+    "juramentoFecha": "",
     "meta": {
       "comisiones": [
         {
@@ -2475,8 +2475,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -3058,7 +3058,7 @@
     "foto": "https://api.argentinadatos.com/static/diputados/diputados/HCDN0885.png",
     "genero": "F",
     "id": "HCDN0885",
-    "juramentoFecha": "2025-12-03T00:00:00Z",
+    "juramentoFecha": "",
     "meta": {
       "comisiones": [
         {
@@ -3094,8 +3094,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -3451,7 +3451,7 @@
     "foto": "https://api.argentinadatos.com/static/diputados/diputados/HCDN0912.png",
     "genero": "M",
     "id": "HCDN0912",
-    "juramentoFecha": "2025-12-03T00:00:00Z",
+    "juramentoFecha": "",
     "meta": {
       "comisiones": [
         {
@@ -3492,8 +3492,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Santa Fe"
   },
@@ -4000,8 +4000,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "La Rioja"
   },
@@ -5711,7 +5711,7 @@
     "foto": "https://api.argentinadatos.com/static/diputados/diputados/HCDN1043.png",
     "genero": "M",
     "id": "HCDN1043",
-    "juramentoFecha": "2025-12-03T00:00:00Z",
+    "juramentoFecha": "",
     "meta": {
       "comisiones": [
         {
@@ -5742,8 +5742,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Ciudad de Buenos Aires"
   },
@@ -9367,8 +9367,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Formosa"
   },
@@ -10252,8 +10252,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Santa Cruz"
   },
@@ -10847,7 +10847,7 @@
     "foto": "https://api.argentinadatos.com/static/diputados/diputados/HCDN1290.png",
     "genero": "M",
     "id": "HCDN1290",
-    "juramentoFecha": "2025-12-03T00:00:00Z",
+    "juramentoFecha": "",
     "meta": {
       "comisiones": [
         {
@@ -10888,8 +10888,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -12688,12 +12688,12 @@
   {
     "apellido": "Del Caño",
     "banca": 225,
-    "bloque": "Pts - Frente de Izquierda y de Trabajadores - Unidad",
+    "bloque": "Pts-Frente de Izquierda y de Trabajadores Unidad",
     "ceseFecha": "2029-12-09T00:00:00-03:00",
     "foto": "https://api.argentinadatos.com/static/diputados/diputados/HCDN1383.jpg",
     "genero": "M",
     "id": "HCDN1383",
-    "juramentoFecha": "2025-12-03T00:00:00Z",
+    "juramentoFecha": "",
     "meta": {
       "comisiones": [
         {
@@ -12714,8 +12714,8 @@
       "inicio": "2026-04-07T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -12853,7 +12853,7 @@
     "foto": "https://api.argentinadatos.com/static/diputados/diputados/HCDN1385.jpg",
     "genero": "M",
     "id": "HCDN1385",
-    "juramentoFecha": "2025-12-03T00:00:00Z",
+    "juramentoFecha": "",
     "meta": {
       "comisiones": [
         {
@@ -12894,8 +12894,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Mendoza"
   },
@@ -13449,7 +13449,7 @@
     "foto": "https://api.argentinadatos.com/static/diputados/diputados/HCDN1404.jpg",
     "genero": "F",
     "id": "HCDN1404",
-    "juramentoFecha": "2025-12-03T00:00:00Z",
+    "juramentoFecha": "",
     "meta": {
       "comisiones": [
         {
@@ -13490,8 +13490,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Santa Fe"
   },
@@ -13995,12 +13995,12 @@
   {
     "apellido": "Bregman",
     "banca": 226,
-    "bloque": "Pts - Frente de Izquierda y de Trabajadores - Unidad",
+    "bloque": "Pts-Frente de Izquierda y de Trabajadores Unidad",
     "ceseFecha": "2029-12-09T00:00:00-03:00",
     "foto": "https://api.argentinadatos.com/static/diputados/diputados/HCDN1435.jpg",
     "genero": "F",
     "id": "HCDN1435",
-    "juramentoFecha": "2025-12-03T00:00:00Z",
+    "juramentoFecha": "",
     "meta": {
       "comisiones": [
         {
@@ -14026,8 +14026,8 @@
       "inicio": "2026-04-07T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Ciudad de Buenos Aires"
   },
@@ -14315,7 +14315,7 @@
   {
     "apellido": "Banfi",
     "banca": 70,
-    "bloque": "Ucr",
+    "bloque": "Adelante Buenos Aires",
     "ceseFecha": "2027-12-09T00:00:00-03:00",
     "foto": "https://api.argentinadatos.com/static/diputados/diputados/HCDN1447.jpg",
     "genero": "F",
@@ -14343,11 +14343,11 @@
     "nombre": "Karina",
     "periodoBloque": {
       "fin": "2027-12-09T00:00:00-03:00",
-      "inicio": "2026-11-29T20:03:29-03:00"
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00Z",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -14656,8 +14656,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -14803,8 +14803,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -14950,8 +14950,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -15215,8 +15215,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -15413,8 +15413,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Ciudad de Buenos Aires"
   },
@@ -16006,8 +16006,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -16393,8 +16393,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Santa Fe"
   },
@@ -16711,8 +16711,8 @@
       "inicio": "2024-08-07T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -16876,8 +16876,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Cordoba"
   },
@@ -17166,8 +17166,8 @@
       "inicio": "2023-12-15T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Jujuy"
   },
@@ -17363,7 +17363,7 @@
     "foto": "https://api.argentinadatos.com/static/diputados/diputados/HCDN1548.jpg",
     "genero": "F",
     "id": "HCDN1548",
-    "juramentoFecha": "2025-12-03T00:00:00Z",
+    "juramentoFecha": "",
     "meta": {
       "comisiones": [
         {
@@ -17389,8 +17389,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Cordoba"
   },
@@ -17461,12 +17461,12 @@
   {
     "apellido": "Verasay",
     "banca": 73,
-    "bloque": "Ucr",
+    "bloque": "Ucr - Unión Cívica Radical",
     "ceseFecha": "2029-12-09T00:00:00-03:00",
     "foto": "https://api.argentinadatos.com/static/diputados/diputados/HCDN1555.jpg",
     "genero": "F",
     "id": "HCDN1555",
-    "juramentoFecha": "2025-12-03T00:00:00Z",
+    "juramentoFecha": "",
     "meta": {
       "comisiones": [
         {
@@ -17514,11 +17514,11 @@
     "nombre": "Pamela Fernanda",
     "periodoBloque": {
       "fin": "2029-12-09T00:00:00-03:00",
-      "inicio": "2026-11-29T20:03:29-03:00"
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00Z",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Mendoza"
   },
@@ -18070,8 +18070,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Cordoba"
   },
@@ -18280,7 +18280,8 @@
   },
   {
     "apellido": "Giordano",
-    "bloque": "Izquierda Socialista - Fit - Unidad",
+    "banca": 223,
+    "bloque": "Izquierda Socialista - Frente de Izquierda Unidad",
     "ceseFecha": "2027-12-09T00:00:00-03:00",
     "foto": "https://api.argentinadatos.com/static/diputados/diputados/HCDN2278.jpg",
     "genero": "M",
@@ -18288,12 +18289,12 @@
     "juramentoFecha": "2025-07-02T00:00:00-03:00",
     "nombre": "Juan Carlos",
     "periodoBloque": {
-      "fin": "2025-12-09T00:00:00-03:00",
-      "inicio": "2025-07-03T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2026-11-29T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2026-01-01T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2026-08-26T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -18511,8 +18512,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Santiago del Estero"
   },
@@ -18752,8 +18753,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -19251,12 +19252,12 @@
   {
     "apellido": "Del Pla",
     "banca": 224,
-    "bloque": "Partido Obrero - Fit - Unidad",
+    "bloque": "Partido Obrero en el Frente de Izquierda y de Trabajadores-Unidad",
     "ceseFecha": "2029-12-09T00:00:00-03:00",
     "foto": "https://api.argentinadatos.com/static/diputados/diputados/HCDN2373.jpg",
     "genero": "F",
     "id": "HCDN2373",
-    "juramentoFecha": "2025-12-03T00:00:00Z",
+    "juramentoFecha": "",
     "meta": {
       "comisiones": [
         {
@@ -19279,11 +19280,11 @@
     "nombre": "Romina",
     "periodoBloque": {
       "fin": "2029-12-09T00:00:00-03:00",
-      "inicio": "2026-11-29T20:03:29-03:00"
+      "inicio": "2026-11-29T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00Z",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -19470,7 +19471,7 @@
     "foto": "https://api.argentinadatos.com/static/diputados/diputados/HCDN2379.jpg",
     "genero": "F",
     "id": "HCDN2379",
-    "juramentoFecha": "2025-12-03T00:00:00Z",
+    "juramentoFecha": "",
     "meta": {
       "comisiones": [
         {
@@ -19521,8 +19522,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Entre Rios"
   },
@@ -19803,8 +19804,8 @@
   {
     "apellido": "Medina",
     "banca": 237,
-    "bloque": "Unión por la Patria",
-    "ceseFecha": "2027-12-09T00:00:00-03:00",
+    "bloque": "Independencia",
+    "ceseFecha": "2025-12-09T00:00:00-03:00",
     "foto": "https://api.argentinadatos.com/static/diputados/diputados/HCDN2392.jpg",
     "genero": "F",
     "id": "HCDN2392",
@@ -19825,8 +19826,8 @@
     },
     "nombre": "Gladys",
     "periodoBloque": {
-      "fin": "2027-12-09T00:00:00-03:00",
-      "inicio": "2026-11-29T20:03:29-03:00"
+      "fin": "2025-12-09T00:00:00-03:00",
+      "inicio": "2024-01-24T00:00:00-03:00"
     },
     "periodoMandato": {
       "fin": "2027-12-09T00:00:00-03:00",
@@ -19842,7 +19843,7 @@
     "foto": "https://api.argentinadatos.com/static/diputados/diputados/HCDN2392.jpg",
     "genero": "F",
     "id": "HCDN2392",
-    "juramentoFecha": "2025-12-03T00:00:00Z",
+    "juramentoFecha": "",
     "meta": {
       "comisiones": [
         {
@@ -19863,8 +19864,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Tucuman"
   },
@@ -20315,8 +20316,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "La Pampa"
   },
@@ -20687,7 +20688,7 @@
     "foto": "https://api.argentinadatos.com/static/diputados/diputados/HCDN2421.jpg",
     "genero": "F",
     "id": "HCDN2421",
-    "juramentoFecha": "2025-12-03T00:00:00Z",
+    "juramentoFecha": "",
     "meta": {
       "comisiones": [
         {
@@ -20723,8 +20724,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -20994,7 +20995,7 @@
     "foto": "https://api.argentinadatos.com/static/diputados/diputados/HCDN2429.jpg",
     "genero": "M",
     "id": "HCDN2429",
-    "juramentoFecha": "2025-12-03T00:00:00Z",
+    "juramentoFecha": "",
     "meta": {
       "comisiones": [
         {
@@ -21035,8 +21036,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -21161,8 +21162,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Tucuman"
   },
@@ -21708,8 +21709,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Jujuy"
   },
@@ -21957,8 +21958,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Tucuman"
   },
@@ -22073,8 +22074,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Cordoba"
   },
@@ -22302,8 +22303,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -22466,8 +22467,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "La Rioja"
   },
@@ -22631,8 +22632,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Formosa"
   },
@@ -22751,7 +22752,7 @@
   {
     "apellido": "Ferraro",
     "banca": 140,
-    "bloque": "Coalición Cívica",
+    "bloque": "Coalicion Civica",
     "ceseFecha": "2027-12-09T00:00:00-03:00",
     "foto": "https://api.argentinadatos.com/static/diputados/diputados/HCDN2787.jpg",
     "genero": "M",
@@ -22817,8 +22818,8 @@
       "inicio": "2024-05-02T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Ciudad de Buenos Aires"
   },
@@ -22964,8 +22965,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Santa Fe"
   },
@@ -23271,8 +23272,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Chaco"
   },
@@ -23380,7 +23381,7 @@
   {
     "apellido": "Cipolini",
     "banca": 147,
-    "bloque": "Ucr",
+    "bloque": "Ucr - Unión Cívica Radical",
     "ceseFecha": "2027-12-09T00:00:00-03:00",
     "foto": "https://api.argentinadatos.com/static/diputados/diputados/HCDN2803.jpg",
     "genero": "M",
@@ -23413,11 +23414,11 @@
     "nombre": "Gerardo",
     "periodoBloque": {
       "fin": "2027-12-09T00:00:00-03:00",
-      "inicio": "2026-11-29T20:03:29-03:00"
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00Z",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Chaco"
   },
@@ -23527,7 +23528,7 @@
     "foto": "https://api.argentinadatos.com/static/diputados/diputados/HCDN2804.jpg",
     "genero": "M",
     "id": "HCDN2804",
-    "juramentoFecha": "2025-12-03T00:00:00Z",
+    "juramentoFecha": "",
     "meta": {
       "comisiones": [
         {
@@ -23563,8 +23564,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Ciudad de Buenos Aires"
   },
@@ -23749,7 +23750,7 @@
   {
     "apellido": "Frade",
     "banca": 139,
-    "bloque": "Coalición Cívica",
+    "bloque": "Coalicion Civica",
     "ceseFecha": "2027-12-09T00:00:00-03:00",
     "foto": "https://api.argentinadatos.com/static/diputados/diputados/HCDN2810.jpg",
     "genero": "F",
@@ -23805,8 +23806,8 @@
       "inicio": "2024-05-02T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -24007,8 +24008,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Corrientes"
   },
@@ -24162,8 +24163,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Ciudad de Buenos Aires"
   },
@@ -24260,8 +24261,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Santiago del Estero"
   },
@@ -24406,8 +24407,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Ciudad de Buenos Aires"
   },
@@ -24550,8 +24551,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -24751,7 +24752,7 @@
     "foto": "https://api.argentinadatos.com/static/diputados/diputados/HCDN2851.jpg",
     "genero": "F",
     "id": "HCDN2851",
-    "juramentoFecha": "2025-12-03T00:00:00Z",
+    "juramentoFecha": "",
     "meta": {
       "comisiones": [
         {
@@ -24797,8 +24798,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -25592,8 +25593,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -25726,7 +25727,7 @@
     "foto": "https://api.argentinadatos.com/static/diputados/diputados/HCDN2900.jpg",
     "genero": "M",
     "id": "HCDN2900",
-    "juramentoFecha": "2025-12-03T00:00:00Z",
+    "juramentoFecha": "",
     "meta": {
       "comisiones": [
         {
@@ -25777,8 +25778,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Salta"
   },
@@ -25868,7 +25869,7 @@
     "foto": "https://api.argentinadatos.com/static/diputados/diputados/HCDN2902.jpg",
     "genero": "F",
     "id": "HCDN2902",
-    "juramentoFecha": "2025-12-03T00:00:00Z",
+    "juramentoFecha": "",
     "meta": {
       "comisiones": [
         {
@@ -25914,8 +25915,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "La Rioja"
   },
@@ -26005,7 +26006,7 @@
     "foto": "https://api.argentinadatos.com/static/diputados/diputados/HCDN2904.jpg",
     "genero": "M",
     "id": "HCDN2904",
-    "juramentoFecha": "2025-12-03T00:00:00Z",
+    "juramentoFecha": "",
     "meta": {
       "comisiones": [
         {
@@ -26051,8 +26052,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -26123,7 +26124,7 @@
     "foto": "https://api.argentinadatos.com/static/diputados/diputados/HCDN2905.jpg",
     "genero": "F",
     "id": "HCDN2905",
-    "juramentoFecha": "2025-12-03T00:00:00Z",
+    "juramentoFecha": "",
     "meta": {
       "comisiones": [
         {
@@ -26169,8 +26170,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -26307,7 +26308,7 @@
     "foto": "https://api.argentinadatos.com/static/diputados/diputados/HCDN2910.jpg",
     "genero": "M",
     "id": "HCDN2910",
-    "juramentoFecha": "2025-12-03T00:00:00Z",
+    "juramentoFecha": "",
     "meta": {
       "comisiones": [
         {
@@ -26343,8 +26344,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Cordoba"
   },
@@ -26510,7 +26511,7 @@
     "foto": "https://api.argentinadatos.com/static/diputados/diputados/HCDN2916.jpg",
     "genero": "F",
     "id": "HCDN2916",
-    "juramentoFecha": "2025-12-03T00:00:00Z",
+    "juramentoFecha": "",
     "meta": {
       "comisiones": [
         {
@@ -26556,8 +26557,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Ciudad de Buenos Aires"
   },
@@ -26745,7 +26746,7 @@
     "foto": "https://api.argentinadatos.com/static/diputados/diputados/HCDN2924.jpg",
     "genero": "M",
     "id": "HCDN2924",
-    "juramentoFecha": "2025-12-03T00:00:00Z",
+    "juramentoFecha": "",
     "meta": {
       "comisiones": [
         {
@@ -26776,8 +26777,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Rio Negro"
   },
@@ -26866,15 +26867,15 @@
     "foto": "https://api.argentinadatos.com/static/diputados/diputados/HCDN2928.jpg",
     "genero": "F",
     "id": "HCDN2928",
-    "juramentoFecha": "2025-12-03T00:00:00Z",
+    "juramentoFecha": "",
     "nombre": "Natalia",
     "periodoBloque": {
       "fin": "2029-12-09T00:00:00-03:00",
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Cordoba"
   },
@@ -27111,7 +27112,7 @@
     "foto": "https://api.argentinadatos.com/static/diputados/diputados/HCDN2938.jpg",
     "genero": "M",
     "id": "HCDN2938",
-    "juramentoFecha": "2025-12-03T00:00:00Z",
+    "juramentoFecha": "",
     "meta": {
       "comisiones": [
         {
@@ -27152,8 +27153,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Mendoza"
   },
@@ -27309,7 +27310,7 @@
     "foto": "https://api.argentinadatos.com/static/diputados/diputados/HCDN2944.jpg",
     "genero": "F",
     "id": "HCDN2944",
-    "juramentoFecha": "2025-12-03T00:00:00Z",
+    "juramentoFecha": "",
     "meta": {
       "comisiones": [
         {
@@ -27345,8 +27346,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "La Pampa"
   },
@@ -27602,7 +27603,7 @@
     "foto": "https://api.argentinadatos.com/static/diputados/diputados/HCDN2955.jpg",
     "genero": "M",
     "id": "HCDN2955",
-    "juramentoFecha": "2025-12-03T00:00:00Z",
+    "juramentoFecha": "",
     "meta": {
       "comisiones": [
         {
@@ -27643,8 +27644,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -27827,8 +27828,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -27989,7 +27990,7 @@
   {
     "apellido": "Nieri",
     "banca": 108,
-    "bloque": "Ucr",
+    "bloque": "Ucr - Unión Cívica Radical",
     "ceseFecha": "2027-12-09T00:00:00-03:00",
     "foto": "https://api.argentinadatos.com/static/diputados/diputados/HCDN2983.jpg",
     "genero": "M",
@@ -28037,11 +28038,11 @@
     "nombre": "Lisandro",
     "periodoBloque": {
       "fin": "2027-12-09T00:00:00-03:00",
-      "inicio": "2026-11-29T20:03:29-03:00"
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00Z",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Mendoza"
   },
@@ -28205,8 +28206,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -28237,7 +28238,7 @@
     "foto": "https://api.argentinadatos.com/static/diputados/diputados/HCDN3012.png",
     "genero": "F",
     "id": "HCDN3012",
-    "juramentoFecha": "2025-12-03T00:00:00Z",
+    "juramentoFecha": "",
     "meta": {
       "comisiones": [
         {
@@ -28283,8 +28284,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Ciudad de Buenos Aires"
   },
@@ -28455,8 +28456,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Tucuman"
   },
@@ -28579,7 +28580,7 @@
     "foto": "https://api.argentinadatos.com/static/diputados/diputados/HCDN3024.jpg",
     "genero": "M",
     "id": "HCDN3024",
-    "juramentoFecha": "2025-12-03T00:00:00Z",
+    "juramentoFecha": "",
     "meta": {
       "comisiones": [
         {
@@ -28620,8 +28621,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Ciudad de Buenos Aires"
   },
@@ -28707,8 +28708,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Mendoza"
   },
@@ -28776,8 +28777,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Corrientes"
   },
@@ -28827,11 +28828,11 @@
     "nombre": "Alberto",
     "periodoBloque": {
       "fin": "2027-12-09T00:00:00-03:00",
-      "inicio": "2026-11-29T20:03:29-03:00"
+      "inicio": "2026-11-29T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00Z",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Misiones"
   },
@@ -28871,11 +28872,11 @@
     "nombre": "Daniel",
     "periodoBloque": {
       "fin": "2027-12-09T00:00:00-03:00",
-      "inicio": "2026-11-29T20:03:29-03:00"
+      "inicio": "2026-11-29T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00Z",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Misiones"
   },
@@ -28943,8 +28944,8 @@
       "inicio": "2025-11-03T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Ciudad de Buenos Aires"
   },
@@ -29007,8 +29008,8 @@
       "inicio": "2025-05-05T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -29061,8 +29062,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Ciudad de Buenos Aires"
   },
@@ -29115,8 +29116,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Entre Rios"
   },
@@ -29171,11 +29172,11 @@
     "nombre": "Yamila",
     "periodoBloque": {
       "fin": "2027-12-09T00:00:00-03:00",
-      "inicio": "2026-11-29T20:03:29-03:00"
+      "inicio": "2026-11-29T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00Z",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Misiones"
   },
@@ -29228,8 +29229,8 @@
       "inicio": "2025-11-03T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -29274,11 +29275,11 @@
     "nombre": "Yolanda",
     "periodoBloque": {
       "fin": "2027-12-09T00:00:00-03:00",
-      "inicio": "2026-11-29T20:03:29-03:00"
+      "inicio": "2026-11-29T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00Z",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Salta"
   },
@@ -29326,8 +29327,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -29370,8 +29371,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "San Juan"
   },
@@ -29390,8 +29391,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Santa Fe"
   },
@@ -29419,8 +29420,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Cordoba"
   },
@@ -29439,8 +29440,8 @@
       "inicio": "2025-11-03T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Ciudad de Buenos Aires"
   },
@@ -29470,11 +29471,11 @@
     "nombre": "Mariano",
     "periodoBloque": {
       "fin": "2027-12-09T00:00:00-03:00",
-      "inicio": "2026-11-29T20:03:29-03:00"
+      "inicio": "2026-11-29T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00Z",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Tucuman"
   },
@@ -29527,8 +29528,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -29571,8 +29572,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Entre Rios"
   },
@@ -29625,8 +29626,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Tierra del Fuego"
   },
@@ -29694,8 +29695,8 @@
       "inicio": "2025-12-01T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Santa Fe"
   },
@@ -29753,15 +29754,15 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "La Pampa"
   },
   {
     "apellido": "Picon Martinez",
     "banca": 9,
-    "bloque": "Producción y Trabajo",
+    "bloque": "Produccion y Trabajo",
     "ceseFecha": "2027-12-09T00:00:00-03:00",
     "foto": "https://api.argentinadatos.com/static/diputados/diputados/HCDN3050.jpg",
     "genero": "F",
@@ -29787,8 +29788,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "San Juan"
   },
@@ -29816,8 +29817,8 @@
       "inicio": "2025-11-19T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Cordoba"
   },
@@ -29850,8 +29851,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Catamarca"
   },
@@ -29909,8 +29910,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Chubut"
   },
@@ -29958,8 +29959,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -30009,11 +30010,11 @@
     "nombre": "Gerardo Gustavo",
     "periodoBloque": {
       "fin": "2027-12-09T00:00:00-03:00",
-      "inicio": "2026-11-29T20:03:29-03:00"
+      "inicio": "2026-11-29T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00Z",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Formosa"
   },
@@ -30066,8 +30067,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -30125,8 +30126,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Ciudad de Buenos Aires"
   },
@@ -30184,8 +30185,8 @@
       "inicio": "2025-11-07T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Cordoba"
   },
@@ -30248,8 +30249,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Mendoza"
   },
@@ -30287,8 +30288,8 @@
       "inicio": "2025-12-19T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -30336,8 +30337,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Santiago del Estero"
   },
@@ -30394,8 +30395,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -30458,8 +30459,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -30550,8 +30551,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -30589,8 +30590,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Cordoba"
   },
@@ -30643,8 +30644,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Mendoza"
   },
@@ -30687,8 +30688,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Santa Fe"
   },
@@ -30751,8 +30752,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Mendoza"
   },
@@ -30785,8 +30786,8 @@
       "inicio": "2024-04-12T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Ciudad de Buenos Aires"
   },
@@ -30844,8 +30845,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Santa Fe"
   },
@@ -30903,8 +30904,8 @@
       "inicio": "2024-09-13T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -30932,8 +30933,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Catamarca"
   },
@@ -30981,8 +30982,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Corrientes"
   },
@@ -31030,8 +31031,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -31089,8 +31090,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Misiones"
   },
@@ -31158,8 +31159,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Rio Negro"
   },
@@ -31212,8 +31213,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -31271,8 +31272,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Ciudad de Buenos Aires"
   },
@@ -31330,8 +31331,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Neuquen"
   },
@@ -31394,8 +31395,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -31438,8 +31439,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "San Juan"
   },
@@ -31497,8 +31498,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -31556,8 +31557,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Tierra del Fuego"
   },
@@ -31576,8 +31577,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Santa Fe"
   },
@@ -31625,8 +31626,8 @@
       "inicio": "2024-04-12T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -31684,8 +31685,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Santa Fe"
   },
@@ -31743,8 +31744,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Rio Negro"
   },
@@ -31822,8 +31823,8 @@
       "inicio": "2025-08-22T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Cordoba"
   },
@@ -31871,8 +31872,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Santiago del Estero"
   },
@@ -31905,8 +31906,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Chubut"
   },
@@ -31925,8 +31926,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -31998,8 +31999,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Jujuy"
   },
@@ -32072,8 +32073,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Tucuman"
   },
@@ -32111,8 +32112,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Santa Cruz"
   },
@@ -32142,11 +32143,11 @@
     "nombre": "Pablo",
     "periodoBloque": {
       "fin": "2027-12-09T00:00:00-03:00",
-      "inicio": "2026-11-29T20:03:29-03:00"
+      "inicio": "2026-11-29T20:43:17-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00Z",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Salta"
   },
@@ -32185,8 +32186,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -32264,8 +32265,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Chubut"
   },
@@ -32323,8 +32324,8 @@
       "inicio": "2023-12-13T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Salta"
   },
@@ -32411,8 +32412,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Tierra del Fuego"
   },
@@ -32460,8 +32461,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Chaco"
   },
@@ -32480,8 +32481,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "La Rioja"
   },
@@ -32544,8 +32545,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Santa Fe"
   },
@@ -32603,8 +32604,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Cordoba"
   },
@@ -32657,8 +32658,8 @@
       "inicio": "2025-12-01T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Santa Fe"
   },
@@ -32711,8 +32712,8 @@
       "inicio": "2023-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
     },
     "provincia": "Entre Rios"
   },
@@ -32770,8 +32771,8 @@
       "inicio": "2024-01-31T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2024-01-31T00:00:00-03:00"
     },
     "provincia": "Ciudad de Buenos Aires"
   },
@@ -32821,11 +32822,11 @@
     "nombre": "Ernesto Pipi",
     "periodoBloque": {
       "fin": "2027-12-09T00:00:00-03:00",
-      "inicio": "2026-11-29T20:03:29-03:00"
+      "inicio": "2026-11-29T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2024-01-31T00:00:00Z",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2024-01-31T00:00:00-03:00"
     },
     "provincia": "San Luis"
   },
@@ -32871,8 +32872,8 @@
       "inicio": "2025-11-19T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2024-08-14T00:00:00-03:00"
     },
     "provincia": "Corrientes"
   },
@@ -33026,8 +33027,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -33144,8 +33145,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Jujuy"
   },
@@ -33188,8 +33189,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Catamarca"
   },
@@ -33267,8 +33268,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Santa Fe"
   },
@@ -33306,8 +33307,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Santa Fe"
   },
@@ -33370,8 +33371,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -33424,8 +33425,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Tucuman"
   },
@@ -33478,8 +33479,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Cordoba"
   },
@@ -33542,8 +33543,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -33601,8 +33602,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -33662,11 +33663,11 @@
     "nombre": "Guillermo Cesar",
     "periodoBloque": {
       "fin": "2029-12-09T00:00:00-03:00",
-      "inicio": "2026-11-29T20:03:29-03:00"
+      "inicio": "2026-11-29T20:43:17-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00Z",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Chaco"
   },
@@ -33724,8 +33725,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Ciudad de Buenos Aires"
   },
@@ -33778,8 +33779,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Santiago del Estero"
   },
@@ -33852,8 +33853,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Ciudad de Buenos Aires"
   },
@@ -33906,8 +33907,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -33950,8 +33951,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "San Luis"
   },
@@ -34019,8 +34020,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Cordoba"
   },
@@ -34073,8 +34074,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -34122,8 +34123,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Ciudad de Buenos Aires"
   },
@@ -34181,8 +34182,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -34240,8 +34241,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "La Pampa"
   },
@@ -34299,8 +34300,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -34340,11 +34341,11 @@
     "nombre": "Claudio",
     "periodoBloque": {
       "fin": "2027-12-09T00:00:00-03:00",
-      "inicio": "2026-11-29T20:03:29-03:00"
+      "inicio": "2026-11-29T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00Z",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "San Luis"
   },
@@ -34402,8 +34403,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -34456,8 +34457,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -34510,8 +34511,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -34569,8 +34570,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Jujuy"
   },
@@ -34613,8 +34614,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Santa Fe"
   },
@@ -34672,8 +34673,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -34721,8 +34722,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "San Juan"
   },
@@ -34782,11 +34783,11 @@
     "nombre": "Diogenes Ignacio",
     "periodoBloque": {
       "fin": "2029-12-09T00:00:00-03:00",
-      "inicio": "2026-11-29T20:03:29-03:00"
+      "inicio": "2026-11-29T20:43:17-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00Z",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Corrientes"
   },
@@ -34839,8 +34840,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Santa Fe"
   },
@@ -34903,8 +34904,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Salta"
   },
@@ -34957,8 +34958,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Ciudad de Buenos Aires"
   },
@@ -35016,8 +35017,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Salta"
   },
@@ -35070,8 +35071,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Santiago del Estero"
   },
@@ -35124,8 +35125,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -35168,8 +35169,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Chaco"
   },
@@ -35217,8 +35218,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -35283,11 +35284,11 @@
     "nombre": "Dario",
     "periodoBloque": {
       "fin": "2029-12-09T00:00:00-03:00",
-      "inicio": "2026-11-29T20:03:29-03:00"
+      "inicio": "2026-11-29T20:43:17-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00Z",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Entre Rios"
   },
@@ -35325,8 +35326,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Neuquen"
   },
@@ -35359,8 +35360,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00Z",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Tucuman"
   },
@@ -35413,8 +35414,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Chaco"
   },
@@ -35462,8 +35463,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -35516,8 +35517,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Jujuy"
   },
@@ -35580,8 +35581,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "San Luis"
   },
@@ -35634,8 +35635,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Catamarca"
   },
@@ -35683,8 +35684,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -35729,11 +35730,11 @@
     "nombre": "Oscar A.",
     "periodoBloque": {
       "fin": "2029-12-09T00:00:00-03:00",
-      "inicio": "2026-11-29T20:03:29-03:00"
+      "inicio": "2026-11-29T20:43:17-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00Z",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Misiones"
   },
@@ -35786,8 +35787,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Santa Cruz"
   },
@@ -35845,8 +35846,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Rio Negro"
   },
@@ -35894,8 +35895,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Misiones"
   },
@@ -35914,8 +35915,8 @@
       "inicio": "2025-12-12T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "San Luis"
   },
@@ -35958,8 +35959,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Cordoba"
   },
@@ -36012,8 +36013,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Misiones"
   },
@@ -36071,8 +36072,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Chaco"
   },
@@ -36120,8 +36121,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Mendoza"
   },
@@ -36184,8 +36185,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Santa Fe"
   },
@@ -36233,8 +36234,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "La Rioja"
   },
@@ -36297,8 +36298,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Chubut"
   },
@@ -36351,8 +36352,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Rio Negro"
   },
@@ -36405,8 +36406,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Corrientes"
   },
@@ -36425,8 +36426,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Entre Rios"
   },
@@ -36524,8 +36525,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Santa Fe"
   },
@@ -36578,8 +36579,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -36632,8 +36633,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Chubut"
   },
@@ -36681,8 +36682,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Santa Fe"
   },
@@ -36735,8 +36736,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Santiago del Estero"
   },
@@ -36789,8 +36790,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Entre Rios"
   },
@@ -36848,8 +36849,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -36897,8 +36898,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Ciudad de Buenos Aires"
   },
@@ -36956,8 +36957,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Tierra del Fuego"
   },
@@ -37015,8 +37016,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -37069,8 +37070,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Neuquen"
   },
@@ -37133,8 +37134,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -37212,8 +37213,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Entre Rios"
   },
@@ -37271,8 +37272,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Ciudad de Buenos Aires"
   },
@@ -37325,18 +37326,19 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Tierra del Fuego"
   },
   {
     "apellido": "Ravier",
     "bloque": "La Libertad Avanza",
-    "ceseFecha": "2029-12-09T00:00:00-03:00",
+    "ceseFecha": "2026-11-28T00:00:00-03:00",
+    "foto": null,
     "genero": "M",
     "id": "HCDN3234",
-    "juramentoFecha": null,
+    "juramentoFecha": "",
     "meta": {
       "comisiones": [
         {
@@ -37378,7 +37380,7 @@
     },
     "nombre": "Adrian",
     "periodoBloque": {
-      "fin": "2029-12-09T00:00:00-03:00",
+      "fin": "2026-11-28T00:00:00-03:00",
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
@@ -37421,8 +37423,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Cordoba"
   },
@@ -37465,8 +37467,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Catamarca"
   },
@@ -37519,8 +37521,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Corrientes"
   },
@@ -37568,8 +37570,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -37632,8 +37634,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -37649,11 +37651,11 @@
     "nombre": "Bernardo",
     "periodoBloque": {
       "fin": "2029-12-09T00:00:00-03:00",
-      "inicio": "2026-11-29T20:03:29-03:00"
+      "inicio": "2026-11-29T20:43:17-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00Z",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Salta"
   },
@@ -37706,34 +37708,53 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
   {
     "apellido": "Pitrola",
     "bloque": "Partido Obrero en el Frente de Izquierda y de Trabajadores",
-    "ceseFecha": "2027-12-09T00:00:00-03:00",
+    "ceseFecha": "2026-08-25T00:00:00-03:00",
     "foto": "https://api.argentinadatos.com/static/diputados/diputados/HCDN3242.png",
     "genero": "M",
     "id": "HCDN3242",
     "juramentoFecha": "2025-12-03T00:00:00-03:00",
     "nombre": "Nestor",
     "periodoBloque": {
-      "fin": "2026-04-27T00:00:00-03:00",
+      "fin": "2026-08-25T00:00:00-03:00",
       "inicio": "2026-04-27T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2023-12-10T00:00:00-03:00"
+    },
+    "provincia": "Buenos Aires"
+  },
+  {
+    "apellido": "Pitrola",
+    "bloque": "Partido Obrero en el Frente de Izquierda y de Trabajadores",
+    "ceseFecha": "2026-11-28T00:00:00-03:00",
+    "foto": "https://api.argentinadatos.com/static/diputados/diputados/HCDN3242.png",
+    "genero": "M",
+    "id": "HCDN3242",
+    "juramentoFecha": "2025-12-03T00:00:00-03:00",
+    "nombre": "Nestor",
+    "periodoBloque": {
+      "fin": "2026-11-28T00:00:00-03:00",
+      "inicio": "2026-04-27T00:00:00-03:00"
+    },
+    "periodoMandato": {
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00Z"
     },
     "provincia": "Buenos Aires"
   },
   {
     "apellido": "Jaime Quiroga",
     "banca": 8,
-    "bloque": "Producción y Trabajo",
+    "bloque": "Produccion y Trabajo",
     "ceseFecha": "2029-12-09T00:00:00-03:00",
     "foto": "https://api.argentinadatos.com/static/diputados/diputados/HCDN3243.png",
     "genero": "M",
@@ -37754,8 +37775,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "San Juan"
   },
@@ -37813,8 +37834,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Santa Cruz"
   },
@@ -37882,8 +37903,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Neuquen"
   },
@@ -37946,8 +37967,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Mendoza"
   },
@@ -38005,8 +38026,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Santa Cruz"
   },
@@ -38069,8 +38090,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Buenos Aires"
   },
@@ -38123,8 +38144,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Tucuman"
   },
@@ -38187,8 +38208,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Cordoba"
   },
@@ -38241,8 +38262,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2023-12-10T00:00:00-03:00",
-      "fin": "2027-12-09T00:00:00-03:00"
+      "fin": "2027-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Neuquen"
   },
@@ -38295,8 +38316,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Ciudad de Buenos Aires"
   },
@@ -38354,8 +38375,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "Ciudad de Buenos Aires"
   },
@@ -38413,8 +38434,8 @@
       "inicio": "2025-12-10T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-10T00:00:00-03:00"
     },
     "provincia": "San Juan"
   },
@@ -38462,8 +38483,8 @@
       "inicio": "2025-12-18T00:00:00-03:00"
     },
     "periodoMandato": {
-      "inicio": "2025-12-10T00:00:00-03:00",
-      "fin": "2029-12-09T00:00:00-03:00"
+      "fin": "2029-12-09T00:00:00-03:00",
+      "inicio": "2025-12-17T00:00:00-03:00"
     },
     "provincia": "Formosa"
   }
