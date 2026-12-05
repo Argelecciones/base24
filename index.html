@@ -226,13 +226,13 @@ const API_EXCLUIR=[]; async function datosApi(tipo){
   if(tipo==='dip'){
     leg=raw.filter(d=>{const fin=toD(d.periodoMandato&&d.periodoMandato.fin),ce=toD(d.ceseFecha);return (!fin||fin>=hoy)&&!(ce&&ce<hoy)&&!API_EXCLUIR.includes(d.id)}).filter((d,i,a)=>{const ini=x=>(x.periodoBloque&&x.periodoBloque.inicio)||'';return !a.some(o=>o!==d&&o.id===d.id&&ini(o)>ini(d))}).map(d=>{
       const bn=(d.bloque||'').trim()||'Sin bloque';const mand=`${yr(d.periodoMandato&&d.periodoMandato.inicio)}–${yr(d.periodoMandato&&d.periodoMandato.fin)}`;
-      return {display:`${d.apellido}, ${d.nombre}`,sort:d.apellido+' '+d.nombre,bloqueId:norm(bn),bloqueNombre:bn,color:colorBloque(bn),filtro:d.provincia,filtroNombre:d.provincia,mand,cargo:'',lineas:[`${d.provincia} · Mandato ${mand}`]};
+      return {display:`${d.apellido}, ${d.nombre}`,sort:d.apellido+' '+d.nombre,bloqueId:norm(bn),bloqueNombre:bn,color:colorBloque(bn),filtro:d.provincia,filtroNombre:d.provincia,mand,cargo:'',foto:(d.foto&&/^https:\/\//.test(d.foto)?d.foto:''),lineas:[`${d.provincia} · Mandato ${mand}`]};
     });
   }else{
     leg=raw.filter(s=>{const fin=toD((s.periodoReal&&s.periodoReal.fin)||(s.periodoLegal&&s.periodoLegal.fin));return !fin||fin>=hoy}).map(s=>{
       const bn=(s.bloque||'').trim()||'Sin bloque';const pl=s.periodoLegal||{};const mand=`${yr(pl.inicio)}–${yr(pl.fin)}`;
       const l2=[];if(s.partido)l2.push('Partido: '+s.partido);if(s.reemplazo)l2.push('Reemplazo: '+s.reemplazo);if(s.observaciones)l2.push(s.observaciones);
-      return {display:s.nombre,sort:s.nombre,bloqueId:norm(bn),bloqueNombre:bn,color:colorBloque(bn),filtro:s.provincia,filtroNombre:s.provincia,mand,cargo:'',lineas:[`${s.provincia} · Mandato ${mand}`,...l2]};
+      return {display:s.nombre,sort:s.nombre,bloqueId:norm(bn),bloqueNombre:bn,color:colorBloque(bn),filtro:s.provincia,filtroNombre:s.provincia,mand,cargo:'',foto:(s.foto&&/^https:\/\//.test(s.foto)?s.foto:''),lineas:[`${s.provincia} · Mandato ${mand}`,...l2]};
     });
   }
   const provs=[...new Set(leg.map(l=>l.filtro))].sort((a,b)=>a.localeCompare(b,'es')).map(p=>[p,p]);
@@ -371,7 +371,7 @@ function renderLista(){
   let rows=D.leg.filter(l=>pasa(l)&&(!q||norm(l.display).includes(q)));
   const k=orden.col;
   rows.sort((a,b)=>String(a[k]||'').localeCompare(String(b[k]||''),'es',{numeric:true})*orden.dir||a.sort.localeCompare(b.sort,'es'));
-  $('tbody').innerHTML=rows.map((l,i)=>`<tr><td class="num">${i+1}</td><td><b>${l.display}</b>${l.cargo?`<small>${l.cargo}</small>`:''}</td><td><span class="dot" style="background:${l.color}"></span>${l.bloqueNombre}</td><td>${l.filtroNombre}</td><td>${l.mand||'—'}</td></tr>`).join('');
+  $('tbody').innerHTML=rows.map((l,i)=>`<tr><td class="num">${i+1}</td><td>${l.foto?`<img src="${l.foto}" loading="lazy" alt="" onerror="this.remove()" style="width:28px;height:28px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:8px;background:#e2e8f0">`:''}<b>${l.display}</b>${l.cargo?`<small>${l.cargo}</small>`:''}</td><td><span class="dot" style="background:${l.color}"></span>${l.bloqueNombre}</td><td>${l.filtroNombre}</td><td>${l.mand||'—'}</td></tr>`).join('');
   $('cuentaLista').textContent=`${rows.length} de ${D.leg.length} legisladores`;
 }
 
