@@ -15,4 +15,4 @@ No están cubiertos por esta licencia y conservan la suya:
 - Datos del Congreso Nacional: ArgentinaDatos.
 - Viajes de legisladores: DataCP, con datos de HCDN y HCS (CC BY 4.0).
 - Remuneraciones: Ruido, Reverso, Chequeado y AFP; y fuentes oficiales de cada cámara.
-- Informe de gastos de legislaturas: Fundación Libertad.
+- Informe de gastos de legislaturas: Fundación Libertad. - Banderas de las jurisdicciones: Wikimedia Commons, con licencias CC BY 4.0, CC BY 2.5 AR, CC0 o dominio público según el caso (autores y detalle en la ventana «Acerca de» de la página). Fueron recortadas en círculo y redimensionadas. - Iconos: Lucide (licencia ISC), https://lucide.dev
