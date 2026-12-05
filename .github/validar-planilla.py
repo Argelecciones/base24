@@ -2,7 +2,7 @@ import csv, os, sys
 REQ = {
     '1658111778': (['mandato_id','camara_id','bloque_id','distrito_id','estado_mandato'], 800),
     '1564269952': (['bloque_id','camara_id','nombre_bloque','color_hex'], 80),
-    '1766303089': (['camara_id','jurisdiccion_id','total_bancas'], 40),
+    '1766303089': (['camara_id','jurisdiccion_id','total_bancas'], 30),
     '1027946989': (['distrito_id','camara_id','nombre_distrito'], 50),
     '479450843':  (['remuneracion_id','camara_id','concepto','monto'], 20),
     '1972494966': (['presupuesto_id','camara_id','anio'], 3),
