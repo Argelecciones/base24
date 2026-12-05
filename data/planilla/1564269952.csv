@@ -1,0 +1,249 @@
+bloque_id,camara_id,nombre_bloque,color_hex,estado_bloque,fuente_id,estado_verificacion
+BLQ-BA-DIP-01,CAM-BA-DIP,Unión por la Patria,#2196f3,Vigente,FTE-001,Verificado en fuente oficial
+BLQ-BA-DIP-02,CAM-BA-DIP,La Libertad Avanza,#9c27b0,Vigente,FTE-001,Verificado en fuente oficial
+BLQ-BA-DIP-03,CAM-BA-DIP,PRO,#ffeb3b,Vigente,FTE-001,Verificado en fuente oficial
+BLQ-BA-DIP-04,CAM-BA-DIP,Unión y Libertad,#9e9e9e,Vigente,FTE-001,Verificado en fuente oficial
+BLQ-BA-DIP-05,CAM-BA-DIP,UCR + Cambio Federal,#f44336,Vigente,FTE-001,Verificado en fuente oficial
+BLQ-BA-DIP-06,CAM-BA-DIP,UCR - Unión Cívica Radical,#f44336,Vigente,FTE-001,Verificado en fuente oficial
+BLQ-BA-DIP-07,CAM-BA-DIP,Nuevos Aires,#9e9e9e,Vigente,FTE-001,Verificado en fuente oficial
+BLQ-BA-DIP-08,CAM-BA-DIP,Coalición Cívica,#70bd42,Vigente,FTE-001,Verificado en fuente oficial
+BLQ-BA-DIP-09,CAM-BA-DIP,Derecha Popular,#9e9e9e,Vigente,FTE-001,Verificado en fuente oficial
+BLQ-BA-DIP-10,CAM-BA-DIP,Espacio Abierto - Hechos,#ec9cc3,Vigente,FTE-001,Verificado en fuente oficial
+BLQ-BA-DIP-11,CAM-BA-DIP,Izquierda Socialista - FITU,#302929,Vigente,FTE-001,Verificado en fuente oficial
+BLQ-BA-DIP-12,CAM-BA-DIP,PTS - FIT,#302929,Vigente,FTE-001,Verificado en fuente oficial
+BLQ-BA-SEN-01,CAM-BA-SEN,Unión por la Patria,#2196f3,Vigente,FTE-006,Verificado en fuente secundaria
+BLQ-BA-SEN-02,CAM-BA-SEN,La Libertad Avanza,#9c27b0,Vigente,FTE-006,Verificado en fuente secundaria
+BLQ-BA-SEN-03,CAM-BA-SEN,PRO,#ffeb3b,Vigente,FTE-006,Verificado en fuente secundaria
+BLQ-BA-SEN-04,CAM-BA-SEN,Unión y Libertad,#9e9e9e,Vigente,FTE-006,Verificado en fuente secundaria
+BLQ-BA-SEN-05,CAM-BA-SEN,Hechos - UCR Identidad,#ec9cc3,Vigente,FTE-006,Verificado en fuente secundaria
+BLQ-BA-SEN-06,CAM-BA-SEN,UCR - Unión Cívica Radical,#f44336,Vigente,FTE-006,Verificado en fuente secundaria
+BLQ-CABA-01,CAM-CABA-LEG,Fuerza por Buenos Aires,#2196f3,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-CABA-02,CAM-CABA-LEG,La Libertad Avanza,#9c27b0,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-CABA-03,CAM-CABA-LEG,Vamos por más,#ffeb3b,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-CABA-04,CAM-CABA-LEG,Confianza y Desarrollo,#9e9e9e,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-CABA-05,CAM-CABA-LEG,Ciudadanos Unidos / UCR,#f44336,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-CABA-06,CAM-CABA-LEG,Frente de Izquierda de los Trabajadores / PO,#302929,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-CABA-07,CAM-CABA-LEG,Transformación,#9e9e9e,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-COR-01,CAM-COR-LEG,Hacemos Unidos por Córdoba,#2e4ca4,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-COR-02,CAM-COR-LEG,Unión Cívica Radical,#f44336,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-COR-03,CAM-COR-LEG,Frente Cívico de Córdoba,#f49c8b,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-COR-04,CAM-COR-LEG,PRO,#ffeb3b,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-COR-05,CAM-COR-LEG,Construyendo Córdoba,#9e9e9e,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-COR-06,CAM-COR-LEG,Córdoba,#9e9e9e,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-COR-07,CAM-COR-LEG,Encuentro Vecinal Córdoba,#9e9e9e,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-COR-08,CAM-COR-LEG,Juntos Por El Interior,#9e9e9e,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-COR-09,CAM-COR-LEG,La Libertad Avanza,#9c27b0,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-COR-10,CAM-COR-LEG,MST en el FIT Unidad,#302929,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-COR-11,CAM-COR-LEG,Mejor Futuro,#9e9e9e,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-RN-01,CAM-RN-LEG,Alianza Juntos Somos Río Negro,#4bab44,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-RN-02,CAM-RN-LEG,PRO Unión Republicana,#ffeb3b,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-RN-03,CAM-RN-LEG,Partido Justicialista - Nuevo Encuentro,#2196f3,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-RN-04,CAM-RN-LEG,Vamos Con Todos,#2196f3,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-RN-05,CAM-RN-LEG,Cambia Río Negro (en Suspenso),#9e9e9e,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-RN-06,CAM-RN-LEG,Coalición Cívica ARI - Cambiemos,#70bd42,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-RN-07,CAM-RN-LEG,Primero Río Negro,#9e9e9e,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-RN-08,CAM-RN-LEG,Unión Cívica Radical,#f44336,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-LP-01,CAM-LP-LEG,Frente Justicialista Pampeano,#2196f3,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-LP-02,CAM-LP-LEG,Unión Cívica Radical,#f44336,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-LP-03,CAM-LP-LEG,PRO - MID,#ffeb3b,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-LP-04,CAM-LP-LEG,Comunidad Organizada,#9e9e9e,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-CH-01,CAM-CH-LEG,Despierta Chubut,#fa9708,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-CH-02,CAM-CH-LEG,Arriba Chubut,#2196f3,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-CH-03,CAM-CH-LEG,Chubut unido,#9e9e9e,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-CH-04,CAM-CH-LEG,Primero Chubut - CET,#9e9e9e,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-CH-05,CAM-CH-LEG,Familia Chubutense,#9e9e9e,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-CH-06,CAM-CH-LEG,Frente de Izquierda y de Trabajadores Unidad,#302929,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-CH-07,CAM-CH-LEG,Partido Independiente del Chubut,#9e9e9e,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-TF-01,CAM-TF-LEG,FORJA, #2c2d79 ,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-TF-02,CAM-TF-LEG,Partido Justicialista,#2196f3,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-TF-03,CAM-TF-LEG,La Libertad Avanza,#9c27b0,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-TF-04,CAM-TF-LEG,MOPOF,#9e9e9e,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-TF-05,CAM-TF-LEG,Somos Fueguinos,#ba6362 ,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-TF-06,CAM-TF-LEG,Partido Verde,#8cb43b,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-TF-07,CAM-TF-LEG,Provincia Grande,#9e9e9e,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-TF-08,CAM-TF-LEG,Sumemos Tolhuin,#9e9e9e,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-TUC-01,CAM-TUC-LEG,Justicialista,#2196f3,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-TUC-02,CAM-TUC-LEG,Compromiso Tucumán,#9e9e9e,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-TUC-03,CAM-TUC-LEG,Fuerza Republicana,#232e55,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-TUC-04,CAM-TUC-LEG,Avanza Tucumán,#7b232c,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-TUC-05,CAM-TUC-LEG,Cambia Tucumán,#f44336,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-TUC-06,CAM-TUC-LEG,Compromiso con la libertad,#9c27b0,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-TUC-07,CAM-TUC-LEG,Lealtad peronista,#2196f3,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-TUC-08,CAM-TUC-LEG,Movimiento Libres Del Sur,#9e9e9e,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-TUC-09,CAM-TUC-LEG,Movimiento radical Tucumán,#f44336,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-TUC-10,CAM-TUC-LEG,Radicalismo federal,#f44336,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-TUC-11,CAM-TUC-LEG,Trabajando por Tucumán,#f44336,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-TUC-12,CAM-TUC-LEG,Valores para Tucumán - UCR,#f44336,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-JUJ-01,CAM-JUJ-LEG,Jujuy Crece,#fa9708,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-JUJ-02,CAM-JUJ-LEG,Frente Justicialista,#2196f3,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-JUJ-03,CAM-JUJ-LEG,La Libertad Avanza,#9c27b0,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-JUJ-04,CAM-JUJ-LEG,PTS - Frente de Izquierda,#302929,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-JUJ-05,CAM-JUJ-LEG,Primero Jujuy,#9e9e9e,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SDE-01,CAM-SDE-LEG,Encuentro Cívico,#d33e44,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SDE-02,CAM-SDE-LEG,Fuerza Patria Peronista,#2196f3,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SDE-03,CAM-SDE-LEG,Despierta Santiago,#ffeb3b,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SDE-04,CAM-SDE-LEG,La Libertad Avanza,#9c27b0,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SJ-01,CAM-SJ-LEG,Justicialista,#2196f3,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SJ-02,CAM-SJ-LEG,Producción y Trabajo,#0e6bb4 ,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SJ-03,CAM-SJ-LEG,Bloquista,#33c29a,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SJ-04,CAM-SJ-LEG,San Juan Vuelve - P.T.P.,#2ca4dc,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SJ-05,CAM-SJ-LEG,Actuar,#9e9e9e,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SJ-06,CAM-SJ-LEG,Crecer,#9e9e9e,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SJ-07,CAM-SJ-LEG,Del Este - Primero Angaco,#9e9e9e,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SJ-08,CAM-SJ-LEG,Frente Renovador San Juan,#2ca4dc,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SJ-09,CAM-SJ-LEG,La Libertad Avanza - ADN,#9c27b0,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SJ-10,CAM-SJ-LEG,Mejor Nosotros,#9e9e9e,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SJ-11,CAM-SJ-LEG,PRO,#ffeb3b,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SJ-12,CAM-SJ-LEG,San Juan Te Quiero,#9e9e9e,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SJ-13,CAM-SJ-LEG,UCR,#f44336,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-NQN-01,CAM-NQN-LEG,Movimiento Popular Neuquino,#3374ff,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-NQN-02,CAM-NQN-LEG,Comunidad,#ce4ef5,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-NQN-03,CAM-NQN-LEG,PRO-Propuesta Republicana -Nuevo Compromiso Neuquino,#ffeb3b,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-NQN-04,CAM-NQN-LEG,Democracia Neuquén,#9e9e9e,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-NQN-05,CAM-NQN-LEG,Unión por la Patria,#2196f3,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-NQN-06,CAM-NQN-LEG,Fuerza Libertaria,#d1ddf0,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-NQN-07,CAM-NQN-LEG,Arriba,#08f036,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-NQN-08,CAM-NQN-LEG,Avanzar,#ef701e,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-NQN-09,CAM-NQN-LEG,Cumplir,#c4c68a,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-NQN-10,CAM-NQN-LEG,Frente de Izquierda y de los Trabajadores Unidad,#302929,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-NQN-11,CAM-NQN-LEG,Juntos,#9fe3e3,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-NQN-12,CAM-NQN-LEG,Juntos por el Cambio NQN-UCR,#f44336,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-NQN-13,CAM-NQN-LEG,Neuquén Federal,#dfa9ce,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-NQN-14,CAM-NQN-LEG,Partido de los Trabajadores Socialistas- Frente de Izquierda y de los Trabajadores Unidad,#302929,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SC-01,CAM-SC-LEG,Por Santa Cruz,#0567b2,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SC-02,CAM-SC-LEG,Unión por la Patria,#2196f3,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SC-03,CAM-SC-LEG,Santa Cruz Adelante,#f44336,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SC-04,CAM-SC-LEG,Coalición Cívica,#70bd42,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SC-05,CAM-SC-LEG,Diputados Independientes,#9e9e9e,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SC-06,CAM-SC-LEG,Movere,#73b325,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SC-07,CAM-SC-LEG,Santa Cruz Somos Todos,#367491,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-ER-DIP-01,CAM-ER-DIP,Juntos por Entre Ríos,#fa9708,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-ER-DIP-02,CAM-ER-DIP,Más para Entre Ríos,#2196f3,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-ER-DIP-03,CAM-ER-DIP,La Libertad Avanza,#9c27b0,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-ER-DIP-04,CAM-ER-DIP,La Libertad Entre Ríos,#9e9e9e,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-ER-DIP-05,CAM-ER-DIP,Partido Conservador Popular,#9e9e9e,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-ER-SEN-01,CAM-ER-SEN,Juntos por Entre Ríos,#fa9708,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-ER-SEN-02,CAM-ER-SEN,Más para Entre Ríos,#2196f3,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-ER-SEN-03,CAM-ER-SEN,Frente Cimarrón,#9e9e9e,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-ER-SEN-04,CAM-ER-SEN,Hacer Futuro,#9e9e9e,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-ER-SEN-05,CAM-ER-SEN,Peronismo Federal,#9e9e9e,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-MZA-DIP-01,CAM-MZA-DIP,Unión Cívica Radical,#f44336,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-MZA-DIP-02,CAM-MZA-DIP,La Libertad Avanza,#9c27b0,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-MZA-DIP-03,CAM-MZA-DIP,Partido Justicialista,#2196f3,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-MZA-DIP-04,CAM-MZA-DIP,PRO Propuesta Republicana,#ffeb3b,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-MZA-DIP-05,CAM-MZA-DIP,Fuerza Patria,#2196f3,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-MZA-DIP-06,CAM-MZA-DIP,La Unión Mendocina,#fa9708,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-MZA-DIP-07,CAM-MZA-DIP,Bloque de los Jubilados Auténticos,#9e9e9e,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-MZA-DIP-08,CAM-MZA-DIP,Mejor Mendoza,#9e9e9e,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-MZA-DIP-09,CAM-MZA-DIP,Mendocinos por la Libertad,#9e9e9e,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-MZA-DIP-10,CAM-MZA-DIP,Renovador Mendoza Línea Nacional,#2ca4dc,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-MZA-DIP-11,CAM-MZA-DIP,Unión PRO,#ffeb3b,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-MZA-SEN-01,CAM-MZA-SEN,Cambia Mendoza,#f44336,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-MZA-SEN-02,CAM-MZA-SEN,La Libertad Avanza,#9c27b0,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-MZA-SEN-03,CAM-MZA-SEN,Partido Justicialista,#2196f3,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-MZA-SEN-04,CAM-MZA-SEN,Unión Mendocina,#fa9708,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-MZA-SEN-05,CAM-MZA-SEN,Fuerza Patria,#2196f3,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-MZA-SEN-06,CAM-MZA-SEN,PRO,#ffeb3b,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-MZA-SEN-07,CAM-MZA-SEN,Partido Demócrata,#1b2c6c,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-MZA-SEN-08,CAM-MZA-SEN,Partido Verde,#8cb43b,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-MZA-SEN-09,CAM-MZA-SEN,Podemos Encuentro Peronista,#9e9e9e,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-CHA-LEG-01,CAM-CHA-LEG,CHACO PUEDE,#f44336,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-CHA-LEG-02,CAM-CHA-LEG,BLOQUE JUSTICIALISTA,#2196f3,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-CHA-LEG-03,CAM-CHA-LEG,BLOQUE PRIMERO CHACO,#2196f3,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-CHA-LEG-04,CAM-CHA-LEG,BLOQUE LA LIBERTAD AVANZA,#9c27b0,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-CHA-LEG-05,CAM-CHA-LEG,BLOQUE PRO - PROPUESTA REPUBLICANA,#ffeb3b,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-CHA-LEG-06,CAM-CHA-LEG,BLOQUE FRENTE GRANDE,#9e9e9e,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-CHA-LEG-07,CAM-CHA-LEG,BLOQUE NUEVO PAIS,#9e9e9e,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-CHA-LEG-08,CAM-CHA-LEG,FRENTE RENOVADOR,#2ca4dc,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-CHA-LEG-09,CAM-CHA-LEG,PARTIDO DEL TRABAJO Y EL PUEBLO,#9e9e9e,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-CAT-DIP-01,CAM-CAT-DIP,Frente de Todos,#2196f3,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-CAT-DIP-02,CAM-CAT-DIP,La Libertad Avanza,#9c27b0,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-CAT-DIP-03,CAM-CAT-DIP,Generar,#9e9e9e,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-CAT-DIP-04,CAM-CAT-DIP,MID - Movimiento Integración y Desarrollo,#0f826d,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-CAT-DIP-05,CAM-CAT-DIP,Unión Cívica Radical,#f44336,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-CAT-DIP-06,CAM-CAT-DIP,Fuerza Catamarca,#9e9e9e,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-CAT-DIP-07,CAM-CAT-DIP,Propuesta Republicana,#ffeb3b,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-CAT-SEN-01,CAM-CAT-SEN,Frente de Todos,#2196f3,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-CAT-SEN-02,CAM-CAT-SEN,Unión Cívica Radical,#f44336,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-CTES-DIP-01,CAM-CTES-DIP,Vamos Corrientes,#fa9708,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-CTES-DIP-02,CAM-CTES-DIP,Frente Renovador,#2ca4dc,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-CTES-DIP-03,CAM-CTES-DIP,Partido Justicialista (P.J.),#2196f3,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-CTES-DIP-04,CAM-CTES-DIP,Encuentro por Corrientes,#9e9e9e,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-CTES-DIP-05,CAM-CTES-DIP,Alianza Esquina crece,#9e9e9e,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-CTES-DIP-06,CAM-CTES-DIP,Encuentro Liberal,#9e9e9e,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-CTES-DIP-07,CAM-CTES-DIP,La Libertad Avanza,#9c27b0,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-CTES-DIP-08,CAM-CTES-DIP,Norte Grande,#9e9e9e,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-CTES-DIP-09,CAM-CTES-DIP,Nuevo País,#9e9e9e,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-CTES-SEN-01,CAM-CTES-SEN,Unión Cívica Radical,#f44336,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-CTES-SEN-02,CAM-CTES-SEN,Partido Justicialista,#2196f3,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-CTES-SEN-03,CAM-CTES-SEN,Partido Liberal,#9e9e9e,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-CTES-SEN-04,CAM-CTES-SEN,Propuesta Republicana,#ffeb3b,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-FOR-01,CAM-FOR-LEG,Partido Justicialista,#2196f3,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-FOR-02,CAM-FOR-LEG,Unión Cívica Radical,#f44336,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-FOR-03,CAM-FOR-LEG,"Libertad, Progreso y Trabajo",#9e9e9e,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-FOR-04,CAM-FOR-LEG,Nuevo País,#9e9e9e,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-LR-01,CAM-LR-LEG,Partido Justicialista,#2196f3,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-LR-02,CAM-LR-LEG,La Libertad Avanza,#9c27b0,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-LR-03,CAM-LR-LEG,Dignidad y Justicia,#9e9e9e,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-LR-04,CAM-LR-LEG,Fuerza Patria,#2196f3,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-LR-05,CAM-LR-LEG,Unión Cívica Radical,#f44336,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-MIS-01,CAM-MIS-LEG,Movimiento por lo que Viene,#042c74 ,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-MIS-02,CAM-MIS-LEG,Frente Encuentro Misionero,#046433,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-MIS-03,CAM-MIS-LEG,La Libertad Avanza,#9c27b0,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-MIS-04,CAM-MIS-LEG,Partido Agrario y Social,#2cac35 ,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-MIS-05,CAM-MIS-LEG,Unión Cívica Radical,#f44336,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-MIS-06,CAM-MIS-LEG,Algo Nuevo por la Dignidad de los Trabajadores,#9e9e9e,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-MIS-07,CAM-MIS-LEG,Por la Vida y los Valores,#9e9e9e,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-MIS-08,CAM-MIS-LEG,Partido Libertario,#9e9e9e,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-MIS-09,CAM-MIS-LEG,Por Misiones y la Libertad,#9e9e9e,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-MIS-10,CAM-MIS-LEG,Propuesta Republicana,#ffeb3b,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SAL-DIP-01,CAM-SAL-DIP,Todos por Salta,#a0242c ,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SAL-DIP-02,CAM-SAL-DIP,La Libertad Avanza,#9c27b0,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SAL-DIP-03,CAM-SAL-DIP,Por Salta,#a0242c ,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SAL-DIP-04,CAM-SAL-DIP,Por Guachipas y por General Güemes,#a0242c ,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SAL-DIP-05,CAM-SAL-DIP,Conservador Popular,#9e9e9e,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SAL-DIP-06,CAM-SAL-DIP,Dr. René Favaloro,#a0242c ,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SAL-DIP-07,CAM-SAL-DIP,Griselda Galleguillos,#a0242c ,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SAL-DIP-08,CAM-SAL-DIP,Partido de la Reconquista,#243468 ,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SAL-DIP-09,CAM-SAL-DIP,Salta Independiente,#a0242c ,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SAL-DIP-10,CAM-SAL-DIP,Unión Cívica Radical,#f44336,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SAL-DIP-11,CAM-SAL-DIP,Unión Salteña - UCR,#f44336,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SAL-SEN-01,CAM-SAL-SEN,Compromiso por Salta,#a0242c ,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SAL-SEN-02,CAM-SAL-SEN,Unidos por Salta,#a0242c ,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SAL-SEN-03,CAM-SAL-SEN,Unidad,#a0242c ,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SAL-SEN-04,CAM-SAL-SEN,17 de Junio,#a0242c ,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SAL-SEN-05,CAM-SAL-SEN,La Libertad Avanza,#9c27b0,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SL-DIP-01,CAM-SL-DIP,Ahora San Luis,#fa9708,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SL-DIP-02,CAM-SL-DIP,Frente Justicialista,#2196f3,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SL-DIP-03,CAM-SL-DIP,Unión por San Luis – Celeste Unidad,#2196f3,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SL-DIP-04,CAM-SL-DIP,Cambia San Luis – Avanzar,#fa9708,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SL-DIP-05,CAM-SL-DIP,Cambia San Luis – Frente Nuevo – Gente Nueva,#fa9708,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SL-DIP-06,CAM-SL-DIP,Cambia San Luis – Juntos,#fa9708,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SL-DIP-07,CAM-SL-DIP,Partido Tercera Posición,#9e9e9e,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SL-DIP-08,CAM-SL-DIP,Unión por San Luis – Integración Ciudadana,#2196f3,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SL-DIP-09,CAM-SL-DIP,Unión por San Luis – Juntos por San Martín,#2196f3,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SL-DIP-10,CAM-SL-DIP,Unión por San Luis – Juntos por Ayacucho,#2196f3,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SL-DIP-11,CAM-SL-DIP,Unión por San Luis – Nos Une la Esperanza,#2196f3,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SL-DIP-12,CAM-SL-DIP,Unión por San Luis – Unión por Chacabuco,#2196f3,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SL-SEN-01,CAM-SL-SEN,Ahora San Luis,#fa9708,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SL-SEN-02,CAM-SL-SEN,Frente Justicialista,#2196f3,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SF-DIP-01,CAM-SF-DIP,Unidos para Cambiar Santa Fe - Socialista,#fa9708,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SF-DIP-02,CAM-SF-DIP,Unidos para Cambiar Santa Fe - UCR,#fa9708,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SF-DIP-03,CAM-SF-DIP,Juntos Avancemos - Hacemos Santa Fe,#2196f3,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SF-DIP-04,CAM-SF-DIP,Somos Vida,#9e9e9e,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SF-DIP-05,CAM-SF-DIP,Frente Amplio por la Soberanía,#ee1a7d,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SF-DIP-06,CAM-SF-DIP,Unidos para Cambiar Santa Fe - PRO,#fa9708,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SF-DIP-07,CAM-SF-DIP,Unite por Santa Fe - Unidad por Santa Fe,#9e9e9e,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SF-DIP-08,CAM-SF-DIP,Del Barrio para la Gente,#9e9e9e,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SF-DIP-09,CAM-SF-DIP,Inspirar,#9e9e9e,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SF-DIP-10,CAM-SF-DIP,Juntos Avancemos - Compromiso Justicialista,#2196f3,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SF-DIP-11,CAM-SF-DIP,Juntos Avancemos - Construyendo Futuro,#2196f3,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SF-DIP-12,CAM-SF-DIP,Juntos Avancemos - Frente Renovador 100% Santafesino,#2196f3,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SF-DIP-13,CAM-SF-DIP,Juntos Avancemos - Santa Fe Sin Miedo,#2196f3,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SF-DIP-14,CAM-SF-DIP,Unidos para Cambiar Santa Fe - CREO,#fa9708,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SF-DIP-15,CAM-SF-DIP,Unidos para Cambiar Santa Fe - UNO,#fa9708,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SF-DIP-16,CAM-SF-DIP,Unite por Santa Fe - Unite,#9e9e9e,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SF-DIP-17,CAM-SF-DIP,Vida y Familia,#9e9e9e,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SF-SEN-01,CAM-SF-SEN,Unidos para Cambiar Santa Fe,#fa9708,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SF-SEN-02,CAM-SF-SEN,Partido Justicialista,#2196f3,Vigente,FTE-007,Verificado en fuente secundaria
+BLQ-SF-SEN-03,CAM-SF-SEN,Unite,#9e9e9e,Vigente,FTE-007,Verificado en fuente secundaria

@@ -1,0 +1,248 @@
+distrito_id,camara_id,nombre_distrito,tipo_division,unidad_base_id,capa_geojson,fuente_id,estado_verificacion
+DIS-BA-DIP-S1,CAM-BA-DIP,Primera,Sección electoral,,sin mapa todavía,FTE-003,
+DIS-BA-DIP-S2,CAM-BA-DIP,Segunda,Sección electoral,,sin mapa todavía,FTE-003,
+DIS-BA-DIP-S3,CAM-BA-DIP,Tercera,Sección electoral,,sin mapa todavía,FTE-003,
+DIS-BA-DIP-S4,CAM-BA-DIP,Cuarta,Sección electoral,,sin mapa todavía,FTE-003,
+DIS-BA-DIP-S5,CAM-BA-DIP,Quinta,Sección electoral,,sin mapa todavía,FTE-003,
+DIS-BA-DIP-S6,CAM-BA-DIP,Sexta,Sección electoral,,sin mapa todavía,FTE-003,
+DIS-BA-DIP-S7,CAM-BA-DIP,Séptima,Sección electoral,,sin mapa todavía,FTE-003,
+DIS-BA-DIP-S8,CAM-BA-DIP,Octava,Sección electoral,,sin mapa todavía,FTE-003,
+DIS-BA-SEN-S1,CAM-BA-SEN,Primera,Sección electoral,,sin mapa todavía,FTE-003,
+DIS-BA-SEN-S2,CAM-BA-SEN,Segunda,Sección electoral,,sin mapa todavía,FTE-003,
+DIS-BA-SEN-S3,CAM-BA-SEN,Tercera,Sección electoral,,sin mapa todavía,FTE-003,
+DIS-BA-SEN-S4,CAM-BA-SEN,Cuarta,Sección electoral,,sin mapa todavía,FTE-003,
+DIS-BA-SEN-S5,CAM-BA-SEN,Quinta,Sección electoral,,sin mapa todavía,FTE-003,
+DIS-BA-SEN-S6,CAM-BA-SEN,Sexta,Sección electoral,,sin mapa todavía,FTE-003,
+DIS-BA-SEN-S7,CAM-BA-SEN,Séptima,Sección electoral,,sin mapa todavía,FTE-003,
+DIS-BA-SEN-S8,CAM-BA-SEN,Octava,Sección electoral,,sin mapa todavía,FTE-003,
+DIS-CABA-UNICO,CAM-CABA-LEG,Distrito único,Distrito único,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-COR-D01,CAM-COR-LEG,Calamuchita,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-COR-D02,CAM-COR-LEG,Capital,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-COR-D03,CAM-COR-LEG,Colón,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-COR-D04,CAM-COR-LEG,Cruz del Eje,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-COR-D05,CAM-COR-LEG,General Roca,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-COR-D06,CAM-COR-LEG,General San Martín,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-COR-D07,CAM-COR-LEG,Ischilín,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-COR-D08,CAM-COR-LEG,Juárez Celman,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-COR-D09,CAM-COR-LEG,Marcos Juárez,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-COR-D10,CAM-COR-LEG,Minas,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-COR-D11,CAM-COR-LEG,Pocho,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-COR-D12,CAM-COR-LEG,Presidente Roque Sáenz Peña,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-COR-D13,CAM-COR-LEG,Punilla,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-COR-D14,CAM-COR-LEG,Río Cuarto,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-COR-D15,CAM-COR-LEG,Río Primero,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-COR-D16,CAM-COR-LEG,Río Seco,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-COR-D17,CAM-COR-LEG,Río Segundo,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-COR-D18,CAM-COR-LEG,San Alberto,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-COR-D19,CAM-COR-LEG,San Javier,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-COR-D20,CAM-COR-LEG,San Justo,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-COR-D21,CAM-COR-LEG,Santa María,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-COR-D22,CAM-COR-LEG,Sobremonte,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-COR-D23,CAM-COR-LEG,Tercero Arriba,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-COR-D24,CAM-COR-LEG,Totoral,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-COR-D25,CAM-COR-LEG,Tulumba,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-COR-D26,CAM-COR-LEG,Unión,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-COR-UNICO,CAM-COR-LEG,Distrito único,Distrito único,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-RN-C01,CAM-RN-LEG,Alto Valle Centro,Circuito,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-RN-C02,CAM-RN-LEG,Alto Valle Este,Circuito,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-RN-C03,CAM-RN-LEG,Alto Valle Oeste,Circuito,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-RN-C04,CAM-RN-LEG,Línea Sur,Circuito,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-RN-C05,CAM-RN-LEG,Valle Inferior,Circuito,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-RN-C06,CAM-RN-LEG,Valle Medio,Circuito,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-RN-C07,CAM-RN-LEG,Zona Andina,Circuito,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-RN-C08,CAM-RN-LEG,Zona Atlántica,Circuito,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-RN-POB,CAM-RN-LEG,Representación poblacional,Representación poblacional,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-LP-UNICO,CAM-LP-LEG,Distrito único,Distrito único,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-CH-UNICO,CAM-CH-LEG,Distrito único,Distrito único,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-TF-UNICO,CAM-TF-LEG,Distrito único,Distrito único,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-TUC-S1,CAM-TUC-LEG,Sección I - Capital,Sección electoral,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-TUC-S2,CAM-TUC-LEG,Sección II - Este,Sección electoral,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-TUC-S3,CAM-TUC-LEG,Sección III - Oeste,Sección electoral,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-JUJ-UNICO,CAM-JUJ-LEG,Distrito único,Distrito único,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SDE-UNICO,CAM-SDE-LEG,Distrito único,Distrito único,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SJ-D01,CAM-SJ-LEG,25 de Mayo,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SJ-D02,CAM-SJ-LEG,9 de Julio,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SJ-D03,CAM-SJ-LEG,Albardón,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SJ-D04,CAM-SJ-LEG,Angaco,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SJ-D05,CAM-SJ-LEG,Calingasta,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SJ-D06,CAM-SJ-LEG,Capital,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SJ-D07,CAM-SJ-LEG,Caucete,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SJ-D08,CAM-SJ-LEG,Chimbas,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SJ-D09,CAM-SJ-LEG,Iglesia,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SJ-D10,CAM-SJ-LEG,Jáchal,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SJ-D11,CAM-SJ-LEG,Pocito,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SJ-D12,CAM-SJ-LEG,Rawson,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SJ-D13,CAM-SJ-LEG,Rivadavia,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SJ-D14,CAM-SJ-LEG,San Martín,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SJ-D15,CAM-SJ-LEG,Santa Lucía,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SJ-D16,CAM-SJ-LEG,Sarmiento,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SJ-D17,CAM-SJ-LEG,Ullum,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SJ-D18,CAM-SJ-LEG,Valle Fértil,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SJ-D19,CAM-SJ-LEG,Zonda,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SJ-UNICO,CAM-SJ-LEG,Distrito único,Distrito único,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-NQN-UNICO,CAM-NQN-LEG,Distrito único,Distrito único,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SC-M01,CAM-SC-LEG,28 de Noviembre,Municipio,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SC-M02,CAM-SC-LEG,Caleta Olivia,Municipio,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SC-M03,CAM-SC-LEG,Comandante Luis Piedrabuena,Municipio,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SC-M04,CAM-SC-LEG,El Calafate,Municipio,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SC-M05,CAM-SC-LEG,Gobernador Gregores,Municipio,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SC-M06,CAM-SC-LEG,Las Heras,Municipio,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SC-M07,CAM-SC-LEG,Los Antiguos,Municipio,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SC-M08,CAM-SC-LEG,Perito Moreno,Municipio,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SC-M09,CAM-SC-LEG,Pico Truncado,Municipio,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SC-M10,CAM-SC-LEG,Puerto Deseado,Municipio,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SC-M11,CAM-SC-LEG,Puerto San Julián,Municipio,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SC-M12,CAM-SC-LEG,Puerto Santa Cruz,Municipio,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SC-M13,CAM-SC-LEG,Río Gallegos,Municipio,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SC-M14,CAM-SC-LEG,Río Turbio,Municipio,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SC-UNICO,CAM-SC-LEG,Distrito único,Distrito único,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-ER-DIP-UNICO,CAM-ER-DIP,Distrito único,Distrito único,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-ER-SEN-D01,CAM-ER-SEN,Colón,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-ER-SEN-D02,CAM-ER-SEN,Concordia,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-ER-SEN-D03,CAM-ER-SEN,Diamante,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-ER-SEN-D04,CAM-ER-SEN,Federación,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-ER-SEN-D05,CAM-ER-SEN,Federal,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-ER-SEN-D06,CAM-ER-SEN,Feliciano,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-ER-SEN-D07,CAM-ER-SEN,Gualeguay,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-ER-SEN-D08,CAM-ER-SEN,Gualeguaychú,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-ER-SEN-D09,CAM-ER-SEN,Islas del Ibicuy,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-ER-SEN-D10,CAM-ER-SEN,La Paz,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-ER-SEN-D11,CAM-ER-SEN,Nogoyá,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-ER-SEN-D12,CAM-ER-SEN,Paraná,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-ER-SEN-D13,CAM-ER-SEN,San Salvador,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-ER-SEN-D14,CAM-ER-SEN,Tala,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-ER-SEN-D15,CAM-ER-SEN,Uruguay,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-ER-SEN-D16,CAM-ER-SEN,Victoria,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-ER-SEN-D17,CAM-ER-SEN,Villaguay,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-MZA-DIP-S1,CAM-MZA-DIP,Sección Primera,Sección electoral,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-MZA-DIP-S2,CAM-MZA-DIP,Sección Segunda,Sección electoral,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-MZA-DIP-S3,CAM-MZA-DIP,Sección Tercera,Sección electoral,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-MZA-DIP-S4,CAM-MZA-DIP,Sección Cuarta,Sección electoral,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-MZA-SEN-S1,CAM-MZA-SEN,Sección Primera,Sección electoral,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-MZA-SEN-S2,CAM-MZA-SEN,Sección Segunda,Sección electoral,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-MZA-SEN-S3,CAM-MZA-SEN,Sección Tercera,Sección electoral,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-MZA-SEN-S4,CAM-MZA-SEN,Sección Cuarta,Sección electoral,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-CHA-LEG-UNICO,CAM-CHA-LEG,Distrito único,Distrito único,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-CAT-DIP-UNICO,CAM-CAT-DIP,Distrito único,Distrito único,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-CAT-SEN-D01,CAM-CAT-SEN,Ambato,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-CAT-SEN-D02,CAM-CAT-SEN,Ancasti,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-CAT-SEN-D03,CAM-CAT-SEN,Andalgalá,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-CAT-SEN-D04,CAM-CAT-SEN,Antofagasta de la Sierra,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-CAT-SEN-D05,CAM-CAT-SEN,Belén,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-CAT-SEN-D06,CAM-CAT-SEN,Capayán,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-CAT-SEN-D07,CAM-CAT-SEN,Capital,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-CAT-SEN-D08,CAM-CAT-SEN,El Alto,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-CAT-SEN-D09,CAM-CAT-SEN,Fray Mamerto Esquiú,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-CAT-SEN-D10,CAM-CAT-SEN,La Paz,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-CAT-SEN-D11,CAM-CAT-SEN,Paclín,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-CAT-SEN-D12,CAM-CAT-SEN,Pomán,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-CAT-SEN-D13,CAM-CAT-SEN,Santa María,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-CAT-SEN-D14,CAM-CAT-SEN,Santa Rosa,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-CAT-SEN-D15,CAM-CAT-SEN,Tinogasta,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-CAT-SEN-D16,CAM-CAT-SEN,Valle Viejo,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-CTES-DIP-UNICO,CAM-CTES-DIP,Distrito único,Distrito único,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-CTES-SEN-UNICO,CAM-CTES-SEN,Distrito único,Distrito único,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-FOR-UNICO,CAM-FOR-LEG,Distrito único,Distrito único,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-LR-D01,CAM-LR-LEG,Ángel V. Peñaloza,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-LR-D02,CAM-LR-LEG,Arauco,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-LR-D03,CAM-LR-LEG,Belgrano,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-LR-D04,CAM-LR-LEG,Capital,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-LR-D05,CAM-LR-LEG,Castro Barros,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-LR-D06,CAM-LR-LEG,Chamical,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-LR-D07,CAM-LR-LEG,Chilecito,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-LR-D08,CAM-LR-LEG,Facundo Quiroga,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-LR-D09,CAM-LR-LEG,Famatina,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-LR-D10,CAM-LR-LEG,Felipe Varela,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-LR-D11,CAM-LR-LEG,Independencia,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-LR-D12,CAM-LR-LEG,Lamadrid,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-LR-D13,CAM-LR-LEG,Ocampo,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-LR-D14,CAM-LR-LEG,Rosario Vera Peñaloza,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-LR-D15,CAM-LR-LEG,San Blas de los Sauces,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-LR-D16,CAM-LR-LEG,San Martín,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-LR-D17,CAM-LR-LEG,Sanagasta,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-LR-D18,CAM-LR-LEG,Vinchina,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-MIS-UNICO,CAM-MIS-LEG,Distrito único,Distrito único,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SAL-DIP-D01,CAM-SAL-DIP,Anta,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SAL-DIP-D02,CAM-SAL-DIP,Cachi,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SAL-DIP-D03,CAM-SAL-DIP,Cafayate,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SAL-DIP-D04,CAM-SAL-DIP,Capital,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SAL-DIP-D05,CAM-SAL-DIP,Cerrillos,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SAL-DIP-D06,CAM-SAL-DIP,Chicoana,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SAL-DIP-D07,CAM-SAL-DIP,General Güemes,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SAL-DIP-D08,CAM-SAL-DIP,General José de San Martín,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SAL-DIP-D09,CAM-SAL-DIP,Guachipas,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SAL-DIP-D10,CAM-SAL-DIP,Iruya,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SAL-DIP-D11,CAM-SAL-DIP,La Caldera,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SAL-DIP-D12,CAM-SAL-DIP,La Candelaria,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SAL-DIP-D13,CAM-SAL-DIP,La Poma,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SAL-DIP-D14,CAM-SAL-DIP,La Viña,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SAL-DIP-D15,CAM-SAL-DIP,Los Andes,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SAL-DIP-D16,CAM-SAL-DIP,Metán,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SAL-DIP-D17,CAM-SAL-DIP,Molinos,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SAL-DIP-D18,CAM-SAL-DIP,Orán,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SAL-DIP-D19,CAM-SAL-DIP,Rivadavia,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SAL-DIP-D20,CAM-SAL-DIP,Rosario de la Frontera,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SAL-DIP-D21,CAM-SAL-DIP,Rosario de Lerma,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SAL-DIP-D22,CAM-SAL-DIP,San Carlos,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SAL-DIP-D23,CAM-SAL-DIP,Santa Victoria,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SAL-SEN-D01,CAM-SAL-SEN,Anta,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SAL-SEN-D02,CAM-SAL-SEN,Cachi,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SAL-SEN-D03,CAM-SAL-SEN,Cafayate,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SAL-SEN-D04,CAM-SAL-SEN,Capital,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SAL-SEN-D05,CAM-SAL-SEN,Cerrillos,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SAL-SEN-D06,CAM-SAL-SEN,Chicoana,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SAL-SEN-D07,CAM-SAL-SEN,General Güemes,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SAL-SEN-D08,CAM-SAL-SEN,General José de San Martín,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SAL-SEN-D09,CAM-SAL-SEN,Guachipas,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SAL-SEN-D10,CAM-SAL-SEN,Iruya,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SAL-SEN-D11,CAM-SAL-SEN,La Caldera,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SAL-SEN-D12,CAM-SAL-SEN,La Candelaria,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SAL-SEN-D13,CAM-SAL-SEN,La Poma,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SAL-SEN-D14,CAM-SAL-SEN,La Viña,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SAL-SEN-D15,CAM-SAL-SEN,Los Andes,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SAL-SEN-D16,CAM-SAL-SEN,Metán,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SAL-SEN-D17,CAM-SAL-SEN,Molinos,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SAL-SEN-D18,CAM-SAL-SEN,Orán,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SAL-SEN-D19,CAM-SAL-SEN,Rivadavia,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SAL-SEN-D20,CAM-SAL-SEN,Rosario de la Frontera,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SAL-SEN-D21,CAM-SAL-SEN,Rosario de Lerma,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SAL-SEN-D22,CAM-SAL-SEN,San Carlos,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SAL-SEN-D23,CAM-SAL-SEN,Santa Victoria,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SL-DIP-D01,CAM-SL-DIP,Ayacucho,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SL-DIP-D02,CAM-SL-DIP,Belgrano,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SL-DIP-D03,CAM-SL-DIP,Chacabuco,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SL-DIP-D04,CAM-SL-DIP,Coronel Pringles,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SL-DIP-D05,CAM-SL-DIP,General Pedernera,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SL-DIP-D06,CAM-SL-DIP,General San Martín,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SL-DIP-D07,CAM-SL-DIP,Gobernador Dupuy,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SL-DIP-D08,CAM-SL-DIP,Juan Martín de Pueyrredón,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SL-DIP-D09,CAM-SL-DIP,Junín,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SL-SEN-D01,CAM-SL-SEN,Ayacucho,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SL-SEN-D02,CAM-SL-SEN,Belgrano,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SL-SEN-D03,CAM-SL-SEN,Chacabuco,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SL-SEN-D04,CAM-SL-SEN,Coronel Pringles,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SL-SEN-D05,CAM-SL-SEN,General Pedernera,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SL-SEN-D06,CAM-SL-SEN,General San Martín,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SL-SEN-D07,CAM-SL-SEN,Gobernador Dupuy,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SL-SEN-D08,CAM-SL-SEN,Juan Martín de Pueyrredón,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SL-SEN-D09,CAM-SL-SEN,Junín,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SF-DIP-UNICO,CAM-SF-DIP,Distrito único,Distrito único,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SF-SEN-D01,CAM-SF-SEN,Belgrano,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SF-SEN-D02,CAM-SF-SEN,Caseros,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SF-SEN-D03,CAM-SF-SEN,Castellanos,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SF-SEN-D04,CAM-SF-SEN,Constitución,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SF-SEN-D05,CAM-SF-SEN,Garay,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SF-SEN-D06,CAM-SF-SEN,General López,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SF-SEN-D07,CAM-SF-SEN,General Obligado,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SF-SEN-D08,CAM-SF-SEN,Iriondo,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SF-SEN-D09,CAM-SF-SEN,La Capital,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SF-SEN-D10,CAM-SF-SEN,Las Colonias,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SF-SEN-D11,CAM-SF-SEN,Nueve de Julio,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SF-SEN-D12,CAM-SF-SEN,Rosario,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SF-SEN-D13,CAM-SF-SEN,San Cristóbal,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SF-SEN-D14,CAM-SF-SEN,San Javier,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SF-SEN-D15,CAM-SF-SEN,San Jerónimo,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SF-SEN-D16,CAM-SF-SEN,San Justo,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SF-SEN-D17,CAM-SF-SEN,San Lorenzo,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SF-SEN-D18,CAM-SF-SEN,San Martín,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria
+DIS-SF-SEN-D19,CAM-SF-SEN,Vera,Departamento,,sin mapa,FTE-007,Verificado en fuente secundaria

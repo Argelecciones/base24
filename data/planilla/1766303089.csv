@@ -1,0 +1,33 @@
+camara_id,jurisdiccion_id,nombre_camara,tipo_camara,total_bancas,mandato_anios,renovacion,sistema_electoral,sitio_oficial,fuente_id,estado_verificacion,fecha_actualizacion
+CAM-BA-DIP,JUR-BA,Cámara de Diputados de la Provincia de Buenos Aires,Diputados,92,4,Por mitades cada 2 años,"Ocho secciones electorales (15, 11, 18, 14, 11, 11, 6 y 6). Representación proporcional por cociente electoral (Hare), Ley 5109",,,Verificado en fuente oficial,2026-11-09
+CAM-BA-SEN,JUR-BA,Cámara de Senadores de la Provincia de Buenos Aires,Senado,46,4,Por mitades cada 2 años,"Ocho secciones electorales (8, 5, 9, 7, 5, 6, 3 y 3). Representación proporcional por cociente electoral (Hare), Ley 5109",,,Verificado en fuente oficial,2026-11-09
+CAM-CABA-LEG,JUR-CABA,Legislatura de la Ciudad Autónoma de Buenos Aires,Unicameral,60,4,Por mitades cada 2 años,Distrito único,,FTE-007,Verificado en fuente oficial,2026-11-09
+CAM-COR-LEG,JUR-COR,Legislatura de la Provincia de Córdoba,Unicameral,70,4,Total cada 4 años,Mixto: 44 por distrito único y 26 por departamento,,FTE-007,Verificado en fuente oficial,2026-11-09
+CAM-RN-LEG,JUR-RN,Legislatura de la Provincia de Río Negro,Unicameral,46,4,Total cada 4 años,Mixto: 24 por circuito y 22 por representación poblacional,,FTE-007,Verificado en fuente oficial,2026-11-09
+CAM-LP-LEG,JUR-LP,Legislatura de la Provincia de La Pampa,Unicameral,30,4,Total cada 4 años,Distrito único,,FTE-007,Verificado en fuente oficial,2026-11-09
+CAM-CH-LEG,JUR-CH,Legislatura de la Provincia del Chubut,Unicameral,27,4,Total cada 4 años,Distrito único,,FTE-007,Verificado en fuente oficial,2026-11-09
+CAM-TF-LEG,JUR-TF,"Legislatura de la Provincia de Tierra del Fuego, Antártida e Islas del Atlántico Sur",Unicameral,15,4,Total cada 4 años,Distrito único,,FTE-007,Verificado en fuente oficial,2026-11-09
+CAM-TUC-LEG,JUR-TUC,Legislatura de la Provincia de Tucumán,Unicameral,49,4,Total cada 4 años,"Tres secciones electorales: I Capital (19), II Este (12) y III Oeste (18)",,FTE-007,Verificado en fuente oficial,2026-11-09
+CAM-JUJ-LEG,JUR-JUJ,Legislatura de la Provincia de Jujuy,Unicameral,48,4,Por mitades cada 2 años,Distrito único,,FTE-007,Verificado en fuente oficial,2026-11-09
+CAM-SDE-LEG,JUR-SDE,Legislatura de la Provincia de Santiago del Estero,Unicameral,40,4,Total cada 4 años,Distrito único,,FTE-007,Verificado en fuente oficial,2026-11-09
+CAM-SJ-LEG,JUR-SJ,Legislatura de la Provincia de San Juan,Unicameral,36,4,Total cada 4 años,Mixto: 17 por distrito único y 19 por departamento,,FTE-007,Verificado en fuente oficial,2026-11-09
+CAM-NQN-LEG,JUR-NQN,Legislatura de la Provincia del Neuquén,Unicameral,35,4,Total cada 4 años,Distrito único,,FTE-007,Verificado en fuente oficial,2026-11-09
+CAM-SC-LEG,JUR-SC,Legislatura de la Provincia de Santa Cruz,Unicameral,24,4,Total cada 4 años,Mixto: 10 por distrito único y 14 por municipio,,FTE-007,Verificado en fuente oficial,2026-11-09
+CAM-ER-DIP,JUR-ER,Cámara de Diputados de la Provincia de Entre Ríos,Diputados,34,4,Total cada 4 años,Distrito único,,FTE-007,Verificado en fuente secundaria,2026-11-12
+CAM-ER-SEN,JUR-ER,Senado de la Provincia de Entre Ríos,Senado,17,4,Total cada 4 años,Un senador por departamento (17 departamentos),,FTE-007,Verificado en fuente secundaria,2026-11-12
+CAM-MZA-DIP,JUR-MZA,Cámara de Diputados de la Provincia de Mendoza,Diputados,48,4,Por mitades cada 2 años,"Cuatro secciones electorales (16, 12, 10 y 10)",,FTE-007,Verificado en fuente secundaria,2026-11-12
+CAM-MZA-SEN,JUR-MZA,Senado de la Provincia de Mendoza,Senado,38,4,Por mitades cada 2 años,"Cuatro secciones electorales (12, 10, 8 y 8)",,FTE-007,Verificado en fuente secundaria,2026-11-12
+CAM-CHA-LEG,JUR-CHA,Legislatura de la Provincia del Chaco,Unicameral,32,4,Por mitades cada 2 años,Distrito único,,FTE-007,Verificado en fuente secundaria,2026-11-12
+CAM-CAT-DIP,JUR-CAT,Cámara de Diputados de la Provincia de Catamarca,Diputados,41,4,Por mitades cada 2 años,Distrito único,,FTE-007,Verificado en fuente secundaria,2026-11-12
+CAM-CAT-SEN,JUR-CAT,Senado de la Provincia de Catamarca,Senado,16,4,Por mitades cada 2 años,Un senador por departamento (16 departamentos),,FTE-007,Verificado en fuente secundaria,2026-11-12
+CAM-CTES-DIP,JUR-CTES,Cámara de Diputados de la Provincia de Corrientes,Diputados,30,4,Por mitades cada 2 años,Distrito único,,FTE-007,Verificado en fuente secundaria,2026-11-12
+CAM-CTES-SEN,JUR-CTES,Senado de la Provincia de Corrientes,Senado,15,6,Por tercios cada 2 años,Distrito único,,FTE-007,Verificado en fuente secundaria,2026-11-12
+CAM-FOR-LEG,JUR-FOR,Legislatura de la Provincia de Formosa,Unicameral,30,4,Por mitades cada 2 años,Distrito único,,FTE-007,Verificado en fuente secundaria,2026-11-12
+CAM-LR-LEG,JUR-LR,Legislatura de la Provincia de La Rioja,Unicameral,36,4,Por mitades cada 2 años,"Por departamento (18 departamentos, entre 1 y 8 bancas)",,FTE-007,Verificado en fuente secundaria,2026-11-12
+CAM-MIS-LEG,JUR-MIS,Legislatura de la Provincia de Misiones,Unicameral,40,4,Por mitades cada 2 años,Distrito único,,FTE-007,Verificado en fuente secundaria,2026-11-12
+CAM-SAL-DIP,JUR-SAL,Cámara de Diputados de la Provincia de Salta,Diputados,60,4,Por mitades cada 2 años,"Por departamento (23 departamentos, entre 1 y 19 bancas)",,FTE-007,Verificado en fuente secundaria,2026-11-12
+CAM-SAL-SEN,JUR-SAL,Senado de la Provincia de Salta,Senado,23,4,Por mitades cada 2 años,Un senador por departamento (23 departamentos),,FTE-007,Verificado en fuente secundaria,2026-11-12
+CAM-SL-DIP,JUR-SL,Cámara de Diputados de la Provincia de San Luis,Diputados,43,4,Por mitades cada 2 años,"Por departamento (9 departamentos, entre 3 y 10 bancas)",,FTE-007,Verificado en fuente secundaria,2026-11-12
+CAM-SL-SEN,JUR-SL,Senado de la Provincia de San Luis,Senado,9,4,Por mitades cada 2 años,Un senador por departamento (9 departamentos),,FTE-007,Verificado en fuente secundaria,2026-11-12
+CAM-SF-DIP,JUR-SF,Cámara de Diputados de la Provincia de Santa Fe,Diputados,50,4,Total cada 4 años,Distrito único,,FTE-007,Verificado en fuente secundaria,2026-11-12
+CAM-SF-SEN,JUR-SF,Senado de la Provincia de Santa Fe,Senado,19,4,Total cada 4 años,Un senador por departamento (19 departamentos),,FTE-007,Verificado en fuente secundaria,2026-11-12
