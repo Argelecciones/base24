@@ -75,3 +75,28 @@ TRA-BA-SEN-SESIONESEXT-2025,CAM-BA-SEN,Sesiones por tipo (2025): extraordinarias
 TRA-NQN-LEG-PLANTA-2027,CAM-NQN-LEG,Planta de personal prevista (presupuesto),618,cargos,2027,FTE-033,Verificado en fuente oficial,"Cargos de planta previstos en el presupuesto 2027 de la Legislatura. Es una previsión, no un dato de ejecución",Personal
 TRA-NQN-LEG-PLANTAPERM-2027,CAM-NQN-LEG,Planta de personal por tipo (2027): permanente,378,cargos,2027,FTE-033,Verificado en fuente oficial,,Personal
 TRA-NQN-LEG-PLANTATEMP-2027,CAM-NQN-LEG,Planta de personal por tipo (2027): temporaria,240,cargos,2027,FTE-033,Verificado en fuente oficial,,Personal
+TRA-CABA-LEG-SESIONES-2025,CAM-CABA-LEG,Sesiones realizadas (año calendario),9,sesiones,2025,FTE-034,Verificado en fuente oficial,,Actividad legislativa
+TRA-CABA-LEG-SESIONESORD-2025,CAM-CABA-LEG,Sesiones por tipo (2025): ordinarias,5,sesiones,2025,FTE-034,Verificado en fuente oficial,,Actividad legislativa
+TRA-CABA-LEG-SESIONESESP-2025,CAM-CABA-LEG,Sesiones por tipo (2025): especiales,3,sesiones,2025,FTE-034,Verificado en fuente oficial,,Actividad legislativa
+TRA-CABA-LEG-SESIONESEXT-2025,CAM-CABA-LEG,Sesiones por tipo (2025): extraordinarias,1,sesiones,2025,FTE-034,Verificado en fuente oficial,,Actividad legislativa
+TRA-CABA-LEG-LEYES-2025,CAM-CABA-LEG,Leyes sancionadas por la Legislatura (año calendario),133,leyes,2025,FTE-034,Verificado en fuente oficial,,Actividad legislativa
+TRA-CABA-LEG-RESOL-2025,CAM-CABA-LEG,Resoluciones aprobadas (año calendario),492,resoluciones,2025,FTE-034,Verificado en fuente oficial,,Actividad legislativa
+TRA-CABA-LEG-DECLAR-2025,CAM-CABA-LEG,Declaraciones aprobadas (año calendario),863,declaraciones,2025,FTE-034,Verificado en fuente oficial,,Actividad legislativa
+TRA-CABA-LEG-PEDINF-2025,CAM-CABA-LEG,Pedidos de informes aprobados (año calendario),275,pedidos,2025,FTE-034,Verificado en fuente oficial,,Actividad legislativa
+TRA-CABA-LEG-RESPINF-2025,CAM-CABA-LEG,Respuestas a pedidos de informes recibidas (año calendario),163,respuestas,2025,FTE-034,Verificado en fuente oficial,,Actividad legislativa
+TRA-CABA-LEG-SESIONES-2024,CAM-CABA-LEG,Sesiones realizadas (año calendario),12,sesiones,2024,FTE-034,Verificado en fuente oficial,,Actividad legislativa
+TRA-CABA-LEG-SESIONESORD-2024,CAM-CABA-LEG,Sesiones por tipo (2024): ordinarias,11,sesiones,2024,FTE-034,Verificado en fuente oficial,,Actividad legislativa
+TRA-CABA-LEG-SESIONESEXT-2024,CAM-CABA-LEG,Sesiones por tipo (2024): extraordinarias,1,sesiones,2024,FTE-034,Verificado en fuente oficial,,Actividad legislativa
+TRA-CABA-LEG-LEYES-2024,CAM-CABA-LEG,Leyes sancionadas por la Legislatura (año calendario),94,leyes,2024,FTE-034,Verificado en fuente oficial,,Actividad legislativa
+TRA-CABA-LEG-RESOL-2024,CAM-CABA-LEG,Resoluciones aprobadas (año calendario),474,resoluciones,2024,FTE-034,Verificado en fuente oficial,,Actividad legislativa
+TRA-CABA-LEG-DECLAR-2024,CAM-CABA-LEG,Declaraciones aprobadas (año calendario),1055,declaraciones,2024,FTE-034,Verificado en fuente oficial,,Actividad legislativa
+TRA-CABA-LEG-PEDINF-2024,CAM-CABA-LEG,Pedidos de informes aprobados (año calendario),191,pedidos,2024,FTE-034,Verificado en fuente oficial,,Actividad legislativa
+TRA-CABA-LEG-RESPINF-2024,CAM-CABA-LEG,Respuestas a pedidos de informes recibidas (año calendario),145,respuestas,2024,FTE-034,Verificado en fuente oficial,,Actividad legislativa
+TRA-CABA-LEG-SESIONES-2023,CAM-CABA-LEG,Sesiones realizadas (año calendario),15,sesiones,2023,FTE-034,Verificado en fuente oficial,,Actividad legislativa
+TRA-CABA-LEG-SESIONESORD-2023,CAM-CABA-LEG,Sesiones por tipo (2023): ordinarias,11,sesiones,2023,FTE-034,Verificado en fuente oficial,,Actividad legislativa
+TRA-CABA-LEG-SESIONESESP-2023,CAM-CABA-LEG,Sesiones por tipo (2023): especiales,4,sesiones,2023,FTE-034,Verificado en fuente oficial,,Actividad legislativa
+TRA-CABA-LEG-LEYES-2023,CAM-CABA-LEG,Leyes sancionadas por la Legislatura (año calendario),97,leyes,2023,FTE-034,Verificado en fuente oficial,,Actividad legislativa
+TRA-CABA-LEG-RESOL-2023,CAM-CABA-LEG,Resoluciones aprobadas (año calendario),355,resoluciones,2023,FTE-034,Verificado en fuente oficial,,Actividad legislativa
+TRA-CABA-LEG-DECLAR-2023,CAM-CABA-LEG,Declaraciones aprobadas (año calendario),812,declaraciones,2023,FTE-034,Verificado en fuente oficial,,Actividad legislativa
+TRA-CABA-LEG-PEDINF-2023,CAM-CABA-LEG,Pedidos de informes aprobados (año calendario),106,pedidos,2023,FTE-034,Verificado en fuente oficial,,Actividad legislativa
+TRA-CABA-LEG-RESPINF-2023,CAM-CABA-LEG,Respuestas a pedidos de informes recibidas (año calendario),165,respuestas,2023,FTE-034,Verificado en fuente oficial,Incluye algunas respuestas de pedidos realizados en el año 2022,Actividad legislativa
