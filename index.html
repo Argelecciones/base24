@@ -215,7 +215,7 @@ async function datosSheet(camId){
     const dn=nombreDistrito(l.distrito_id);
     return {display:`${l.apellido}, ${l.nombre}`,sort:l.apellido+' '+l.nombre,bloqueId:b?l.bloque_id:'_sb',bloqueNombre:b?b.nombre_bloque:'Sin bloque asignado',
       color:b?((b.color_hex||'').trim()||GRIS):GRIS,filtro:l.distrito_id,filtroNombre:dn,mand,cargo:l.cargo_autoridad,
-      lineas:[`${dn} · Mandato ${mand||'—'}`+(l.distrito_origen?` · Distrito de origen: ${l.distrito_origen}`:'')]};
+      estado:l.estado_verificacion||'',lineas:[`${dn} · Mandato ${mand||'—'}`+(l.distrito_origen?` · Distrito de origen: ${l.distrito_origen}`:'')]};
   });
   const ids=[...new Set(leg.map(l=>l.filtro))].sort();
   return {titulo:cam.nombre_camara,total:parseInt(cam.total_bancas)||0,renov:cam.renovacion,leg,filtros:ids.map(i=>[i,nombreDistrito(i)]),filtroTodos:'Todos los distritos',colDist:'Distrito'};
@@ -371,7 +371,7 @@ function renderLista(){
   let rows=D.leg.filter(l=>pasa(l)&&(!q||norm(l.display).includes(q)));
   const k=orden.col;
   rows.sort((a,b)=>String(a[k]||'').localeCompare(String(b[k]||''),'es',{numeric:true})*orden.dir||a.sort.localeCompare(b.sort,'es'));
-  $('tbody').innerHTML=rows.map((l,i)=>`<tr><td class="num">${i+1}</td><td>${l.foto?`<img src="${l.foto}" loading="lazy" alt="" onerror="this.remove()" style="width:28px;height:28px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:8px;background:#e2e8f0">`:''}<b>${l.display}</b>${l.cargo?`<small>${l.cargo}</small>`:''}</td><td><span class="dot" style="background:${l.color}"></span>${l.bloqueNombre}</td><td>${l.filtroNombre}</td><td>${l.mand||'—'}</td></tr>`).join('');
+  window.__lis=rows;$('tbody').innerHTML=rows.map((l,i)=>`<tr onclick="verFicha(${i})" tabindex="0"><td class="num">${i+1}</td><td>${l.foto?`<img src="${l.foto}" loading="lazy" alt="" onerror="this.remove()" style="width:28px;height:28px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:8px;background:#e2e8f0">`:''}<b>${l.display}</b>${l.cargo?`<small>${l.cargo}</small>`:''}</td><td><span class="dot" style="background:${l.color}"></span>${l.bloqueNombre}</td><td>${l.filtroNombre}</td><td>${l.mand||'—'}</td></tr>`).join('');
   $('cuentaLista').textContent=`${rows.length} de ${D.leg.length} legisladores`;
 }
 
@@ -481,6 +481,6 @@ cargar();
   <script src="actualizacion.js"></script>
   <script src="enlaces.js"></script>
   <script src="descarga-imagen.js"></script> 
-  <script src="banderas.js"></script> <script src="mejoras-ui.js"></script> 
+  <script src="banderas.js"></script> <script src="ficha.js"></script> <script src="mejoras-ui.js"></script> 
 </body>
 </html>
