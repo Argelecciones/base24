@@ -359,7 +359,7 @@ function infoBanca(s){
   const el=$('info');
   if(!s.m){el.style.borderLeftColor='#cbd5e1';el.innerHTML='<span class="vacio">Banca sin legislador cargado.</span>';return;}
   const m=s.m;el.style.borderLeftColor=s.b.color;
-  el.innerHTML=`<b>${m.display}</b>${m.cargo?` · <i>${m.cargo}</i>`:''}<br>${s.b.nombre}<br>${m.lineas.join('<br>')}`;
+  el.innerHTML=`<div style="display:flex;gap:12px;align-items:center">${m.foto?`<img src="${m.foto}" alt="" onerror="this.remove()" style="width:56px;height:56px;border-radius:50%;object-fit:cover;flex-shrink:0;background:#e2e8f0">`:''}<div><b>${m.display}</b>${m.cargo?` · <i>${m.cargo}</i>`:''}<br>${s.b.nombre}<br>${m.lineas.join('<br>')}</div></div>`;
 }
 
 /* ---------- LISTADO ---------- */
