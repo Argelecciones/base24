@@ -24,9 +24,12 @@ jobs:
           PY
           mv data/diputados.tmp data/diputados.json
           mv data/senadores.tmp data/senadores.json
+      - name: Guardar fotos
+        continue-on-error: true
+        run: python3 .github/bajar-fotos.py
       - name: Guardar si hubo cambios
         run: |
           git config user.name "github-actions"
           git config user.email "actions@github.com"
           git add data
-          git diff --cached --quiet || (git commit -m "Actualizar datos del Congreso" && git push)
+          git diff --cached --quiet || (git commit -m "Actualizar datos del Congreso" && git pull --rebase && git push)
