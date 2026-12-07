@@ -11,6 +11,6 @@
     if(d&&!b.querySelector('svg'))b.insertAdjacentHTML('afterbegin','<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>');
   });
   const css=document.createElement('style');
-  css.textContent='.vbtns button{display:flex;align-items:center;min-height:40px}.vbtns .ic{width:15px;height:15px;margin-right:8px;flex-shrink:0}.header a,.lnk-btn,.ac-btn{display:inline-flex!important;align-items:center;height:36px;padding:0 14px!important;border-radius:8px!important}.header a .ic,.lnk-btn .ic,.ac-btn .ic{width:14px;height:14px}@media(max-width:760px){.vbtns button{justify-content:center}}';
+  css.textContent='@media(min-width:761px){.vistawrap{grid-template-columns:180px 1fr!important}}.vbtns button{display:flex;align-items:center;min-height:40px;white-space:normal;line-height:1.2;text-align:left}.vbtns .ic{width:15px;height:15px;margin-right:8px;flex-shrink:0}.header a,.lnk-btn,.ac-btn{display:inline-flex!important;align-items:center;height:36px;padding:0 14px!important;border-radius:8px!important}.header a .ic,.lnk-btn .ic,.ac-btn .ic{width:14px;height:14px}@media(max-width:760px){.vbtns button{justify-content:center}}';
   document.head.appendChild(css);
 })();
