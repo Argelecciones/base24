@@ -92,7 +92,7 @@
 
   // botón en el encabezado, junto a "← Toolbox"
   const enlace=document.querySelector('.header a');
-  const btn=document.createElement('button');btn.className='ac-btn';btn.type='button';btn.textContent='Acerca de';
+  const btn=document.createElement('button');btn.className='ac-btn';btn.type='button';btn.innerHTML='<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>Acerca de';
   btn.addEventListener('click',abrir);
   if(enlace){
     const cont=document.createElement('div');
