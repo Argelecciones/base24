@@ -144,7 +144,7 @@
     css.textContent='.img-acc{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px;font-size:12px;font-weight:700;color:var(--muted)}.img-acc button{border:1px solid var(--border2);background:#fff;color:var(--text);font:800 12px \'Inter\',sans-serif;padding:8px 12px;border-radius:8px;cursor:pointer}.img-acc button:hover{background:var(--subtle)}';
     document.head.appendChild(css);
     const d=document.createElement('div');d.className='img-acc';
-    d.innerHTML='<span>Descargar imagen:</span>'+Object.keys(FORMATOS).map(k=>`<button type="button" data-f="${k}">${FORMATOS[k].etiqueta}</button>`).join('');
+    d.innerHTML='<span><svg class="ic" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Descargar imagen:</span>'+Object.keys(FORMATOS).map(k=>`<button type="button" data-f="${k}">${FORMATOS[k].etiqueta}</button>`).join('');
     d.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>descargar(b.dataset.f)));
     vh.appendChild(d);
   }
