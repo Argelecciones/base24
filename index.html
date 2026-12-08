@@ -35,8 +35,8 @@ select,input[type=search]{font:600 13px 'Inter',sans-serif;padding:9px 12px;bord
 .vistawrap{display:grid;grid-template-columns:140px 1fr;gap:18px;align-items:start}
 @media(max-width:760px){.vistawrap{grid-template-columns:1fr}.vbtns{flex-direction:row!important}.vbtns button{flex:1}}
 .vbtns{display:flex;flex-direction:column;gap:8px}
-.vbtns button{border:1px solid var(--border2);background:var(--subtle);padding:11px 10px;border-radius:8px;font:800 12px 'Inter',sans-serif;text-transform:uppercase;letter-spacing:.03em;cursor:pointer;color:var(--text);text-align:left}
-.vbtns button.active{background:#1e3a8a;color:#fff;border-color:#1e3a8a}
+.vbtns button{border:1.5px solid #cbd5e1;background:#fff;padding:11px 10px;border-radius:8px;font:800 12px 'Inter',sans-serif;text-transform:uppercase;letter-spacing:.03em;cursor:pointer;color:var(--text);text-align:left}
+.vbtns button:hover:not(.active){background:#f8fafc;border-color:#94a3b8}.vbtns button.active{background:#eff6ff;color:#1e3a8a;border-color:#1e3a8a}
 .vbtns button[hidden]{display:none}
 .vcont{min-width:0}
 #svg{width:100%;max-width:760px;display:block;margin:0 auto}
