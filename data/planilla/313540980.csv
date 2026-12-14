@@ -151,3 +151,4 @@ TRA-CABA-LEG-RESOL-2023,CAM-CABA-LEG,Resoluciones aprobadas (año calendario),41
 TRA-CABA-LEG-DECLAR-2023,CAM-CABA-LEG,Declaraciones aprobadas (año calendario),763,declaraciones,2022,FTE-034,Verificado en fuente oficial,,Actividad legislativa
 TRA-CABA-LEG-PEDINF-2023,CAM-CABA-LEG,Pedidos de informes aprobados (año calendario),175,pedidos,2022,FTE-034,Verificado en fuente oficial,,Actividad legislativa
 TRA-CABA-LEG-RESPINF-2023,CAM-CABA-LEG,Respuestas a pedidos de informes recibidas (año calendario),161,respuestas,2022,FTE-034,Verificado en fuente oficial,Incluye 3 respuestas de pedidos realizados en el año 2021,Actividad legislativa
+TRA-COR-LEG-PLANTA-2026,CAM-COR-LEG,Planta de personal prevista (presupuesto),464,cargos,2026,FTE-020,Verificado en fuente oficial,"Cargos de planta previstos en el presupuesto 2026 de la Legislatura. Es una previsión, no un dato de ejecución. No se tomaron en cuenta legisladores ni autoridades.",Personal
