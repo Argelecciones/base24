@@ -162,7 +162,7 @@ GEOCFG['JUR-SC']={file:'municipios-santa-cruz.geojson',key:f=>f.properties.key,n
 const GRIS='#9e9e9e',NEUTRO='#cbd5e1';
 const REGLAS=[['libertad avanza','#9c27b0'],['union por la patria','#2196f3'],['justicialista','#2196f3'],['provincias unidas','#fa9708'],['=pro','#ffeb3b'],['frente pro','#ffeb3b'],['innovacion federal','#753d3d'],['union civica radical','#f44336'],['=ucr','#f44336'],['izquierda','#302929'],['elijo catamarca','#020038'],['independencia','#0000ff'],['encuentro federal','#003399'],['coalicion civica','#70bd42'],['=mid','#02989f'],['produccion y trabajo','#929292'],['conviccion federal','#64aedc'],['encuentro misionero','#4caf50'],['frente civico','#d33e44'],['justicia social federal','#1d889e'],['movere','#73b325'],['despierta chubut','#fa9708'],['neuquinidad','#8cdb64'],['primero los salte','#98262b']];
 const norm=s=>(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
-function colorBloque(n0){const n=norm(n0);for(const [k,c] of REGLAS){if(k[0]==='='?n===k.slice(1):n.includes(k))return c}return GRIS}
+const ALIAS_BLOQUES={'ucr':'Unión Cívica Radical','ucr - union civica radical':'Unión Cívica Radical'};function aliasBloque(n){return ALIAS_BLOQUES[norm(n)]||n} function colorBloque(n0){const n=norm(n0);for(const [k,c] of REGLAS){if(k[0]==='='?n===k.slice(1):n.includes(k))return c}return GRIS}
 const $=id=>document.getElementById(id);
 const yr=s=>s?new Date(s).getFullYear():'';
 const toD=s=>s?new Date(s):null;
@@ -225,12 +225,12 @@ const API_EXCLUIR=[]; async function datosApi(tipo){
   const raw=await r.json();let leg;
   if(tipo==='dip'){
     leg=raw.filter(d=>{const fin=toD(d.periodoMandato&&d.periodoMandato.fin),ce=toD(d.ceseFecha);return (!fin||fin>=hoy)&&!(ce&&ce<hoy)&&!API_EXCLUIR.includes(d.id)}).filter((d,i,a)=>{const ini=x=>(x.periodoBloque&&x.periodoBloque.inicio)||'';return !a.some(o=>o!==d&&o.id===d.id&&ini(o)>ini(d))}).map(d=>{
-      const bn=(d.bloque||'').trim()||'Sin bloque';const mand=`${yr(d.periodoMandato&&d.periodoMandato.inicio)}–${yr(d.periodoMandato&&d.periodoMandato.fin)}`;
+      const bn=aliasBloque((d.bloque||'').trim()||'Sin bloque');const mand=`${yr(d.periodoMandato&&d.periodoMandato.inicio)}–${yr(d.periodoMandato&&d.periodoMandato.fin)}`;
       return {display:`${d.apellido}, ${d.nombre}`,sort:d.apellido+' '+d.nombre,bloqueId:norm(bn),bloqueNombre:bn,color:colorBloque(bn),filtro:d.provincia,filtroNombre:d.provincia,mand,cargo:'',foto:(d.foto&&/^(https:\/\/|data\/fotos\/)/.test(d.foto)?d.foto:''),lineas:[`${d.provincia} · Mandato ${mand}`]};
     });
   }else{
     leg=raw.filter(s=>{const fin=toD((s.periodoReal&&s.periodoReal.fin)||(s.periodoLegal&&s.periodoLegal.fin));return !fin||fin>=hoy}).map(s=>{
-      const bn=(s.bloque||'').trim()||'Sin bloque';const pl=s.periodoLegal||{};const mand=`${yr(pl.inicio)}–${yr(pl.fin)}`;
+      const bn=aliasBloque((s.bloque||'').trim()||'Sin bloque');const pl=s.periodoLegal||{};const mand=`${yr(pl.inicio)}–${yr(pl.fin)}`;
       const l2=[];if(s.partido)l2.push('Partido: '+s.partido);if(s.reemplazo)l2.push('Reemplazo: '+s.reemplazo);if(s.observaciones)l2.push(s.observaciones);
       return {display:s.nombre,sort:s.nombre,bloqueId:norm(bn),bloqueNombre:bn,color:colorBloque(bn),filtro:s.provincia,filtroNombre:s.provincia,mand,cargo:'',foto:(s.foto&&/^(https:\/\/|data\/fotos\/)/.test(s.foto)?s.foto:''),lineas:[`${s.provincia} · Mandato ${mand}`,...l2]};
     });
