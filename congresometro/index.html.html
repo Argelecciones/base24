@@ -1,0 +1,3629 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Congresómetro — @ArgElecciones</title>
+    <meta name="description" content="Simulá quórum y votaciones en Diputados y Senadores de la Nación en tiempo real, con exportación de placas para redes.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://argelecciones.netlify.app/congresometro.html">
+    <meta property="og:title" content="Congresómetro — @argelecciones">
+    <meta property="og:description" content="Simulá quórum y votaciones en Diputados y Senadores en tiempo real.">
+    <meta property="og:image" content="https://argelecciones.netlify.app/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Congresómetro — @argelecciones">
+    <meta name="twitter:description" content="Simulá quórum y votaciones en Diputados y Senadores en tiempo real.">
+    <meta name="twitter:image" content="https://argelecciones.netlify.app/og-image.png">
+
+    <!-- Librerías Gratuitas: Captura de pantalla y Tipografía Profesional -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+    <script src="../arches.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">    
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+                        html {
+            overflow-x: hidden;
+        }
+        body {
+            max-width: 100vw;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            letter-spacing: -0.02em;
+            background: #f1f5f9;
+            color: #0f172a;
+            margin: 0;
+            padding: 20px;
+        }
+        h1, h2 {
+            letter-spacing: -0.05em;
+            font-weight: 800;   
+        }
+        .main-container { max-width: 1100px; margin: 0 auto; background: white; padding: 25px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
+        
+        header{background:#2563eb;margin:-25px -25px 25px -25px;padding:18px 28px;display:flex;align-items:center;gap:16px;box-shadow:0 2px 8px rgba(0,0,0,.2);}
+.header-logo{height:44px;width:44px;object-fit:contain}
+header h1{margin:0;font-size:22px;font-weight:900;color:#fff;letter-spacing:-.3px;text-transform:uppercase}
+
+/* SELECTORES DE COMANDO (TABS) */
+.selectors-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-bottom: 25px;
+}
+
+@media(min-width: 600px) {
+    .selectors-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+    }
+}
+
+/* Contenedor de cada selector principal */
+.tab-group {
+    display: flex;
+    gap: 3px;
+    background: #f1f5f9;
+    padding: 4px;
+    border: 1px solid #e2e8f0;
+    border-radius: 11px;
+}
+
+/* Botones principales */
+.tab-btn {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: #64748b;
+    padding: 11px 12px;
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: .02em;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all .18s ease;
+    text-transform: uppercase;
+}
+
+/* Hover */
+.tab-btn:hover:not(.active) {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+/* Opción activa */
+.tab-btn.active {
+    background: #2563eb;
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(37, 99, 235, .22);
+}
+
+/* Modo "Simular votación" activo */
+.tab-btn.active.mode-vote {
+    background: #0f172a;
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, .20);
+}
+
+/* SELECTOR DE VISTA: Por bloques / Vista detallada */
+.tab-group-sub {
+    display: flex;
+    gap: 6px;
+    background: transparent;
+    padding: 0;
+}
+
+.tab-btn-sub {
+    flex: 1;
+    border: 1.5px solid #cbd5e1;
+    background: #ffffff;
+    color: #475569;
+    padding: 8px;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+.tab-btn-sub:hover:not(.active) {
+    background: #f8fafc;
+    border-color: #94a3b8;
+}
+
+.tab-btn-sub.active {
+    background: #eff6ff;
+    border-color: #1e3a8a;
+    color: #1e3a8a;
+}
+        /* DISTRIBUCIÓN PRINCIPAL */
+        .dashboard-layout { display: grid; grid-template-columns: 1fr; gap: 30px; }
+        @media(min-width: 900px) {
+    .dashboard-layout {
+        grid-template-columns: 1.1fr 0.9fr;
+    }
+
+    .columna-controles-sticky {
+        position: sticky;
+        top: 20px;
+        align-self: start;
+        max-height: calc(100vh - 40px);
+        overflow-y: auto;
+        padding-right: 8px;
+    }
+}
+        .dashboard-layout.layout-unificado { display: block; max-width: 760px; margin: 0 auto; }
+.dashboard-layout.layout-unificado .columna-controles-sticky { position: static; max-height: none; overflow: visible; padding-right: 0; }
+.dashboard-layout.layout-unificado .monitor-panel { display: contents; }
+
+        /* CONTROLES (IZQUIERDA) */
+                #blocksContainer {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 10px;
+            align-content: start;
+        }
+        #blocksContainer:has(.block-card-compact) {
+            grid-template-columns: 1fr;
+        }
+
+        .block-card {
+            background: #1e293b;
+            border-left: 4px solid;
+            padding: 8px 12px;
+            border-radius: 6px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 75px;
+        }
+
+		             .block-card-compact {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            min-height: unset;
+        }
+        .compact-fila-superior { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+        .block-compact-nombre { font-weight: 700; font-size: 13px; color: #f8fafc; }
+        .block-compact-nombre small { color: #64748b; font-weight: 400; }
+        .vote-quick-actions-compact { display: flex; gap: 4px; flex-shrink: 0; }
+        .vote-quick-actions-compact .btn-action { font-size: 10px; padding: 5px 8px; white-space: nowrap; }
+        .vote-control-compact { display: grid; grid-template-columns: auto 1fr auto 1fr auto 1fr; align-items: center; gap: 6px; font-size: 10px; color: #64748b; font-weight: 800; }
+        .vote-control-compact input { width: 100%; min-width: 0; padding: 4px; border: 1px solid #cbd5e1; border-radius: 4px; text-align: center; font-weight: 800; font-family: inherit; box-sizing: border-box; }
+
+        .block-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        
+        .block-header span { color: #f8fafc; }
+        .quorum-control-compact div { color: #f8fafc; }
+        .quorum-control-compact { display: flex; align-items: center; gap: 4px; width: 100%; }
+.quorum-num-input { flex: 0 0 38px; width: 38px; min-width: 0; text-align: center; font-weight: 800; font-size: 13px; background: #0f172a; color: #f8fafc; padding: 4px 2px; border-radius: 4px; border: 1px solid #334155; font-family: inherit; }
+.btn-duda-bloque { background:#334155; color:#f8fafc; border:none; padding:5px 8px; border-radius:4px; font-size:11px; font-weight:700; cursor:pointer; white-space:nowrap; }
+.btn-duda-bloque.active { background:#64748b; }
+
+        .btn-action {
+            background: #334155;
+            color: #f8fafc;
+            border: none;
+            padding: 5px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-action:hover { background: #475569; }
+
+        .global-shortcuts-bar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            background: #1e293b;
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            width: 100%;
+        }
+
+        .shortcuts-title { font-size: 11px; color: #64748b; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; margin-right: 5px; }
+        .btn-shortcut { background: #334155; color: #f8fafc; border: none; padding: 6px 12px; border-radius: 5px; font-size: 12px; font-weight: 700; cursor: pointer; transition: background 0.2s, transform 0.1s; }
+        .btn-shortcut:hover { background: #475569; }
+        .btn-shortcut.active { background: #1e3a8a; color: #93c5fd; }
+        .btn-shortcut:active { transform: scale(0.96); }
+        .btn-filtro-estado { background: #334155; color: #f8fafc; border: none; padding: 5px 10px; border-radius: 5px; font-size: 11px; font-weight: 700; cursor: pointer; }
+        .btn-filtro-estado.active { background: #1e3a8a; color: #93c5fd; }
+		.input-nombre-votacion { background:#0f172a; border:1px solid #334155; color:#f8fafc; padding:6px 10px; border-radius:5px; font-size:12px; font-family:inherit; flex:1; min-width:160px; }
+        .input-nombre-votacion::placeholder { color:#64748b; }
+
+        .vote-control-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+        .vote-quick-actions { display: flex; gap: 6px; margin-bottom: 6px; }
+        .vote-quick-actions .btn-action { flex: 1; font-size: 10px; padding: 4px 6px; }
+        .btn-quick-af { background: rgba(16, 185, 129, 0.2); color: #10b981; }
+        .btn-quick-af:hover { background: rgba(16, 185, 129, 0.35); }
+        .btn-quick-neg { background: rgba(239, 68, 68, 0.2); color: #ef4444; }
+        .btn-quick-neg:hover { background: rgba(239, 68, 68, 0.35); }
+        .vote-subfield { display: flex; flex-direction: column; font-size: 11px; font-weight: 800; color: #64748b; }
+        .vote-subfield input { padding: 6px; border: 1px solid #cbd5e1; border-radius: 4px; text-align: center; font-weight: 800; margin-top: 4px; }
+
+        /* MONITORES (DERECHA) */
+        .monitor-panel { display: flex; flex-direction: column; gap: 20px; }
+        
+        /* Barra de Quórum */
+               .quorum-box { background: #f8fafc; border: 1px solid #e2e8f0; padding: 20px; border-radius: 12px; }
+		        body.modal-abierto .quorum-box {
+            position: static !important;
+        }
+        .layout-unificado .quorum-box {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: #ffffff;
+            width: 100%;
+        }
+        @media(min-width: 900px) {
+            .layout-unificado .quorum-box {
+                top: 20px;
+            }
+        }
+        .progress-wrapper { position: relative; margin-bottom: 35px; padding-top: 5px; }
+        .progress-bg { background: #e2e8f0; height: 25px; border-radius: 6px; overflow: hidden; display: flex; position: relative; }
+        .progress-fill { background: #3b82f6; height: 100%; width: 0%; transition: width 0.2s; }
+        .progress-segment { height: 100%; width: 0%; transition: width 0.2s; display: none; }
+        .progress-bg.segmentado .progress-segment { display: block; }
+    	.seg-q-af { background: #10b981; }
+        .seg-q-neg { background: #ef4444; }
+        .seg-q-abs { background: #eab308; }
+        .seg-q-sv { background: #2563eb; }
+        .line-marker { position: absolute; top: -3px; bottom: -3px; width: 0; border-left: 2px dashed #64748b; z-index: 5; }
+        .line-label { position: absolute; font-size: 11px; font-weight: 800; color: #475569; top: 34px; transform: translateX(-50%); white-space: nowrap; }
+        .line-marker.two-thirds { border-left: 2px dashed #94a3b8; }
+        .line-label.two-thirds { color: #94a3b8; top: -22px; }
+        .q-status-bar { display: flex; justify-content: space-between; align-items: center; }
+        .q-counter { font-size: 32px; font-weight: 900; }
+        .q-badge { padding: 6px 14px; border-radius: 20px; font-weight: 800; font-size: 12px; text-transform: uppercase; }
+        .q-badge.no { background: #fee2e2; color: #991b1b; }
+        .q-badge.yes { background: #dcfce7; color: #166534; }
+		.vote-summary-line { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+        .vote-summary-line .vs-item { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 20px; font-size: 13px; font-weight: 800; }
+        .vote-summary-line .vs-si { background: rgba(16, 185, 129, 0.15); color: #059669; }
+        .vote-summary-line .vs-no { background: rgba(239, 68, 68, 0.15); color: #dc2626; }
+        .vote-summary-line .vs-abs { background: rgba(234, 179, 8, 0.15); color: #854d0e; }
+        .vote-summary-line .vs-aus { background: rgba(148, 163, 184, 0.15); color: #475569; }
+        .vote-summary-line .vs-sv { background: rgba(37, 99, 235, 0.15); color: #1e40af; }
+        .vote-summary-line .vs-duda { background: rgba(100, 116, 139, 0.15); color: #334155; }
+
+        /* CAJA DE REDES - - - NO SE USA*/
+         textarea { width: 100%; height: 120px; border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px; font-family: inherit; font-size: 13px; resize: none; background: white; }
+
+        /* CAJA CONTENEDORA QUE ESCALA LA PLACA EN PANTALLA */
+        .placa-preview-container {
+            width: 100%;
+			aspect-ratio: 1920 / 1080;
+            overflow: hidden;
+            position: relative;
+            border-radius: 12px;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+        }
+
+        /* EXPORTADOR DE PLACA MODIFICADO (Estilo Gris Suave / Claro Premium) */
+        #placaHtmlEntity {
+            width: 1920px;
+            height: 1080px;
+            background: #f8fafc; /* Fondo gris suave limpio */
+            color: #0f172a;      /* Texto general oscuro para contraste */
+            padding: 65px 60px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: row;
+            gap: 55px;
+            font-family: 'Inter', sans-serif;
+            position: absolute;
+            top: 0;
+            left: 0;
+            transform-origin: top left;
+        }
+
+        .placa-col-left { 
+            width: 41%; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: flex-start; 
+            gap: 40px;
+            height: 100%;
+        }
+        
+        .placa-col-right { 
+            width: 59%; 
+            background: #ffffff; /* Recuadro blanco para destacar bloques */
+            border-radius: 16px; 
+            padding: 45px 22px; 
+            border: 1px solid #e2e8f0; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: space-between;
+            overflow: hidden; 
+        }
+
+        .placa-header { display: flex; flex-direction: column; gap: 10px; }
+        .placa-volanta { font-size: 22px; text-transform: uppercase; letter-spacing: 0.1em; color: #2563eb; font-weight: 700; }
+        
+        #placa-titulo-principal { font-size: 90px; font-weight: 800; line-height: 1.2; color: #0f172a; border-bottom: 2px dashed #cbd5e1; padding-bottom: 12px; cursor: pointer; margin: 0; }
+        #placa-titulo-principal:focus { outline: none; border-bottom: 2px solid #2563eb; }
+
+        #placaBlocksDetail { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 12px 20px; 
+            align-content: space-between;
+            flex-grow: 1;
+            margin-top: 15px;
+            margin-bottom: 20px;
+        }
+
+        .placa-partido-row { 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+            background: #f1f5f9; /* Filas grises claras */
+            padding: 11px 14px; 
+            border-radius: 8px; 
+            border-left: 5px solid #fff; 
+            transition: all 0.2s ease; 
+        }
+        .partido-nombre { 
+    font-size: 19px; /* 🌟 Un puntito menos para optimizar bloques ultra largos */
+    font-weight: 700; 
+    color: #0f172a; 
+    white-space: nowrap; 
+    overflow: hidden; 
+    text-overflow: ellipsis; 
+    flex: 1;          /* 🌟 Ocupa todo el espacio que tenga disponible... */
+    min-width: 0;     /* 🌟 ...y se corta de forma obligatoria antes de empujar los números */
+    margin-right: 10px;
+}
+
+.partido-votos-grupo { 
+    display: flex; 
+    gap: 4px; 
+    flex-shrink: 0;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    row-gap: 4px;
+    max-width: 48%;
+}
+
+                .voto-item { font-size: 15px; font-weight: 800; padding: 4px 5px; border-radius: 6px; min-width: 30px; text-align: center; }
+        .voto-item.v-af { background: rgba(16, 185, 129, 0.15); color: #059669; }
+        .voto-item.v-neg { background: rgba(239, 68, 68, 0.15); color: #dc2626; }
+        .voto-item.v-abs { background: rgba(234, 179, 8, 0.15); color: #a16207; }
+        .voto-item.v-aus { background: rgba(226, 232, 240, 0.9); color: #94a3b8; } 
+		        .voto-item.v-sv { background: rgba(37, 99, 235, 0.15); color: #1e40af; }
+        .badge-sv { font-size:12px; font-weight:800; color:#1e40af; background:rgba(37,99,235,0.15); padding:2px 6px; border-radius:4px; margin-left:6px; }
+
+                .bullet-graph-container { 
+            width: 100%; 
+            height: 48px; 
+            min-height: 48px;
+            flex-shrink: 0;
+            background: #e2e8f0;
+            border-radius: 12px; 
+            display: flex; 
+            overflow: hidden; 
+            margin-bottom: 5px;
+        }
+
+        .graph-segments-wrapper { display: flex; width: 100%; height: 100%; }
+        .graph-segment { height: 100%; transition: width 0.5s ease; }
+        .bg-af { background-color: #10b981; }
+        .bg-neg { background-color: #ef4444; }
+        .bg-abs { background-color: #eab308; }
+        .bg-aus { background-color: #cbd5e1; } /* Ausentes en gris suave */
+		.bg-sv { background-color: #2563eb; }
+
+        .graph-legends { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; }
+        .legend-card { padding: 22px 24px; border-radius: 12px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+        .legend-card.af { background-color: rgba(16, 185, 129, 0.45); border: 1px solid rgba(16, 185, 129, 0.3); }
+        .legend-card.neg { background-color: rgba(239, 68, 68, 0.45); border: 1px solid rgba(239, 68, 68, 0.3); }
+        .legend-card.abs { background-color: rgba(234, 179, 8, 0.3); border: 1px solid rgba(234, 179, 8, 0.4); }
+        .legend-card.aus { background-color: rgba(203, 213, 225, 0.45); border: 1px solid rgba(203, 213, 225, 0.5); }
+        .legend-card.sv { background-color: rgba(37, 99, 235, 0.45); border: 1px solid rgba(37, 99, 235, 0.3); }
+        
+        .legend-label { font-size: 22px; font-weight: 700; color: #64748b; }
+        .legend-value { font-size: 48px; font-weight: 900; color: #0f172a; }
+
+        .placa-footer { text-align: right; font-size: 16px; color: #94a3b8; font-weight: 700; }
+		.marca-agua-difusion {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 20;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1100' height='650' viewBox='0 0 1100 650'><text x='550' y='325' text-anchor='middle' font-family='Inter, sans-serif' font-size='28' font-weight='800' fill='rgba(15,23,42,0.035)' transform='rotate(-28 550 325)'>Sólo para difusión</text></svg>");
+    background-repeat: repeat;
+}
+        
+        /* BOTONES DE ACCIÓN */
+        .actions-grid-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 15px; }
+        .btn-download { width: 100%; border: none; padding: 14px; border-radius: 8px; font-weight: 800; cursor: pointer; font-size: 14px; transition: background 0.2s; }
+        .btn-download.btn-secondary { background: #3b82f6; color: white; }
+        .btn-download.btn-secondary:hover { background: #2563eb; }
+        .btn-download.btn-primary { background: #10b981; color: white; }
+        .btn-download.btn-primary:hover { background: #059669; }
+
+        /* MODAL DE GALERÍA (LIGHTBOX) */
+        .gallery-modal {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            background: rgba(15, 23, 42, 0.96);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            padding: 30px;
+            cursor: zoom-out;
+        }
+        .gallery-content-wrapper {
+            position: relative;
+            max-width: 92%;
+            max-height: 90%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .gallery-image {
+            width: 100%;
+            height: auto;
+            max-height: 82vh;
+            object-fit: contain;
+            border-radius: 12px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+            border: 1px solid #334155;
+            cursor: default;
+        }
+        .gallery-close-btn {
+            position: absolute;
+            top: -50px; right: 0;
+            background: transparent;
+            border: none;
+            color: #f8fafc;
+            font-size: 38px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .gallery-close-btn:hover { color: #ef4444; }
+        .gallery-caption {
+            color: #94a3b8;
+            font-size: 14px;
+            font-weight: 600;
+            margin-top: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+		/* Estilos para el nuevo logo de la placa final */
+.placa-logo-container {
+    margin-top: auto; /* Empuja el bloque automáticamente al fondo de la placa */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.placa-logo {
+    height: 105px;
+    width: auto;
+    object-fit: contain;
+    opacity: 0.95; /* Le da un toque integrado con el fondo gris claro */
+}
+/* Cartel de Resultado Dinámico */
+.placa-resultado-badge {
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 19px;
+    line-height: 1.25;
+    font-weight: 800; /* Inter Extra Bold */
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    margin-top: 8px;
+    margin-bottom: 2px;
+    display: none; /* Se oculta si no hay votos cargados */
+}
+.resultado-aprobado {
+    background-color: rgba(16, 185, 129, 0.15);
+    color: #059669;
+    border: 2px solid #10b981;
+}
+.resultado-rechazado {
+    background-color: rgba(239, 68, 68, 0.15);
+    color: #dc2626;
+    border: 2px solid #ef4444;
+}
+    .resultado-empate {
+        background-color: rgba(148, 163, 184, 0.15);
+        color: #475569;
+        border: 2px solid #94a3b8;
+    }
+
+    /* 🌟 PANEL DE MAYORÍA REQUERIDA */
+    .majority-panel {
+        margin-bottom: 15px;
+        background: #1e293b;
+        padding: 14px 16px;
+        border-radius: 8px;
+        border: 1px solid #334155;
+        width: 100%;
+    }
+    .majority-panel-title {
+        font-size: 11px;
+        color: #94a3b8;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 10px;
+    }
+		    #majorityPanelBody { margin-top: 10px; }
+    .majority-options {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 6px;
+    }
+    .majority-option {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 700;
+        color: #e2e8f0;
+        background: #0f172a;
+        padding: 9px 11px;
+        border-radius: 6px;
+        border: 1px solid #334155;
+        user-select: none;
+        transition: border-color 0.15s, background 0.15s;
+    }
+    .majority-option:hover { border-color: #475569; }
+    .majority-option input[type="radio"] {
+        width: 16px;
+        height: 16px;
+        accent-color: #3b82f6;
+        cursor: pointer;
+        flex-shrink: 0;
+    }
+    .majority-option.checked {
+        border-color: #3b82f6;
+        background: #1e3a5f;
+    }
+    /* Lectura dinámica de meta */
+    .meta-readout {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px 14px;
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px dashed #334155;
+        font-size: 14px;
+        font-weight: 800;
+        color: #f8fafc;
+    }
+   .meta-readout .meta-label { color: #94a3b8; font-weight: 700; text-transform: uppercase; font-size: 11px; letter-spacing: 0.04em; }
+    .meta-readout .meta-sep { color: #475569; }
+    .meta-readout .meta-faltan { color: #f87171; }
+    .meta-readout .meta-ok { color: #34d399; }
+
+    .desempate-selector { margin-top: 12px; padding-top: 12px; border-top: 1px dashed #334155; }
+    .desempate-selector-title { font-size: 11px; color: #94a3b8; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 8px; }
+    .desempate-selector-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn-desempate { border: 1px solid #334155; background: #0f172a; color: #e2e8f0; padding: 9px 10px; border-radius: 6px; font-size: 12px; font-weight: 800; cursor: pointer; transition: all 0.15s; }
+    .btn-desempate:hover { border-color: #475569; }
+    .btn-desempate-favor.active { background: #064e3b; border-color: #10b981; color: #6ee7b7; }
+    .btn-desempate-contra.active { background: #450a0a; border-color: #ef4444; color: #fca5a5; }
+
+    /* 🌟 BANNER GRANDE DE RESULTADO EN LA APP */
+        .app-result-banner {
+        display: none;
+        width: 100%;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-left: 5px solid #64748b;
+        border-radius: 8px;
+        padding: 12px 16px;
+        margin-bottom: 4px;
+    }
+    .banner-top-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .majority-tag {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        background: rgba(0, 0, 0, 0.05);
+        padding: 2px 8px;
+        border-radius: 4px;
+        color: inherit;
+        opacity: 0.8;
+        white-space: nowrap;
+    }
+    .banner-status-text { font-size: 16px; font-weight: 700; line-height: 1.3; }
+    .banner-subtext { font-size: 13px; opacity: 0.85; margin-top: 4px; }
+    .app-result-banner.aprobado { background: #f0fdf4; border-color: #bbf7d0; border-left-color: #16a34a; color: #14532d; }
+    .app-result-banner.rechazado { background: #fef2f2; border-color: #fecaca; border-left-color: #dc2626; color: #7f1d1d; }
+    .app-result-banner.esperando { background: #f8fafc; border-color: #e2e8f0; border-left-color: #64748b; color: #334155; }
+
+    /* PLACA DE QUÓRUM PARA EXPORTAR */
+    #placaQuorumWrapperBlock { display: none; }
+    #placaQuorumEntity {
+        width: 1920px;
+        height: 1080px;
+        background: #f8fafc;
+        color: #0f172a;
+        padding: 65px 70px;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        gap: 35px;
+        font-family: 'Inter', sans-serif;
+        position: absolute;
+        top: 0;
+        left: 0;
+        transform-origin: top left;
+    }
+    .placa-quorum-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        border-bottom: 2px solid #e2e8f0;
+        padding-bottom: 25px;
+    }
+    .placa-quorum-titulo { font-size: 80px; font-weight: 900; color: #0f172a; line-height: 1.1; }
+    .placa-quorum-subtitulo { font-size: 30px; color: #64748b; font-weight: 700; margin-top: 8px; }
+        .placa-quorum-badge-grande {
+        padding: 10px 20px;
+        border-radius: 12px;
+        font-size: 28px;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-top: 8px;
+        white-space: nowrap;
+    }
+    .placa-quorum-badge-grande.con { background: #dcfce7; color: #166534; }
+    .placa-quorum-badge-grande.sin { background: #fee2e2; color: #991b1b; }
+
+    .placa-quorum-barra-container {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+    .placa-quorum-barra-bg {
+        background: #e2e8f0;
+        height: 90px;
+        border-radius: 10px;
+        overflow: hidden;
+        position: relative;
+        display: flex;
+    }
+    .placa-quorum-barra-fill-confirmados {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, #1e3a8a, #3b82f6);
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        padding-right: 16px;
+        color: #fff;
+        font-weight: 900;
+        font-size: 18px;
+        text-transform: uppercase;
+        letter-spacing: .03em;
+        white-space: nowrap;
+        overflow: hidden;
+        transition: width 0.3s;
+    }
+    .placa-quorum-barra-fill-duda {
+        height: 100%;
+        width: 0%;
+        background-color: #94a3b8;
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='17' height='17'><rect width='17' height='17' fill='%2394a3b8'/><path d='M0,17 L17,0' stroke='%23cbd5e1' stroke-width='6'/><path d='M-4,4 L4,-4' stroke='%23cbd5e1' stroke-width='6'/><path d='M13,21 L21,13' stroke='%23cbd5e1' stroke-width='6'/></svg>");
+        background-repeat: repeat;
+        transition: width 0.3s;
+    }
+    .placa-quorum-barra-fill {
+        height: 100%;
+        border-radius: 10px;
+        transition: width 0.3s;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        padding-right: 16px;
+        font-size: 22px;
+        font-weight: 900;
+        color: white;
+    }
+    .placa-quorum-barra-fill.con { background: linear-gradient(90deg, #059669, #10b981); }
+    .placa-quorum-barra-fill.sin { background: linear-gradient(90deg, #1e3a8a, #3b82f6); }
+    .placa-quorum-marker {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 3px;
+        background: #ef4444;
+        z-index: 5;
+    }
+    .placa-quorum-marker-label {
+        position: absolute;
+        top: -26px;
+        font-size: 14px;
+        font-weight: 800;
+        color: #ef4444;
+        transform: translateX(-50%);
+        white-space: nowrap;
+    }
+    .placa-quorum-totales {
+        display: flex;
+        gap: 20px;
+        font-size: 28px;
+        font-weight: 700;
+        color: #64748b;
+    }
+    .placa-quorum-num { font-size: 80px; font-weight: 900; color: #0f172a; }
+		    .placa-quorum-stats-row { display:flex; justify-content:space-between; margin-top:20px; }
+    .pq-stat { text-align:center; }
+    .pq-stat-num { font-size:56px; font-weight:900; line-height:1; }
+    .pq-stat-label { font-size:16px; color:#64748b; font-weight:700; text-transform:uppercase; letter-spacing:.04em; margin-top:4px; }
+
+        .placa-quorum-bloques {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px 20px;
+        flex: 1;
+        align-content: start;
+        overflow: hidden;
+    }
+		    .placa-quorum-bloques-titulo { font-size:26px; font-weight:900; color:#0f172a; margin:10px 0 14px; text-transform:uppercase; letter-spacing:.02em; }
+    .placa-quorum-bloque-fila {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: #f1f5f9;
+        padding: 8px 12px;
+        border-radius: 8px;
+        border-left: 5px solid;
+    }
+    .placa-quorum-bloque-nombre {
+        flex: 1;
+        font-size: 24px;
+        font-weight: 700;
+        color: #0f172a;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+        .placa-quorum-bloque-num {
+        font-size: 30px;
+        font-weight: 900;
+        color: #1e3a8a;
+        min-width: 30px;
+        text-align: right;
+    }
+		    .pq-duda-pill {
+        background: #64748b;
+        color: #ffffff;
+        font-size: 15px;
+        font-weight: 900;
+        padding: 3px 9px;
+        border-radius: 999px;
+        white-space: nowrap;
+    }
+    .placa-quorum-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-top: 1px solid #e2e8f0;
+        padding-top: 15px;
+        margin-top: auto;
+    }
+    .placa-quorum-footer-logo { height: 100px; width: auto; object-fit: contain; }
+    .placa-quorum-footer-txt { font-size: 18px; color: #94a3b8; font-weight: 700; }
+
+    .placa-quorum-preview-container {
+        width: 100%;
+        aspect-ratio: 1920 / 1080;
+        overflow: hidden;
+        position: relative;
+        border-radius: 12px;
+        border: 1px solid #cbd5e1;
+        background: #f8fafc;
+    }
+
+		.legislador-bloque {
+    margin-bottom: 18px;
+}
+
+.blocks-columnas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
+}
+
+.blocks-columna {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+@media(max-width: 639px) {
+    .blocks-columnas {
+        grid-template-columns: 1fr;
+    }
+}
+    .legislador-bloque-header { display:flex; justify-content:space-between; align-items:center; gap:8px; padding: 8px 10px; background:#1e293b; border-radius:6px 6px 0 0; border-left:4px solid; flex-wrap:wrap; }
+    .legislador-bloque-nombre { font-weight:800; font-size:13px; color:#f8fafc; }
+    .legislador-bloque-acciones { display:flex; gap:4px; flex-wrap:wrap; }
+    .legislador-bloque-acciones button { font-size:10px; padding:4px 8px; }
+    .legislador-lista { border:1px solid #334155; border-top:none; border-radius:0 0 6px 6px; overflow:hidden; }
+    .legislador-fila { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 10px; border-bottom:1px solid #334155; background:#0f172a; }
+    .legislador-fila:last-child { border-bottom:none; }
+    .legislador-nombre { font-size:12px; color:#e2e8f0; flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .legislador-botones { display:flex; gap:3px; flex-shrink:0; }
+    .btn-estado-persona { border:1px solid #334155; background:#1e293b; color:#94a3b8; font-size:9px; font-weight:800; padding:4px 6px; border-radius:4px; cursor:pointer; }
+    .btn-estado-persona.btn-af.active { background:#064e3b; border-color:#10b981; color:#6ee7b7; }
+    .btn-estado-persona.btn-neg.active { background:#450a0a; border-color:#ef4444; color:#fca5a5; }
+    .btn-estado-persona.btn-abs.active { background:#3f3f1e; border-color:#eab308; color:#fde68a; }
+    .btn-estado-persona.btn-aus.active { background:#334155; border-color:#64748b; color:#e2e8f0; }
+    .btn-estado-persona.btn-presente.active { background:#064e3b; border-color:#10b981; color:#6ee7b7; }
+    .btn-estado-persona.btn-sv.active { background:#1e3a5f; border-color:#3b82f6; color:#93c5fd; }
+	.btn-estado-persona.btn-duda.active { background:#334155; border-color:#94a3b8; color:#e2e8f0; }
+
+		#placaNominalEntity {
+        position: fixed;
+        left: -9999px;
+        top: 0;
+        width: 1920px;
+        background: #f8fafc;
+        color: #0f172a;
+        font-family: 'Inter', sans-serif;
+        box-sizing: border-box;
+        padding: 60px 70px;
+    }
+    .placa-nominal-header { display:flex; justify-content:space-between; align-items:flex-start; border-bottom:2px solid #e2e8f0; padding-bottom:20px; margin-bottom:25px; }
+    .placa-nominal-titulo { font-size:56px; font-weight:900; line-height:1; }
+    .placa-nominal-titulo span { color:#f43f5e; }
+    .placa-nominal-subtitulo { font-size:20px; color:#64748b; font-weight:700; margin-top:6px; }
+		.placa-nominal-titulo-custom { font-size:26px; color:#0f172a; font-weight:800; margin-top:6px; }
+		.placa-nominal-resumen { display:flex; gap:14px; align-items:center; margin:16px 0 6px; padding:12px 16px; border-radius:8px; font-size:18px; font-weight:800; }
+		    .placa-nominal-chip { padding:8px 16px; border-radius:8px; font-size:16px; font-weight:800; }
+    .chip-af { background:#dcfce7; color:#166534; }
+    .chip-neg { background:#fee2e2; color:#991b1b; }
+    .chip-abs { background:#fef9c3; color:#854d0e; }
+    .chip-sv { background:#dbeafe; color:#1e40af; }
+    .chip-aus { background:#e2e8f0; color:#64748b; }
+    .placa-nominal-resumen.ok { background:#dcfce7; color:#166534; }
+    .placa-nominal-resumen.no { background:#fee2e2; color:#991b1b; }
+    .placa-nominal-resumen.neutro { background:#e2e8f0; color:#334155; }
+    .placa-nominal-badge { background:#fee2e2; color:#991b1b; font-size:16px; font-weight:800; padding:6px 14px; border-radius:6px; text-transform:uppercase; letter-spacing:.03em; white-space:nowrap; }
+    .placa-nominal-body { column-gap:26px; }
+    .placa-nominal-body.cols-3 { column-count:3; }
+    .placa-nominal-body.cols-6 { column-count:6; }
+    .placa-nominal-bloque-titulo { font-weight:900; font-size:15px; color:#fff; padding:4px 8px; border-radius:4px; margin:14px 0 6px; break-inside:avoid-column; }
+    .placa-nominal-fila { display:flex; justify-content:space-between; align-items:center; gap:6px; font-size:13px; padding:3px 0; break-inside:avoid-column; border-bottom:1px dashed #e2e8f0; }
+    .placa-nominal-nombre { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .placa-nominal-tag { font-size:10px; font-weight:900; padding:1px 6px; border-radius:3px; flex-shrink:0; }
+    .tag-af { background:#dcfce7; color:#166534; }
+    .tag-neg { background:#fee2e2; color:#991b1b; }
+    .tag-abs { background:#fef9c3; color:#854d0e; }
+    .tag-aus { background:#e2e8f0; color:#64748b; }
+	.tag-sv { background:#dbeafe; color:#1e40af; }
+    .tag-duda { background:#e2e8f0; color:#475569; }
+    .placa-nominal-footer { display:flex; justify-content:space-between; align-items:center; border-top:1px solid #e2e8f0; margin-top:25px; padding-top:15px; }
+    .placa-nominal-footer-logo { height:90px; width:auto; object-fit:contain; }
+	.placa-nominal-footer-txt { font-size:16px; color:#94a3b8; font-weight:700; }
+    #placaRecintoEntity { position: fixed; left: -9999px; top: 0; width: 1920px; height: 1080px; background: #f8fafc; color: #0f172a; font-family: 'Inter', sans-serif; box-sizing: border-box; padding: 60px 70px; display: flex; flex-direction: column; overflow: hidden; }
+		    #placaInstagramEntity {
+        position: fixed; left: -9999px; top: 0;
+        width: 1080px; height: 1350px;
+        background: #f8fafc; color: #0f172a;
+        font-family: 'Inter', sans-serif;
+        box-sizing: border-box;
+        padding: 50px 55px;
+        display: flex; flex-direction: column;
+    }
+    .igv-header { display:flex; justify-content:space-between; align-items:flex-start; border-bottom:2px solid #e2e8f0; padding-bottom:18px; margin-bottom:18px; }
+    .igv-volanta { font-size:26px; font-weight:900; color:#0f172a; line-height:1.2; max-width:750px; }
+	.igv-titulo-custom { font-size:22px; font-weight:800; color:#334155; margin-top:6px; }
+    .igv-badge { background:#fee2e2; color:#991b1b; font-size:14px; font-weight:800; padding:6px 14px; border-radius:6px; text-transform:uppercase; letter-spacing:.03em; white-space:nowrap; }
+    .igv-resultado { font-size:24px; font-weight:800; padding:14px 18px; border-radius:10px; margin-bottom:20px; }
+    .igv-resultado.aprobado { background:#dcfce7; color:#166534; }
+    .igv-resultado.rechazado { background:#fee2e2; color:#991b1b; }
+    .igv-resultado.esperando { background:#f1f5f9; color:#334155; }
+    .igv-bullet-container { width:100%; height:36px; background:#e2e8f0; border-radius:8px; overflow:hidden; display:flex; margin-bottom:18px; }
+    .igv-bullet-fill { height:100%; width:0%; }
+    #igv-seg-af { background:#10b981; }
+    #igv-seg-neg { background:#ef4444; }
+    #igv-seg-abs { background:#eab308; }
+    #igv-seg-sv { background:#2563eb; }
+    .igv-legend { display:grid; grid-template-columns:repeat(auto-fit, minmax(160px,1fr)); gap:10px; margin-bottom:24px; }
+    .igv-legend-item { display:flex; justify-content:space-between; align-items:center; padding:12px 16px; border-radius:8px; }
+    .igv-legend-item .igv-l-label { font-size:16px; font-weight:800; }
+    .igv-legend-item .igv-l-val { font-size:28px; font-weight:900; color:#0f172a; }
+    .igv-legend-item.af { background:rgba(16,185,129,.15); }
+    .igv-legend-item.neg { background:rgba(239,68,68,.15); }
+    .igv-legend-item.abs { background:rgba(234,179,8,.15); }
+    .igv-legend-item.sv { background:rgba(37,99,235,.15); }
+    .igv-legend-item.aus { background:rgba(148,163,184,.15); }
+        .igv-blocks { flex:1; display:grid; grid-template-columns:1fr 1fr; gap:14px 20px; align-content:center; overflow:hidden; }
+    .igv-block-row { display:flex; justify-content:space-between; align-items:center; background:#f1f5f9; border-radius:10px; padding:16px 18px; border-left:6px solid #64748b; }
+    .igv-block-nombre { font-size:15px; font-weight:700; color:#0f172a; flex:1; min-width:0; white-space:normal; line-height:1.2; margin-right:10px; }
+    .igv-block-votos { display:flex; gap:4px; flex-shrink:0; }
+    .igv-block-votos span { font-size:13px; font-weight:800; padding:3px 6px; border-radius:5px; min-width:24px; text-align:center; }
+    .igv-footer { display:flex; justify-content:space-between; align-items:center; border-top:1px solid #e2e8f0; margin-top:18px; padding-top:16px; }
+    .igv-footer-logo { height:60px; width:auto; object-fit:contain; }
+    .igv-footer-txt { font-size:15px; color:#94a3b8; font-weight:700; }
+		
+		@media (max-width: 640px) {
+            body { padding: 10px; }
+            .main-container { padding: 15px; border-radius: 12px; }
+            header { margin: -15px -15px 20px -15px; padding: 14px 16px; flex-wrap: wrap; }
+            header h1 { font-size: 18px; }
+            .selectors-grid { gap: 10px; margin-bottom: 18px; }
+            .tab-btn { font-size: 11px; padding: 8px 6px; }
+            .global-shortcuts-bar { flex-wrap: wrap; gap: 8px; }
+            .shortcuts-title { width: 100%; margin-right: 0; margin-bottom: 2px; }
+			 .input-nombre-votacion { min-width: 0; width: 100%; order: 1; }
+    .global-shortcuts-bar .btn-shortcut { flex: 1; min-width: 0; }
+            #blocksContainer { grid-template-columns: 1fr; }
+            .app-result-banner { font-size: 22px; padding: 14px; }
+            .majority-options { grid-template-columns: 1fr 1fr; }
+            .meta-readout { font-size: 12px; flex-direction: column; align-items: flex-start; gap: 4px; }
+        .meta-readout .meta-sep { display: none; }
+            .vote-quick-actions .btn-action { font-size: 9px; padding: 5px 4px; }
+            .quorum-control-compact { flex-wrap: nowrap; }
+            .q-counter { font-size: 26px; }
+            .legend-value { font-size: 32px; }
+            .legend-label { font-size: 14px; }
+            .dashboard-layout.layout-unificado { max-width: 100%; }
+
+			.blocks-columnas { grid-template-columns: 1fr !important; }
+            .legislador-bloque-header { flex-direction: column; align-items: flex-start; gap: 6px; }
+            .legislador-bloque-acciones { width: 100%; }
+            .legislador-bloque-acciones button { flex: 1; text-align: center; }
+            .legislador-fila { padding: 9px 10px; flex-direction: column; align-items: flex-start; gap: 6px; }
+            .legislador-nombre { font-size: 13px; white-space: normal; width: 100%; }
+            .btn-estado-persona { font-size: 10px; padding: 6px 8px; flex: 1; }
+            .legislador-botones { width: 100%; }
+			             .compact-fila-superior { flex-direction: column; align-items: flex-start; gap: 6px; }
+            .vote-quick-actions-compact { width: 100%; }
+            .vote-quick-actions-compact .btn-action { flex: 1; }
+        }
+
+@media (max-width: 899px) {
+    #columnaControles > #monitorPanel {
+        display: contents;
+    }
+    #columnaControles > #monitorPanel .quorum-box {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: #ffffff;
+        width: 100%;
+    }
+}
+
+@media (min-width: 900px) {
+    .layout-unificado .placa-wrapper {
+        position: relative;
+        z-index: 200;
+    }
+}
+		.ico { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; flex-shrink:0; }
+.btn-shortcut { display:inline-flex; align-items:center; justify-content:center; gap:6px; }
+.export-label { font-size:11px; font-weight:800; color:#64748b; text-transform:uppercase; letter-spacing:.05em; margin:14px 0 6px; }
+.export-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.btn-export { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px; border-radius:8px; border:1.5px solid #cbd5e1; background:#fff; color:#334155; font-family:inherit; font-size:13px; font-weight:800; cursor:pointer; transition:all .15s; }
+.btn-export:hover { background:#f8fafc; border-color:#94a3b8; }
+.btn-export-primary { background:#2563eb; border-color:#2563eb; color:#fff; }
+.btn-export-primary:hover { background:#1d4ed8; border-color:#1d4ed8; }
+@media (max-width:480px) { .export-row { grid-template-columns:1fr; } }
+
+		@media (max-width: 899px) {
+    #placaWrapperBlock > h3,
+    #placaQuorumWrapperBlock > h3 { display: none; }
+
+    .placa-preview-container,
+    .placa-quorum-preview-container {
+        position: fixed !important;
+        left: -9999px !important;
+        top: 0 !important;
+        width: 1920px !important;
+        height: 1080px !important;
+        aspect-ratio: auto;
+        overflow: visible !important;
+        border: none;
+    }
+
+    #placaHtmlEntity,
+    #placaQuorumEntity { transform: none !important; }
+}
+		#monitorPanel + #panel-title { margin-top: 24px !important; padding-top: 18px; border-top: 1px solid #e2e8f0; }
+.tab-btn-sub { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.q-status-bar > div:first-child { display: flex; align-items: baseline; }
+
+		/* ===== TEMA CLARO UNIFICADO ===== */
+.block-card, .majority-panel, .global-shortcuts-bar { background:#f8fafc; border:1px solid #e2e8f0; }
+.block-card { border-left:5px solid; padding:7px 12px; }
+.block-header span, .block-compact-nombre { color:#0f172a; font-weight:600; }
+.block-header small, .block-compact-nombre small { color:#94a3b8; font-weight:600; }
+.quorum-control-compact div { color:#0f172a; }
+
+.btn-action, .btn-shortcut, .btn-filtro-estado { background:#fff; color:#334155; border:1px solid #cbd5e1; font-weight:700; }
+.btn-action:hover, .btn-shortcut:hover { background:#f1f5f9; }
+.btn-shortcut.active, .btn-filtro-estado.active { background:#eff6ff; border-color:#1e3a8a; color:#1e3a8a; }
+.btn-quick-af { background:#dcfce7; color:#166534; border-color:#86efac; }
+.btn-quick-neg { background:#fee2e2; color:#991b1b; border-color:#fca5a5; }
+.btn-duda-bloque { background:#fff; color:#334155; border:1px solid #cbd5e1; font-weight:700; }
+.btn-duda-bloque.active { background:#475569; color:#fff; border-color:#475569; }
+
+.quorum-num-input, .input-nombre-votacion { background:#fff; color:#0f172a; border:1px solid #cbd5e1; font-weight:700; }
+.input-nombre-votacion::placeholder { color:#94a3b8; }
+.shortcuts-title { color:#64748b; }
+
+.majority-panel-title { color:#475569; }
+.majority-option { background:#fff; color:#334155; border:1px solid #cbd5e1; font-weight:600; }
+.majority-option.checked { background:#eff6ff; border-color:#3b82f6; color:#1e3a8a; }
+.meta-readout { color:#0f172a; border-top-color:#cbd5e1; }
+.meta-readout .meta-label { color:#64748b; }
+.meta-readout .meta-faltan { color:#dc2626; }
+.meta-readout .meta-ok { color:#059669; }
+.desempate-selector { border-top-color:#cbd5e1; }
+.desempate-selector-title { color:#64748b; }
+.btn-desempate { background:#fff; color:#334155; border:1px solid #cbd5e1; }
+.btn-desempate-favor.active { background:#dcfce7; border-color:#10b981; color:#166534; }
+.btn-desempate-contra.active { background:#fee2e2; border-color:#ef4444; color:#991b1b; }
+
+.legislador-bloque-header { background:#f8fafc; border:1px solid #e2e8f0; border-left:5px solid; }
+.legislador-bloque-nombre { color:#0f172a; font-weight:700; }
+.legislador-lista { border-color:#e2e8f0; }
+.legislador-fila { background:#fff; border-bottom-color:#f1f5f9; }
+.legislador-nombre { color:#334155; }
+.legislador-fila .btn-estado-persona { background:#fff; color:#64748b; border-color:#cbd5e1; }
+.legislador-fila .btn-af.active, .legislador-fila .btn-presente.active { background:#dcfce7; border-color:#10b981; color:#166534; }
+.legislador-fila .btn-neg.active { background:#fee2e2; border-color:#ef4444; color:#991b1b; }
+.legislador-fila .btn-abs.active { background:#fef9c3; border-color:#eab308; color:#854d0e; }
+.legislador-fila .btn-aus.active, .legislador-fila .btn-duda.active { background:#e2e8f0; border-color:#94a3b8; color:#334155; }
+.legislador-fila .btn-sv.active { background:#dbeafe; border-color:#3b82f6; color:#1e40af; }
+
+/* Tarjeta de quórum en una sola fila */
+#blocksContainer:has(.block-card-fila) { grid-template-columns:1fr; }
+.block-card-fila { flex-direction:row; align-items:center; gap:10px; min-height:unset; }
+.block-card-fila .block-header { flex:1; min-width:0; margin:0; gap:6px; justify-content:flex-start; }
+.block-card-fila .block-header span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; }
+.block-card-fila .quorum-control-compact { width:auto; flex-shrink:0; }
+@media (max-width:480px) {
+    .block-card-fila { flex-wrap:wrap; }
+    .block-card-fila .quorum-control-compact { width:100%; }
+}
+		/* Verdes y rojos más vivos */
+.btn-quick-af { background:#10b981; color:#fff; border-color:#059669; }
+.btn-quick-af:hover { background:#059669; }
+.btn-quick-neg { background:#ef4444; color:#fff; border-color:#dc2626; }
+.btn-quick-neg:hover { background:#dc2626; }
+.legislador-fila .btn-af.active, .legislador-fila .btn-presente.active { background:#10b981; border-color:#059669; color:#fff; }
+.legislador-fila .btn-neg.active { background:#ef4444; border-color:#dc2626; color:#fff; }
+.legislador-fila .btn-abs.active { background:#eab308; border-color:#ca8a04; color:#422006; }
+.btn-desempate-favor.active { background:#10b981; border-color:#059669; color:#fff; }
+.btn-desempate-contra.active { background:#ef4444; border-color:#dc2626; color:#fff; }
+
+/* Pastillas del monitor */
+.vote-summary-line .vs-item { border:1px solid transparent; }
+.vote-summary-line .vs-si { background:rgba(16,185,129,.22); border-color:rgba(16,185,129,.45); color:#047857; }
+.vote-summary-line .vs-no { background:rgba(239,68,68,.20); border-color:rgba(239,68,68,.45); color:#b91c1c; }
+.vote-summary-line .vs-abs { background:rgba(234,179,8,.25); border-color:rgba(234,179,8,.55); color:#854d0e; }
+.vote-summary-line .vs-sv { background:rgba(37,99,235,.18); border-color:rgba(37,99,235,.40); color:#1e40af; }
+.vote-summary-line .vs-aus, .vote-summary-line .vs-duda { background:rgba(148,163,184,.22); border-color:rgba(148,163,184,.50); color:#334155; }
+
+		/* ===== AYUDA ===== */
+.btn-header-ayuda { display:inline-flex; align-items:center; gap:6px; background:rgba(255,255,255,.15); color:#fff; border:none; padding:6px 12px; border-radius:6px; font-family:inherit; font-size:12px; font-weight:800; cursor:pointer; white-space:nowrap; }
+.btn-header-ayuda:hover { background:rgba(255,255,255,.25); }
+.ayuda-modal { position:fixed; inset:0; background:rgba(15,23,42,.75); display:none; justify-content:center; align-items:center; z-index:10000; padding:20px; }
+.ayuda-card { background:#fff; border-radius:14px; width:100%; max-width:560px; max-height:85vh; overflow-y:auto; padding:22px; position:relative; box-shadow:0 20px 50px rgba(0,0,0,.35); }
+.ayuda-card h2 { margin:0 0 4px; font-size:20px; }
+.ayuda-sub { margin:0 0 16px; font-size:13px; color:#64748b; font-weight:600; }
+.ayuda-cerrar { position:absolute; top:12px; right:14px; background:none; border:none; font-size:28px; line-height:1; color:#64748b; cursor:pointer; }
+.ayuda-cerrar:hover { color:#dc2626; }
+.ayuda-card details { border:1px solid #e2e8f0; border-radius:8px; margin-bottom:8px; background:#f8fafc; }
+.ayuda-card summary { padding:11px 14px; font-size:13px; font-weight:800; color:#0f172a; cursor:pointer; text-transform:uppercase; letter-spacing:.03em; }
+.ayuda-card details[open] summary { border-bottom:1px solid #e2e8f0; }
+.ayuda-card ul { margin:0; padding:12px 14px 12px 32px; font-size:13px; line-height:1.55; color:#334155; font-weight:500; }
+.ayuda-card li { margin-bottom:6px; }
+@media (max-width:640px) { .btn-header-ayuda span { display:none; } }
+
+		.tab-btn { display:inline-flex; align-items:center; justify-content:center; gap:7px; }
+.btn-desempate { display:inline-flex; align-items:center; justify-content:center; gap:6px; }
+.btn-shortcut { gap:0; }
+.btn-shortcut .ico { margin-right:6px; vertical-align:-3px; }
+
+		@media (max-width: 899px) {
+    #placaWrapperBlock { margin-top: 22px; padding-top: 18px; border-top: 1px solid #e2e8f0; }
+}
+
+		#accionesVistaDetallada { flex-wrap: wrap; }
+#accionesVistaDetallada .input-nombre-votacion { flex: 1 1 100%; order: 1; }
+
+		/* Placa nominal: colores vivos */
+.placa-nominal-tag { border:1px solid transparent; }
+.tag-af { background:#10b981; border-color:#059669; color:#fff; }
+.tag-neg { background:#ef4444; border-color:#dc2626; color:#fff; }
+.tag-abs { background:#eab308; border-color:#ca8a04; color:#422006; }
+.tag-sv { background:#dbeafe; border-color:#3b82f6; color:#1e40af; }
+.tag-aus, .tag-duda { background:#e2e8f0; border-color:#94a3b8; color:#334155; }
+
+/* Chips del encabezado (modo votación) */
+.chip-af { background:#10b981; color:#fff; }
+.chip-neg { background:#ef4444; color:#fff; }
+.chip-abs { background:#eab308; color:#422006; }
+.chip-sv { background:#dbeafe; color:#1e40af; }
+.chip-aus { background:#e2e8f0; color:#334155; }
+    </style>
+</head>
+<body>
+	<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+		<symbol id="i-circles" viewBox="0 0 24 24"><circle cx="12" cy="6" r="3"/><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><line x1="9" y1="6" x2="21" y2="6"/><line x1="9" y1="12" x2="21" y2="12"/><line x1="9" y1="18" x2="21" y2="18"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></symbol>
+		<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+		<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+<symbol id="i-vote" viewBox="0 0 24 24"><path d="m9 12 2 2 4-4"/><path d="M5 7c0-1.1.9-2 2-2h10a2 2 0 0 1 2 2v12H5V7Z"/><path d="M22 19H2"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+<symbol id="i-minus-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="8" y1="12" x2="16" y2="12"/></symbol>
+<symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-x-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></symbol>
+</svg>
+
+<div class="main-container">
+<header>
+<img src="../logo.png" class="header-logo" alt="Logo ArgElecciones">
+        <div>
+            <h1 style="margin:0;font-size:22px;font-weight:900;color:#fff;letter-spacing:-.3px;text-transform:uppercase">Congresómetro</h1>
+            <p style="margin:2px 0 0;font-size:11px;color:#93c5fd;font-weight:700;text-transform:uppercase;letter-spacing:.1em">@ArgElecciones Toolbox</p>
+        </div>
+        <div style="margin-left:auto; display:flex; gap:8px;">
+    <button class="btn-header-ayuda" onclick="abrirAyuda()"><svg class="ico"><use href="#i-help"/></svg><span>Ayuda</span></button>
+    <a href="https://argelecciones.netlify.app/" style="color:#fff;font-size:12px;font-weight:800;text-decoration:none;background:rgba(255,255,255,.15);padding:6px 12px;border-radius:6px;white-space:nowrap;">← Toolbox</a>
+</div>
+    </header>
+
+    <div class="selectors-grid">
+        <div class="tab-group">
+            <button class="tab-btn active" id="cam-diputados" onclick="cambiarCamara('diputados')">Diputados</button>
+            <button class="tab-btn" id="cam-senadores" onclick="cambiarCamara('senadores')">Senadores</button>
+        </div>
+        <div class="tab-group">
+            <button class="tab-btn active" id="mod-quorum" onclick="cambiarModo('quorum')"><svg class="ico"><use href="#i-search"/></svg>Busca quórum</button>
+<button class="tab-btn mode-vote" id="mod-vote" onclick="cambiarModo('vote')"><svg class="ico"><use href="#i-vote"/></svg>Simular Votación</button>
+        </div>
+    </div>
+
+   <div class="dashboard-layout" id="dashboardLayout">
+        <!-- COLUMNA IZQUIERDA (CONTROLES) -->
+        <div class="columna-controles-sticky" id="columnaControles">
+<h3 id="panel-title" style="margin-top:0; font-size:13px; color:#94a3b8; font-weight:700; text-transform:uppercase; letter-spacing:.04em;">Elegí la vista</h3>
+            <div class="tab-group-sub" style="margin-bottom:15px;">
+                <button class="tab-btn-sub active" id="btnVistaBloques" onclick="intentarCambiarVista('bloques')"><svg class="ico"><use href="#i-circles"/></svg>Por bloques</button>
+<button class="tab-btn-sub" id="btnVistaDetallada" onclick="intentarCambiarVista('detallada')"><svg class="ico"><use href="#i-list"/></svg>Vista detallada</button>
+            </div>
+						<div class="majority-panel" id="majorityPanel" style="display:none;">
+                <div class="majority-panel-title" id="majorityPanelTitle" onclick="toggleMajorityPanel()" style="cursor:pointer; display:flex; justify-content:space-between; align-items:center;">
+                    <span>Elegí la mayoría: <span id="majorityPanelResumen" style="color:#0f172a;">Mayoría simple</span></span>
+                    <span id="majorityPanelIcono">▾</span>
+                </div>
+                <div id="majorityPanelBody">
+                <div class="majority-options" id="majorityOptions">
+                    <label class="majority-option checked"><input type="radio" name="tipoMayoria" value="simple" checked onchange="onCambioMayoria()"><span>Mayoría simple</span></label>
+                    <label class="majority-option"><input type="radio" name="tipoMayoria" value="absoluta" onchange="onCambioMayoria()"><span>Mayoría absoluta</span></label>
+                    <label class="majority-option"><input type="radio" name="tipoMayoria" value="23presentes" onchange="onCambioMayoria()"><span>2/3 presentes</span></label>
+                    <label class="majority-option"><input type="radio" name="tipoMayoria" value="23total" onchange="onCambioMayoria()"><span>2/3 total</span></label>
+                    <label class="majority-option" id="opcion34presentes" style="display:none;"><input type="radio" name="tipoMayoria" value="34presentes" onchange="onCambioMayoria()"><span>3/4 presentes</span></label>
+                </div>
+               <div class="meta-readout" id="metaReadout">
+                    <span class="meta-label">Meta actual</span>
+                    <span class="meta-sep">|</span>
+                    <span id="metaVotosTxt">0 votos</span>
+                    <span class="meta-sep">|</span>
+                    <span id="metaFaltanTxt" class="meta-faltan">Faltan 0 votos</span>
+                </div>
+               <div class="desempate-selector" id="desempateSelector" style="display:none;">
+                    <div class="desempate-selector-title">⚖️ Empate — Resolución por desempate de la Presidencia</div>
+                    <div class="desempate-selector-options">
+                        <button class="btn-desempate btn-desempate-favor" id="btnDesempateFavor" onclick="setDesempate('favor')"><svg class="ico"><use href="#i-check-circle"/></svg>Desempató a favor</button>
+<button class="btn-desempate btn-desempate-contra" id="btnDesempateContra" onclick="setDesempate('contra')"><svg class="ico"><use href="#i-x-circle"/></svg>Desempató en contra</button>
+                    </div>
+                </div>
+                </div>
+            </div>
+           <div class="global-shortcuts-bar" id="accionesVistaDetallada" style="display:none;">
+                <span class="shortcuts-title">Listado nominal:</span>
+                <input type="text" id="inputNombreVotacionNominal" class="input-nombre-votacion" placeholder="Título de la votación (opcional)">
+                <button class="btn-shortcut" onclick="previsualizarPlacaNominal()"><svg class="ico"><use href="#i-eye"/></svg>Vista previa</button>
+<button class="btn-shortcut" onclick="exportarPlacaNominal()"><svg class="ico"><use href="#i-download"/></svg>Descargar PNG</button>
+            </div>
+           <div class="global-shortcuts-bar" id="accionesRecinto" style="display:none;">
+                <span class="shortcuts-title">Placa de recinto:</span>
+                <button class="btn-shortcut" onclick="previsualizarPlacaRecinto()"><svg class="ico"><use href="#i-eye"/></svg>Vista previa</button>
+<button class="btn-shortcut" onclick="exportarPlacaRecinto()"><svg class="ico"><use href="#i-download"/></svg>Descargar PNG</button>
+            </div>
+                     <div class="global-shortcuts-bar">
+                <span class="shortcuts-title">Acciones rápidas:</span>
+                <button class="btn-shortcut" onclick="atajoLimpiarTodo()"><svg class="ico"><use href="#i-x"/></svg>Limpiar todo</button>
+<button id="btn-marcar-todos" class="btn-shortcut" onclick="atajoMarcarTodos()"><svg class="ico"><use href="#i-check"/></svg>Marcar todos</button>
+<button id="btn-presidencia-sv" class="btn-shortcut" onclick="togglePresidenciaSinVotar()" style="display:none;" title="Presidencia: normalmente no vota, salvo empate"><svg class="ico"><use href="#i-minus-circle"/></svg>Presidencia: Sin votar</button>
+            </div>
+<div class="global-shortcuts-bar" id="barraDatosPlaca">
+    <span class="shortcuts-title">Fecha de la placa:</span>
+    <input type="date" id="inputFechaPlaca" class="input-nombre-votacion" style="flex:0 0 auto; min-width:0;" oninput="onCambioFechaPlaca()">
+    <label style="display:flex; align-items:center; gap:6px; color:#334155; font-size:12px; font-weight:700; cursor:pointer; user-select:none;">
+        <input type="checkbox" id="checkOcultarFecha" onchange="onCambioOcultarFecha()"> Ocultar fecha
+    </label>
+</div>
+			<div class="global-shortcuts-bar" id="filaTituloQuorum">
+    <span class="shortcuts-title">Título de la placa:</span>
+    <input type="text" id="inputTituloQuorum" class="input-nombre-votacion" placeholder="Título..." oninput="this.dataset.editado='true'; ejecutarCalculos();">
+</div>
+                        <div id="recintoContainer" style="display:none; margin-bottom:15px;"></div>
+            <div id="recintoPopover" style="display:none;position:fixed;z-index:9999;background:#1e293b;border:1px solid #334155;border-radius:8px;padding:10px;box-shadow:0 8px 20px rgba(0,0,0,.4);"></div>
+            <div class="global-shortcuts-bar" id="filtroEstadoBar" style="display:none;">
+                <span class="shortcuts-title">Filtrar por estado:</span>
+                <div id="filtroEstadoBotones" style="display:flex; gap:4px; flex-wrap:wrap;"></div>
+            </div>
+            <div id="blocksContainer"></div>
+        </div>
+
+        <!-- COLUMNA DERECHA (MONITORES) -->
+        <div class="monitor-panel" id="monitorPanel">
+            <div class="app-result-banner" id="appResultadoBanner"></div>
+            <div class="quorum-box" id="quorumBoxVisual">
+                <div class="progress-wrapper">
+                    <div class="line-marker two-thirds" id="bLine"></div>
+                    <div class="line-label two-thirds" id="bLabel">2/3 (172)</div>
+                    <div class="line-marker" id="qLine"></div>
+                    <div class="line-label" id="qLabel">Quórum (129)</div>
+                        <div class="progress-bg" id="qProgressBg">
+                        <div class="progress-fill" id="qFill"></div>
+                        <div class="progress-segment seg-q-af" id="qSegAf"></div>
+                        <div class="progress-segment seg-q-neg" id="qSegNeg"></div>
+                        <div class="progress-segment seg-q-abs" id="qSegAbs"></div>
+                        <div class="progress-segment seg-q-sv" id="qSegSv"></div>
+                    </div>
+                </div>
+                <div class="vote-summary-line" id="voteSummaryLine" style="display:none;"></div>
+                <div class="q-status-bar">
+                    <div>
+                        <span class="q-counter" id="qTotal">0</span>
+                        <span style="color:#64748b; font-weight:700;" id="qMax">/ 257 presentes</span>
+                    </div>
+                    <div id="qBadge" class="q-badge no">Sin Quórum</div>
+                </div>
+            </div>
+
+           <!-- PLACA DE QUÓRUM EXPORTABLE -->
+            <div id="placaQuorumWrapperBlock" style="display:none;">
+                <h3 style="font-size:14px; color:#475569; margin-bottom:10px;">Previsualización de Placa de Quórum</h3>
+                <div class="placa-quorum-preview-container">
+                    <div id="placaQuorumEntity">
+                        <div class="placa-quorum-header">
+                            <div>
+                                <div class="placa-quorum-subtitulo" id="pq-volanta">Cámara de Diputados — Sesión del 00/00/0000</div>
+                                <div style="font-size:32px; color:#94a3b8; margin-top:6px;"> Escenario de quórum - vía @ArgElecciones</div>
+                            </div>
+                            <div style="display:flex; flex-direction:column; align-items:flex-end; gap:10px;">
+                                <div class="placa-quorum-badge-grande sin" id="pq-badge">Sin Quórum</div>
+                                <div style="font-size:22px; color:#94a3b8; font-weight:800; text-transform:uppercase; letter-spacing:.02em;" id="pq-falta-txt"></div>
+                            </div>
+                        </div>
+
+                        <div class="placa-quorum-barra-container">
+                            <div style="position:relative; padding-top:30px;">
+                                <div class="placa-quorum-marker" id="pq-marker">
+                                    <div class="placa-quorum-marker-label" id="pq-marker-label">Quórum (129)</div>
+                                </div>
+                                <div class="placa-quorum-barra-bg" id="pq-barra-bg">
+                                    <div class="placa-quorum-barra-fill-confirmados" id="pq-fill-confirmados"></div>
+                                    <div class="placa-quorum-barra-fill-duda" id="pq-fill-duda"></div>
+                                </div>
+                            </div>
+                        <div class="placa-quorum-stats-row">
+                            <div class="pq-stat">
+                                <div class="pq-stat-num" id="pq-stat-confirmados" style="color:#1e3a8a;">0</div>
+                                <div class="pq-stat-label">Presentes confirmados</div>
+                            </div>
+                            <div class="pq-stat">
+                                <div class="pq-stat-num" id="pq-stat-duda" style="color:#64748b;">0</div>
+                                <div class="pq-stat-label">En duda</div>
+                            </div>
+                            <div class="pq-stat">
+                                <div class="pq-stat-num" id="pq-stat-quorum" style="color:#0f172a;">0</div>
+                                <div class="pq-stat-label">Quórum necesario</div>
+                            </div>
+                            <div class="pq-stat">
+                                <div class="pq-stat-num" id="pq-stat-total" style="color:#94a3b8;">0</div>
+                                <div class="pq-stat-label">Bancas totales</div>
+                            </div>
+                        </div>
+                        </div>
+
+                        <div class="placa-quorum-bloques-titulo">¿Cómo se distribuyen los presentes?</div>
+                        <div class="placa-quorum-bloques" id="pq-bloques"></div>
+                        <div class="placa-quorum-footer">
+    <img class="placa-quorum-footer-logo" src="../logo.png" alt="Logo">
+    <div class="placa-quorum-footer-txt">Sólo para difusión</div>
+</div>
+
+<div class="marca-agua-difusion"></div>
+                    </div>
+                </div>
+<div class="export-row" style="margin-top:12px;">
+    <button class="btn-export" onclick="previsualizarPlacaQuorum()"><svg class="ico"><use href="#i-eye"/></svg>Vista previa</button>
+    <button class="btn-export btn-export-primary" onclick="exportarPlacaQuorum()"><svg class="ico"><use href="#i-download"/></svg>Descargar PNG</button>
+</div>
+            </div>
+
+            <div class="placa-wrapper" id="placaWrapperBlock" style="display: none;">
+                                <h3 style="font-size:14px; color:#475569; margin-bottom:10px;">Previsualización de Placa (Interactiva)</h3>
+                <input type="text" id="inputTituloVotacion" class="input-nombre-votacion" placeholder="Título de la votación (opcional)" style="width:100%; margin-bottom:10px; box-sizing:border-box;" oninput="sincronizarTituloVotacion()">
+
+                <div class="placa-preview-container">
+                    <div id="placaHtmlEntity">
+					<div class="placa-col-left">
+    <div class="placa-header">
+        <div class="placa-volanta" id="placaVolantaText">Resultado votación - Diputados (00/00/0000)</div>
+        <h1 id="placa-titulo-principal">Título de la votación</h1>
+    </div>
+	
+        <div class="bullet-graph-container">
+        <div id="seg-af" class="graph-segment bg-af" style="width: 0%"></div>
+        <div id="seg-neg" class="graph-segment bg-neg" style="width: 0%"></div>
+        <div id="seg-abs" class="graph-segment bg-abs" style="width: 0%"></div>
+        <div id="seg-sv" class="graph-segment bg-sv" style="width: 0%"></div>
+        <div id="seg-aus" class="graph-segment bg-aus" style="width: 100%"></div>
+    </div>
+	
+        <div class="graph-legends">
+        <div class="legend-card af">
+            <span class="legend-label">Afirmativos</span>
+            <span class="legend-value" id="lbl-placa-af">0</span>
+        </div>
+        <div class="legend-card neg">
+            <span class="legend-label">Negativos</span>
+            <span class="legend-value" id="lbl-placa-neg">0</span>
+        </div>
+        <div class="legend-card abs">
+            <span class="legend-label">Abstenciones</span>
+            <span class="legend-value" id="lbl-placa-abs">0</span>
+        </div>
+        <div class="legend-card sv" id="legendCardSV" style="display:none;">
+            <span class="legend-label">Sin Votar</span>
+            <span class="legend-value" id="lbl-placa-sv">0</span>
+        </div>
+        <div class="legend-card aus">
+            <span class="legend-label">Ausentes</span>
+            <span class="legend-value" id="lbl-placa-aus">0</span>
+        </div>
+    </div> <!-- Cierre de graph-legends -->
+
+    <!-- 🏛️ EL LOGO VA ACÁ (Como hijo directo de placa-col-left) -->
+   <div class="placa-logo-container">
+    <div id="placaResultadoBadge" class="placa-resultado-badge" style="margin: 0; min-width: 250px; font-size: 16px; padding: 6px 12px;"></div>
+    <img src="../logo.png" class="placa-logo" alt="Logo ArgElecciones">
+    </div>
+</div> <!-- Cierre de placa-col-left -->
+                                                <div class="placa-col-right">
+                            <div id="placaBlocksDetail"></div>
+                            <div class="placa-footer">Generado por @ArgElecciones</div>
+							<div class="placa-footer">Sólo para difusión</div>
+                        </div>
+                    <div class="marca-agua-difusion"></div>
+                    </div>
+                </div>
+                
+<div class="export-label">Placa horizontal · 1920×1080</div>
+<div class="export-row">
+    <button class="btn-export" onclick="generarPrevisualizacionGaleria()"><svg class="ico"><use href="#i-eye"/></svg>Vista previa</button>
+    <button class="btn-export btn-export-primary" onclick="exportarPlacaAImagen()"><svg class="ico"><use href="#i-download"/></svg>Descargar PNG</button>
+</div>
+<div class="export-label" id="filaPlacaInstagram">Placa Instagram · 1080×1350</div>
+<div class="export-row">
+    <button class="btn-export" onclick="previsualizarPlacaInstagram()"><svg class="ico"><use href="#i-eye"/></svg>Vista previa</button>
+    <button class="btn-export btn-export-primary" onclick="exportarPlacaInstagram()"><svg class="ico"><use href="#i-download"/></svg>Descargar PNG</button>
+</div>
+            </div>
+
+    </div>
+</div>
+
+<div style="max-width:1100px;margin:12px auto 0;padding:0 25px;text-align:center;font-size:11px;color:#94a3b8;font-weight:600;">
+    Hemiciclo basado en la herramienta original del diagrama del Parlamento de Wikipedia (<a href="https://github.com/elexnuk/arches" target="_blank" style="color:#64748b;">Arches en GitHub</a>) · Adaptado por @ArgElecciones.
+</div>
+
+	<div id="placaNominalEntity">
+    <div class="placa-nominal-header">
+        <div>
+            <div class="placa-nominal-subtitulo" id="pn-volanta">Cámara — Detalle nominal</div>
+        </div>
+        <div class="placa-nominal-badge">Sólo para difusión</div>
+    </div>
+        <div class="placa-nominal-resumen" id="pn-resumen"></div>
+    <div class="placa-nominal-chips" id="pn-chips" style="display:flex; gap:12px; margin-bottom:20px;"></div>
+    <div class="placa-nominal-body" id="placaNominalBody"></div>
+    <div class="placa-nominal-footer">
+    <img class="placa-nominal-footer-logo" src="../logo.png" alt="Logo">
+    <div class="placa-nominal-footer-txt">Generado por @ArgElecciones</div>
+</div>
+
+<div class="marca-agua-difusion"></div>
+</div>
+
+	<div id="placaInstagramEntity">
+        <div class="igv-header">
+        <div>
+            <div class="igv-volanta" id="igv-volanta">Diputados — Votación (00/00/0000)</div>
+            <div class="igv-titulo-custom" id="igv-titulo-custom" style="display:none;"></div>
+        </div>
+        <div class="igv-badge">Sólo para difusión</div>
+    </div>
+    <div class="igv-resultado" id="igv-resultado"></div>
+    <div class="igv-bullet-container">
+        <div class="igv-bullet-fill" id="igv-seg-af"></div>
+        <div class="igv-bullet-fill" id="igv-seg-neg"></div>
+        <div class="igv-bullet-fill" id="igv-seg-abs"></div>
+        <div class="igv-bullet-fill" id="igv-seg-sv"></div>
+    </div>
+    <div class="igv-legend" id="igv-legend"></div>
+    <div class="igv-blocks" id="igv-blocks"></div>
+    <div class="igv-footer">
+        <img class="igv-footer-logo" src="../logo.png" alt="Logo">
+        <div class="igv-footer-txt">Generado por @ArgElecciones</div>
+    </div>
+    <div class="marca-agua-difusion"></div>
+</div>
+
+<div id="placaRecintoEntity">
+    <div class="placa-nominal-header">
+        <div>
+            <div class="placa-nominal-subtitulo" id="pr-volanta">Cámara — Recinto</div>
+            <div class="placa-nominal-titulo-custom" id="pr-titulo-custom" style="display:none;"></div>
+        </div>
+        <div class="placa-nominal-badge">Sólo para difusión</div>
+    </div>
+        <div class="placa-nominal-resumen" id="pr-resumen" style="width:100%; box-sizing:border-box;"></div>
+    <div style="display:flex; flex:1; align-items:center; gap:40px; overflow:hidden; width:100%;">
+        <div id="pr-svg-container" style="display:flex; justify-content:center; align-items:center; width:76%; height:100%;"></div>
+        <div id="pr-leyenda" style="display:flex; flex-direction:column; gap:8px; width:22%;"></div>
+    </div>
+    <div class="placa-nominal-footer">
+    <img class="placa-nominal-footer-logo" src="../logo.png" alt="Logo">
+    <div class="placa-nominal-footer-txt">Generado por @ArgElecciones</div>
+</div>
+<div class="marca-agua-difusion"></div>
+</div>
+
+	<div id="ayudaModal" class="ayuda-modal" onclick="cerrarAyuda()">
+    <div class="ayuda-card" onclick="event.stopPropagation()">
+        <button class="ayuda-cerrar" onclick="cerrarAyuda()">&times;</button>
+        <h2>Cómo usar el Congresómetro</h2>
+        <p class="ayuda-sub">Simulá quórum y votaciones, y exportá placas para redes.</p>
+
+        <details open>
+            <summary>Modos</summary>
+            <ul>
+                <li><b>Busca quórum:</b> cargá los presentes de cada bloque. La barra muestra si se llega al quórum (129 en Diputados, 37 en Senado).</li>
+                <li><b>Simular votación:</b> cargá afirmativos, negativos y abstenciones por bloque. El resultado se calcula según la mayoría que elijas (simple, absoluta, 2/3 o 3/4).</li>
+            </ul>
+        </details>
+
+        <details>
+            <summary>Vistas</summary>
+            <ul>
+                <li><b>Por bloques:</b> carga rápida con números, un renglón por bloque.</li>
+                <li><b>Vista detallada:</b> marcás legislador por legislador, o tocando su banca en el hemiciclo. Habilita las placas Nominal y Recinto.</li>
+                <li>Al cambiar de vista se borran los datos cargados.</li>
+            </ul>
+        </details>
+
+        <details>
+            <summary>En duda y Sin votar</summary>
+            <ul>
+                <li><b>❔ En duda</b> (solo Quórum): no cuenta para el quórum. Sumás de a 1 con el botón o escribís el número. Se descuenta primero de los ausentes y después de los presentes.</li>
+                <li><b>Sin votar</b> (solo Votación): la Presidencia de la Cámara normalmente no vota, salvo empate. Se activa con el botón "Presidencia: Sin Votar".</li>
+                <li><b>Empate:</b> aparece un selector para indicar cómo desempató la Presidencia.</li>
+            </ul>
+        </details>
+
+        <details>
+            <summary>Placas</summary>
+            <ul>
+                <li>Elegí la <b>fecha</b> en "Fecha de la placa". Puede ser pasada o futura, y con "Ocultar fecha" desaparece de todas.</li>
+                <li>En Quórum podés editar el <b>título</b>. En Votación se escribe en el campo de título de la votación.</li>
+                <li><b>Quórum:</b> una placa horizontal. <b>Votación:</b> horizontal e Instagram (vertical). <b>Vista detallada:</b> listado Nominal y Recinto.</li>
+                <li>"Vista previa" muestra cómo queda y "Descargar PNG" la guarda como imagen.</li>
+            </ul>
+        </details>
+    </div>
+</div>
+
+<!-- LIGHTBOX MODAL DE PREVISUALIZACIÓN EMERGENTE -->
+</div>
+<div id="galleryModalEntity" class="gallery-modal" onclick="cerrarModalGaleria()">
+    <div class="gallery-content-wrapper" onclick="event.stopPropagation()">
+        <button class="gallery-close-btn" onclick="cerrarModalGaleria()">&times;</button>
+        <img id="galleryStaticImage" class="gallery-image" src="" alt="Render final de placa">
+        <div class="gallery-caption">Previsualización Real (1920x1080) — Presioná ESC o hacé clic afuera para salir</div>
+    </div>
+</div>
+
+<script>
+    const dataCongreso = {
+        diputados: {
+            total: 257, quorum: 129,
+            label: "Diputados",
+            blocks: [
+                { name: 'La Libertad Avanza', max: 95, color: '#9c27b0' },
+                { name: 'Unión por la Patria', max: 93, color: '#2196f3' },
+                { name: 'Provincias Unidas', max: 18, color: '#fa9708' },
+                { name: 'PRO', max: 12, color: '#ffeb3b' },
+                { name: 'Innovación Federal', max: 9, color: '#753d3d' },
+                { name: 'Unión Cívica Radical', max: 6, color: '#f44336' },
+                { name: 'Frente de Izquierda', max: 4, color: '#302929' },
+                { name: 'Elijo Catamarca', max: 3, color: '#020038' },
+                { name: 'Independencia (Tucumán)', max: 3, color: '#0000ff' },
+                { name: 'Encuentro Federal', max: 2, color: '#003399' },
+                { name: 'Coalición Cívica', max: 2, color: '#70bd42' },
+                { name: 'MID', max: 2, color: '#02989f' },
+                { name: 'Producción y Trabajo S. Juan', max: 2, color: '#929292' },
+                { name: 'Por Santa Cruz', max: 1, color: '#0567b2' },
+                { name: 'Primero San Luis', max: 1, color: '#004aad' },
+                { name: 'La Neuquinidad', max: 1, color: '#8cdb64' },
+                { name: 'Defendamos Córdoba', max: 1, color: '#b3142c' },
+                { name: 'Coherencia (M. Pagano)', max: 1, color: '#60254b' },
+                { name: 'Adelante Bs. Aires (Banfi)', max: 1, color: '#f54e8b' }
+            ]
+        },
+       senadores: {
+            total: 72, quorum: 37,
+            label: "Senadores",
+            blocks: [
+                { name: 'Justicialista', max: 21, color: '#2196f3' },
+                { name: 'La Libertad Avanza', max: 21, color: '#9c27b0' },
+                { name: 'Unión Cívica Radical', max: 10, color: '#f44336' },
+                { name: 'Frente PRO', max: 3, color: '#ffeb3b' },
+                { name: 'Convicción Federal', max: 3, color: '#64aedc' },
+                { name: 'Encuentro Misionero', max: 2, color: '#4caf50' },
+                { name: 'Frente Cívico (Sgo. del Estero)', max: 2, color: '#d33e44' },
+                { name: 'Justicia Social Federal', max: 2, color: '#1d889e' },
+                { name: 'Movere Santa Cruz', max: 2, color: '#73b325' },
+                { name: 'Provincias Unidas', max: 2, color: '#fa9708' },
+                { name: 'Despierta Chubut', max: 1, color: '#fa9708' },
+                { name: 'Independencia (Tucumán)', max: 1, color: '#0000ff' },
+                { name: 'La Neuquinidad', max: 1, color: '#8cdb64 ' },
+                { name: 'Primero los salteños', max: 1, color: '#98262b' }
+            ]
+        }
+    };
+
+    const CSV_URL_LEGISLADORES = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vS9s6gz82vh0Ko6hrR83c5swckr9a6_OOrlW-akQ_ZYABKRZmPnh8fOoosSZ439t8e_Gia5c2ApvNY-/pub?output=csv';
+    let legisladores = [];
+
+    let camaraActiva = 'diputados';
+    let modoActivo = 'quorum';
+    let desempateManual = null;
+        let vistaActiva = 'bloques';
+    let votosIndividuales = {};
+    let presidenciaSinVotar = false;
+    let filtroEstadoDetallada = 'todos';
+    let fechaOcultaPlacas = false;
+    let dudaPorBloque = {};
+
+	function hoyISO() {
+    const h = new Date();
+    return `${h.getFullYear()}-${String(h.getMonth() + 1).padStart(2, '0')}-${String(h.getDate()).padStart(2, '0')}`;
+}
+let fechaPlacaISO = hoyISO();
+
+function fechaPlacaTexto() {
+    const [a, m, d] = fechaPlacaISO.split('-');
+    return `${d}/${m}/${a}`;
+}
+
+function onCambioFechaPlaca() {
+    const v = document.getElementById('inputFechaPlaca').value;
+    fechaPlacaISO = v || hoyISO();
+    ejecutarCalculos();
+}
+
+function onCambioOcultarFecha() {
+    fechaOcultaPlacas = document.getElementById('checkOcultarFecha').checked;
+    ejecutarCalculos();
+}
+
+    function claveDuda(camaraKey, idx) {
+        return `${camaraKey}::${idx}`;
+    }
+
+    function getDudaBloque(camaraKey, idx) {
+        return dudaPorBloque[claveDuda(camaraKey, idx)] || 0;
+    }
+
+    function toggleOcultarFecha() {
+        fechaOcultaPlacas = !fechaOcultaPlacas;
+        const btn = document.getElementById('btn-ocultar-fecha');
+        if (btn) btn.classList.toggle('active', fechaOcultaPlacas);
+    }
+
+    function setFiltroEstadoDetallada(valor) {
+        filtroEstadoDetallada = valor;
+        renderizarVistaDetallada(dataCongreso[camaraActiva]);
+    }
+
+	    function pintarBotonesFiltroEstado() {
+        const cont = document.getElementById('filtroEstadoBotones');
+        if (!cont) return;
+        const opciones = modoActivo === 'quorum'
+            ? [['todos', 'Todos'], ['presente', 'PRES'], ['ausente', 'AUS']]
+            : [['todos', 'Todos'], ['af', 'AF'], ['neg', 'NEG'], ['abs', 'ABS'], ['sinvotar', 'S/V'], ['ausente', 'AUS']];
+        cont.innerHTML = opciones.map(([val, label]) =>
+            `<button class="btn-filtro-estado ${filtroEstadoDetallada === val ? 'active' : ''}" onclick="setFiltroEstadoDetallada('${val}')">${label}</button>`
+        ).join('');
+    }
+
+    function obtenerIndicePresidente(camaraKey) {
+        const camara = dataCongreso[camaraKey];
+        const presidente = legisladores.find(p => p.camara === camaraKey && p.esPresidente);
+        if (!presidente) return -1;
+        return camara.blocks.findIndex(b => b.name === presidente.bloque);
+    }
+
+        function togglePresidenciaSinVotar() {
+        presidenciaSinVotar = !presidenciaSinVotar;
+        const btn = document.getElementById('btn-presidencia-sv');
+        if (btn) btn.classList.toggle('active', presidenciaSinVotar);
+        if (presidenciaSinVotar) {
+            const idx = obtenerIndicePresidente(camaraActiva);
+            const nombreBloque = idx >= 0 ? dataCongreso[camaraActiva].blocks[idx].name : 'su bloque';
+            mostrarToastSV(`Recordá cargar 1 voto menos en ${nombreBloque} — el sistema ya descuenta esa banca de "Ausentes" automáticamente.`);
+        }
+        ejecutarCalculos();
+    }
+
+	function ajustarPresentesPorDuda(idx) {
+    const slider = document.getElementById(`q-slide-${idx}`);
+    if (!slider) return;
+    const tope = parseInt(slider.max) - getDudaBloque(camaraActiva, idx);
+    if (parseInt(slider.value) > tope) {
+        slider.value = tope;
+        const n = document.getElementById(`q-num-${idx}`);
+        if (n) n.value = tope;
+    }
+}
+
+	function abrirAyuda() { document.getElementById('ayudaModal').style.display = 'flex'; }
+function cerrarAyuda() { document.getElementById('ayudaModal').style.display = 'none'; }
+window.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrarAyuda(); });
+
+function ciclarDuda(idx) {
+    const bloque = dataCongreso[camaraActiva].blocks[idx];
+    const actual = getDudaBloque(camaraActiva, idx);
+    dudaPorBloque[claveDuda(camaraActiva, idx)] = actual >= bloque.max ? 0 : actual + 1;
+	ajustarPresentesPorDuda(idx);
+    pintarBotonDuda(idx);
+    ejecutarCalculos();
+}
+
+function pintarBotonDuda(idx) {
+    const inp = document.getElementById(`d-num-${idx}`);
+    if (inp) inp.value = getDudaBloque(camaraActiva, idx);
+}
+
+function setDudaInput(idx, valor) {
+    const max = dataCongreso[camaraActiva].blocks[idx].max;
+    let v = parseInt(valor) || 0;
+    v = Math.max(0, Math.min(v, max));
+    dudaPorBloque[claveDuda(camaraActiva, idx)] = v;
+	ajustarPresentesPorDuda(idx);
+    pintarBotonDuda(idx);
+    ejecutarCalculos();
+}
+
+function todosPresentes(idx, max) {
+    dudaPorBloque[claveDuda(camaraActiva, idx)] = 0;
+    pintarBotonDuda(idx);
+    setQuorumInput(idx, max);
+}
+
+    function mostrarToastSV(texto) {
+        const existente = document.getElementById('toastSV');
+        if (existente) existente.remove();
+        const toast = document.createElement('div');
+        toast.id = 'toastSV';
+        toast.style.cssText = 'position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:#1e3a8a; color:#fff; padding:12px 20px; border-radius:8px; font-size:13px; font-weight:700; box-shadow:0 8px 20px rgba(0,0,0,.3); z-index:10001; max-width:90%; text-align:center; opacity:0; transition:opacity .3s;';
+        toast.textContent = texto;
+        document.body.appendChild(toast);
+        requestAnimationFrame(() => { toast.style.opacity = '1'; });
+        setTimeout(() => {
+            toast.style.opacity = '0';
+            setTimeout(() => toast.remove(), 300);
+        }, 5000);
+    }
+
+    function claveIndividual(camaraKey, nombre) {
+        return `${camaraKey}::${nombre}`;
+    }
+
+    function estadoIndividual(camaraKey, nombre) {
+        return votosIndividuales[claveIndividual(camaraKey, nombre)] || 'ausente';
+    }
+
+    function setEstadoIndividual(camaraKey, nombre, estado) {
+        votosIndividuales[claveIndividual(camaraKey, nombre)] = estado;
+    }
+
+    function intentarCambiarVista(nuevaVista) {
+        if (nuevaVista === vistaActiva) return;
+
+        const confirmado = confirm('Vas a cambiar de Panel y se perderán los datos cargados. ¿Continuar?');
+        if (!confirmado) return;
+        votosIndividuales = {};
+        desempateManual = null;
+        presidenciaSinVotar = false;
+
+        vistaActiva = nuevaVista;
+        document.getElementById('btnVistaBloques').classList.toggle('active', vistaActiva === 'bloques');
+        document.getElementById('btnVistaDetallada').classList.toggle('active', vistaActiva === 'detallada');
+
+        inicializarEstructura();
+    }
+
+    function parseCSVLineLeg(line) {
+        const cols = [];
+        let cur = '';
+        let inQuotes = false;
+        for (let i = 0; i < line.length; i++) {
+            const c = line[i];
+            if (c === '"') {
+                if (inQuotes && line[i + 1] === '"') { cur += '"'; i++; }
+                else inQuotes = !inQuotes;
+            } else if (c === ',' && !inQuotes) {
+                cols.push(cur); cur = '';
+            } else {
+                cur += c;
+            }
+        }
+        cols.push(cur);
+        return cols;
+    }
+
+    function parseCSVLegisladores(txt) {
+        const lines = txt.trim().split('\n');
+        const res = [];
+        for (let i = 1; i < lines.length; i++) {
+            const cols = parseCSVLineLeg(lines[i]);
+            if (cols.length < 4) continue;
+            const camara = (cols[0] || '').trim().toLowerCase();
+            const bloque = (cols[1] || '').trim().replace(/^"|"$/g, '');
+            const color = (cols[2] || '').trim();
+            const nombre = (cols[3] || '').trim().replace(/^"|"$/g, '');
+            const esPresidente = (cols[4] || '').trim().toLowerCase() === 'si';
+            if (!camara || !bloque || !nombre) continue;
+            res.push({ camara, bloque, color, nombre, esPresidente });
+        }
+        return res;
+    }
+
+					function generarOrdenRecinto(camaraKey) {
+        const camara = dataCongreso[camaraKey];
+        const todas = legisladores.filter(p => p.camara === camaraKey);
+
+        if (todas.length === 0) {
+            console.warn(`No hay legisladores cargados para ${camaraKey} todavía.`);
+            return { presidente: null, bancas: [] };
+        }
+
+        const presidente = todas.find(p => p.esPresidente) || null;
+        const personas = todas.filter(p => !p.esPresidente);
+
+        if (personas.length !== camara.total - (presidente ? 1 : 0)) {
+            console.warn(`${camaraKey}: cantidad de bancas cargadas no coincide exactamente con el total de la cámara.`);
+        }
+
+        const ordenados = [];
+        camara.blocks.forEach(bloque => {
+            const delBloque = personas
+                .filter(p => p.bloque === bloque.name)
+                .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+            ordenados.push(...delBloque);
+        });
+
+        const posiciones = generarHemicicloOficial(ordenados.length, false);
+
+        const bancas = ordenados.map((persona, idx) => {
+            const pos = posiciones[idx];
+            return {
+                nombre: persona.nombre,
+                bloque: persona.bloque,
+                color: persona.color,
+                x: pos ? pos.x : 0,
+                y: pos ? pos.y : 0,
+                r: pos ? pos.r : 0
+            };
+        });
+
+        return {
+            presidente: presidente ? { nombre: presidente.nombre, bloque: presidente.bloque, color: presidente.color } : null,
+            bancas
+        };
+    }
+
+    window.generarOrdenRecinto = generarOrdenRecinto;
+
+    function reconstruirBloques() {
+        ['diputados', 'senadores'].forEach(camaraKey => {
+            const personas = legisladores.filter(p => p.camara === camaraKey);
+            if (personas.length === 0) return;
+
+            const grupos = {};
+            personas.forEach(p => {
+                if (!grupos[p.bloque]) grupos[p.bloque] = { name: p.bloque, color: p.color || '#64748b', max: 0 };
+                grupos[p.bloque].max++;
+            });
+
+            dataCongreso[camaraKey].blocks = Object.values(grupos).sort((a, b) => b.max - a.max);
+        });
+    }
+
+    async function cargarLegisladores() {
+        try {
+            const r = await fetch(CSV_URL_LEGISLADORES);
+            if (!r.ok) throw new Error('No se pudo conectar con el listado');
+            const csv = await r.text();
+            legisladores = parseCSVLegisladores(csv);
+            reconstruirBloques();
+        } catch (e) {
+            console.error('Error cargando legisladores, se usan los bloques por defecto:', e);
+        } finally {
+            inicializarEstructura();
+            if (modoActivo === 'quorum') {
+                document.getElementById('placaQuorumWrapperBlock').style.display = 'block';
+                setTimeout(ajustarEscalaPlacaQuorum, 50);
+            }
+        }
+    }
+               function cambiarCamara(camara) {
+				   const iq = document.getElementById('inputTituloQuorum'); if (iq) delete iq.dataset.editado;
+        camaraActiva = camara;
+        desempateManual = null;
+        presidenciaSinVotar = false;
+        filtroEstadoDetallada = 'todos';
+		        dudaPorBloque = {};
+        document.getElementById('cam-diputados').classList.toggle('active', camara === 'diputados');
+        document.getElementById('cam-senadores').classList.toggle('active', camara === 'senadores');
+
+        const opcion34 = document.getElementById('opcion34presentes');
+        if (opcion34) {
+            opcion34.style.display = (camara === 'diputados') ? 'flex' : 'none';
+            if (camara === 'senadores') {
+                const radioSel = document.querySelector('input[name="tipoMayoria"]:checked');
+                if (radioSel && radioSel.value === '34presentes') {
+                    document.querySelector('input[name="tipoMayoria"][value="simple"]').checked = true;
+                    onCambioMayoria();
+				const pqVolantaReset = document.getElementById('pq-volanta');
+        if (pqVolantaReset) delete pqVolantaReset.dataset.editado;
+                }
+            }
+        }
+
+        inicializarEstructura();
+    }
+
+            function cambiarModo(modo) {
+        modoActivo = modo;
+        presidenciaSinVotar = false;
+        filtroEstadoDetallada = 'todos';
+        document.getElementById('mod-quorum').classList.toggle('active', modo === 'quorum');
+        document.getElementById('mod-vote').classList.toggle('active', modo === 'vote');
+        document.getElementById('placaWrapperBlock').style.display = (modo === 'vote') ? 'block' : 'none';
+        document.getElementById('placaQuorumWrapperBlock').style.display = (modo === 'quorum') ? 'block' : 'none';
+        document.getElementById('majorityPanel').style.display = (modo === 'vote') ? 'block' : 'none';
+        if (modo !== 'vote') {
+            document.getElementById('appResultadoBanner').style.display = 'none';
+        }
+        inicializarEstructura();
+        if (modo === 'vote') {
+            setTimeout(ajustarEscalaPlaca, 50);
+        }
+        if (modo === 'quorum') {
+            setTimeout(ajustarEscalaPlacaQuorum, 50);
+        }
+    }
+
+    // Resalta la opción de mayoría elegida y recalcula
+        function onCambioMayoria() {
+        document.querySelectorAll('.majority-option').forEach(op => {
+            const radio = op.querySelector('input[type="radio"]');
+            op.classList.toggle('checked', radio && radio.checked);
+        });
+        const radioSel = document.querySelector('input[name="tipoMayoria"]:checked');
+                const etiquetas = { simple: 'Mayoría simple', absoluta: 'Mayoría absoluta', '23presentes': '2/3 presentes', '23emitidos': '2/3 votos emitidos', '23total': '2/3 total', '34presentes': '3/4 presentes' };
+        const resumenEl = document.getElementById('majorityPanelResumen');
+        if (resumenEl && radioSel) resumenEl.textContent = etiquetas[radioSel.value] || 'Mayoría simple';
+        actualizarLineaReferencia();
+        ejecutarCalculos();
+    }
+
+    function toggleMajorityPanel() {
+        const body = document.getElementById('majorityPanelBody');
+        const icono = document.getElementById('majorityPanelIcono');
+        const abierto = body.style.display !== 'none';
+        body.style.display = abierto ? 'none' : 'block';
+        icono.textContent = abierto ? '▸' : '▾';
+    }
+
+	function setDesempate(valor) {
+        desempateManual = (desempateManual === valor) ? null : valor;
+        ejecutarCalculos();
+    }
+
+    function ajustarEscalaPlaca() {
+        const container = document.querySelector('.placa-preview-container');
+        const placa = document.getElementById('placaHtmlEntity');
+        const wrapper = document.getElementById('placaWrapperBlock');
+        
+        if (container && placa && wrapper && wrapper.style.display !== 'none') {
+            const containerWidth = container.offsetWidth;
+            if (containerWidth > 0) {
+                const escala = containerWidth / 1920;
+                placa.style.transform = `scale(${escala})`;
+                container.style.height = `${1080 * escala}px`;
+            }
+        }
+    }
+
+    window.addEventListener('resize', ajustarEscalaPlaca);
+
+	    function reubicarMonitorMobile() {
+        const esMobile = window.innerWidth < 900;
+        const dashboardLayout = document.getElementById('dashboardLayout');
+        const monitorPanel = document.getElementById('monitorPanel');
+        const columnaControles = document.getElementById('columnaControles');
+        if (!dashboardLayout || !monitorPanel || !columnaControles) return;
+        if (vistaActiva === 'detallada') return; // ya lo maneja inicializarEstructura
+
+        if (esMobile && monitorPanel.parentElement !== columnaControles) {
+            columnaControles.insertBefore(monitorPanel, columnaControles.firstChild);
+        } else if (!esMobile && monitorPanel.parentElement !== dashboardLayout) {
+            dashboardLayout.appendChild(monitorPanel);
+        }
+    }
+    window.addEventListener('resize', reubicarMonitorMobile);
+
+function renderizarVistaDetallada(camara) {
+        const container = document.getElementById('blocksContainer');
+        container.innerHTML = '';
+        const personasCamara = legisladores.filter(p => p.camara === camaraActiva);
+
+	    // Ordenar bloques de mayor a menor cantidad de legisladores
+    const bloquesOrdenados = camara.blocks
+        .map(bloque => ({
+            ...bloque,
+            cantidad: personasCamara.filter(p => p.bloque === bloque.name).length
+        }))
+        .filter(bloque => bloque.cantidad > 0)
+        .sort((a, b) => b.cantidad - a.cantidad);
+
+    // Crear las 3 columnas visuales
+    const columnas = [
+        document.createElement('div'),
+        document.createElement('div'),
+        document.createElement('div')
+    ];
+
+    columnas.forEach(columna => {
+        columna.className = 'blocks-columna';
+        container.appendChild(columna);
+    });
+
+    // Peso acumulado de cada columna
+    const pesoColumnas = [0, 0, 0];
+
+        const btnMarcar = document.getElementById('btn-marcar-todos');
+        if (btnMarcar) btnMarcar.style.display = (modoActivo === 'quorum') ? 'inline-block' : 'none';
+
+        if (personasCamara.length === 0) {
+            container.innerHTML = `<div style="padding:20px; color:#64748b; font-size:13px;">No hay legisladores cargados todavía para esta cámara.</div>`;
+            return;
+        }
+
+            bloquesOrdenados.forEach(bloque => {
+            let personas = personasCamara
+                .filter(p => p.bloque === bloque.name)
+                .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+            if (filtroEstadoDetallada !== 'todos') {
+                personas = personas.filter(p => estadoIndividual(camaraActiva, p.nombre) === filtroEstadoDetallada);
+            }
+            if (personas.length === 0) return;
+
+            const wrap = document.createElement('div');
+            wrap.className = 'legislador-bloque';
+
+            let accionesHtml = '';
+            if (modoActivo === 'quorum') {
+                accionesHtml = `
+                    <button class="btn-action" onclick="marcarBloqueDetallado('${bloque.name.replace(/'/g, "\\'")}', 'presente')">Todos presentes</button>
+                    <button class="btn-action" onclick="marcarBloqueDetallado('${bloque.name.replace(/'/g, "\\'")}', 'ausente')">Todos ausentes</button>`;
+            } else {
+                accionesHtml = `
+                    <button class="btn-action btn-quick-af" onclick="marcarBloqueDetallado('${bloque.name.replace(/'/g, "\\'")}', 'af')">Todos AF</button>
+                    <button class="btn-action btn-quick-neg" onclick="marcarBloqueDetallado('${bloque.name.replace(/'/g, "\\'")}', 'neg')">Todos NEG</button>`;
+            }
+
+            const header = document.createElement('div');
+            header.className = 'legislador-bloque-header';
+            header.style.borderLeftColor = bloque.color;
+            header.innerHTML = `
+                <span class="legislador-bloque-nombre">${bloque.name} (${personas.length})</span>
+                <div class="legislador-bloque-acciones">${accionesHtml}</div>`;
+            wrap.appendChild(header);
+
+            const lista = document.createElement('div');
+            lista.className = 'legislador-lista';
+
+            personas.forEach(p => {
+                const estado = estadoIndividual(camaraActiva, p.nombre);
+                const fila = document.createElement('div');
+                fila.className = 'legislador-fila';
+
+                                let botonesHtml = '';
+                                if (modoActivo === 'quorum') {
+                    botonesHtml = `
+                        <button class="btn-estado-persona btn-presente ${estado === 'presente' ? 'active' : ''}" onclick="marcarPersonaEstado('${p.nombre.replace(/'/g, "\\'")}', 'presente')">PRES</button>
+                        <button class="btn-estado-persona btn-duda ${estado === 'duda' ? 'active' : ''}" onclick="marcarPersonaEstado('${p.nombre.replace(/'/g, "\\'")}', 'duda')">EN DUDA</button>
+                        <button class="btn-estado-persona btn-aus ${estado === 'ausente' ? 'active' : ''}" onclick="marcarPersonaEstado('${p.nombre.replace(/'/g, "\\'")}', 'ausente')">AUS</button>`;
+                } else {
+                    botonesHtml = `
+                        <button class="btn-estado-persona btn-af ${estado === 'af' ? 'active' : ''}" onclick="marcarPersonaEstado('${p.nombre.replace(/'/g, "\\'")}', 'af')">AF</button>
+                        <button class="btn-estado-persona btn-neg ${estado === 'neg' ? 'active' : ''}" onclick="marcarPersonaEstado('${p.nombre.replace(/'/g, "\\'")}', 'neg')">NEG</button>
+                        <button class="btn-estado-persona btn-abs ${estado === 'abs' ? 'active' : ''}" onclick="marcarPersonaEstado('${p.nombre.replace(/'/g, "\\'")}', 'abs')">ABS</button>
+                        <button class="btn-estado-persona btn-aus ${estado === 'ausente' ? 'active' : ''}" onclick="marcarPersonaEstado('${p.nombre.replace(/'/g, "\\'")}', 'ausente')">AUS</button>`;
+                    if (p.esPresidente) {
+                        botonesHtml += `
+                        <button class="btn-estado-persona btn-sv ${estado === 'sinvotar' ? 'active' : ''}" onclick="marcarPersonaEstado('${p.nombre.replace(/'/g, "\\'")}', 'sinvotar')">S/V</button>`;
+                    }
+                }
+
+                fila.innerHTML = `
+                    <span class="legislador-nombre" title="${p.nombre}">${p.nombre}</span>
+                    <div class="legislador-botones">${botonesHtml}</div>`;
+                lista.appendChild(fila);
+            });
+
+            wrap.appendChild(lista);
+
+    // Colocar el bloque en la columna con menor cantidad acumulada
+    let columnaDestino = 0;
+
+    if (pesoColumnas[1] < pesoColumnas[columnaDestino]) {
+        columnaDestino = 1;
+    }
+
+    if (pesoColumnas[2] < pesoColumnas[columnaDestino]) {
+        columnaDestino = 2;
+    }
+
+    columnas[columnaDestino].appendChild(wrap);
+    pesoColumnas[columnaDestino] += bloque.cantidad;
+        });
+    }
+
+	function armarContenidoPlacaNominal(camara) {
+        const personasCamara = legisladores.filter(p => p.camara === camaraActiva);
+        const hoy = new Date();
+        const fechaTxt = fechaPlacaTexto();
+
+        const volanta = document.getElementById('pn-volanta');
+        if (volanta) volanta.innerText = `${camara.label} — ${modoActivo === 'quorum' ? 'Asistencia' : 'Votación'} nominal${fechaOcultaPlacas ? '' : ` (${fechaTxt})`}`;
+
+        const nombreInput = document.getElementById('inputNombreVotacionNominal');
+        const nombreVotacion = nombreInput ? nombreInput.value.trim() : '';
+        let tituloCustom = document.getElementById('pn-titulo-custom');
+        if (!tituloCustom) {
+            tituloCustom = document.createElement('div');
+            tituloCustom.id = 'pn-titulo-custom';
+            tituloCustom.className = 'placa-nominal-titulo-custom';
+            volanta.insertAdjacentElement('afterend', tituloCustom);
+        }
+        tituloCustom.style.display = nombreVotacion ? 'block' : 'none';
+        tituloCustom.innerText = nombreVotacion;
+
+                const votos = recolectarVotos(camara);
+        const resumenEl = document.getElementById('pn-resumen');
+        const chipsEl = document.getElementById('pn-chips');
+        if (chipsEl) {
+            if (modoActivo === 'vote') {
+                chipsEl.style.display = 'flex';
+                chipsEl.innerHTML =
+                    `<span class="placa-nominal-chip chip-af">Af.: ${votos.t_af}</span>` +
+                    `<span class="placa-nominal-chip chip-neg">Neg.: ${votos.t_neg}</span>` +
+                    `<span class="placa-nominal-chip chip-abs">Abst.: ${votos.t_abs}</span>` +
+                    (votos.t_sv ? `<span class="placa-nominal-chip chip-sv">S/V: ${votos.t_sv}</span>` : '') +
+                    `<span class="placa-nominal-chip chip-aus">Aus.: ${votos.t_aus}</span>`;
+            } else {
+                chipsEl.style.display = 'none';
+            }
+        }
+        if (resumenEl) {
+            if (modoActivo === 'quorum') {
+                const hayQuorum = votos.totalPresentes >= camara.quorum;
+                resumenEl.className = 'placa-nominal-resumen ' + (hayQuorum ? 'ok' : 'no');
+                resumenEl.innerText = `${hayQuorum ? '✅ Con Quórum' : '❌ Sin Quórum'} — ${votos.totalPresentes} / ${camara.total} presentes`;
+            } else {
+                const mayoria = calcularMayoria(camara, votos);
+                resumenEl.className = 'placa-nominal-resumen ' + (mayoria.hayQuorum && mayoria.alcanzada ? 'ok' : (mayoria.hayQuorum ? 'no' : 'neutro'));
+                resumenEl.innerText = mayoria.resultadoTexto.replace(/[✅❌⏳⚖️]/g, '').trim();
+            }
+        }
+
+        const body = document.getElementById('placaNominalBody');
+        body.innerHTML = '';
+        body.classList.remove('cols-3', 'cols-6');
+        body.classList.add(personasCamara.length <= 100 ? 'cols-3' : 'cols-6');
+
+        camara.blocks.forEach(bloque => {
+            const personas = personasCamara
+                .filter(p => p.bloque === bloque.name)
+                .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+            if (personas.length === 0) return;
+
+            const titulo = document.createElement('div');
+            titulo.className = 'placa-nominal-bloque-titulo';
+            titulo.style.background = bloque.color;
+            titulo.innerText = `${bloque.name} (${personas.length})`;
+            body.appendChild(titulo);
+
+                        personas.forEach(p => {
+                const estado = estadoIndividual(camaraActiva, p.nombre);
+                let tagClass = 'tag-aus', tagTxt = 'AUS';
+
+                if (modoActivo === 'quorum') {
+                    tagClass = estado === 'presente' ? 'tag-af' : estado === 'duda' ? 'tag-duda' : 'tag-aus';
+                    tagTxt = estado === 'presente' ? 'PRES' : estado === 'duda' ? 'EN DUDA' : 'AUS';
+                } else {
+                    if (estado === 'af') { tagClass = 'tag-af'; tagTxt = 'AF'; }
+                    else if (estado === 'neg') { tagClass = 'tag-neg'; tagTxt = 'NEG'; }
+                    else if (estado === 'abs') { tagClass = 'tag-abs'; tagTxt = 'ABS'; }
+                    else if (estado === 'sinvotar') { tagClass = 'tag-sv'; tagTxt = 'S/V'; }
+                    else { tagClass = 'tag-aus'; tagTxt = 'AUS'; }
+                }
+
+                const fila = document.createElement('div');
+                fila.className = 'placa-nominal-fila';
+                fila.innerHTML = `<span class="placa-nominal-nombre" title="${p.nombre}">${p.nombre}</span><span class="placa-nominal-tag ${tagClass}">${tagTxt}</span>`;
+                body.appendChild(fila);
+            });
+        });
+    }
+
+        function capturarPlacaNominal(onListo) {
+    const camara = dataCongreso[camaraActiva];
+    armarContenidoPlacaNominal(camara);
+    const placa = document.getElementById('placaNominalEntity');
+
+    setTimeout(async () => {
+        const alturaReal = placa.scrollHeight;
+        try {
+            const canvas = await html2canvas(placa, {
+                scale: 1, backgroundColor: '#f8fafc', width: 1920, height: alturaReal, useCORS: true, allowTaint: true,
+                windowWidth: 1920, windowHeight: alturaReal, scrollX: 0, scrollY: 0,
+                onclone: (doc) => {
+                    const c = doc.getElementById('placaNominalEntity');
+                    c.style.left = '0'; c.style.top = '0';
+                }
+            });
+            onListo(canvas);
+        } catch (err) {
+            alert('Error al generar el listado nominal: ' + err.message);
+        }
+    }, 150);
+}
+
+    function previsualizarPlacaNominal() {
+        capturarPlacaNominal(canvas => {
+            document.getElementById('galleryStaticImage').src = canvas.toDataURL('image/png');
+            document.getElementById('galleryModalEntity').style.display = 'flex';
+			document.body.classList.add('modal-abierto');
+        });
+    }
+
+    function exportarPlacaNominal() {
+        capturarPlacaNominal(canvas => {
+            const hoy = new Date();
+            const fecha = `${hoy.getFullYear()}${String(hoy.getMonth() + 1).padStart(2, '0')}${String(hoy.getDate()).padStart(2, '0')}`;
+            const link = document.createElement('a');
+            link.download = `nominal-${camaraActiva}-${modoActivo}-${fecha}-argelecciones.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        });
+    }
+
+			function armarContenidoPlacaRecinto(camara) {
+        const hoy = new Date();
+        const fechaTxt = fechaPlacaTexto();
+
+        const volanta = document.getElementById('pr-volanta');
+        if (volanta) volanta.innerText = `${camara.label} — ${modoActivo === 'quorum' ? 'Asistencia' : 'Votación'}${fechaOcultaPlacas ? '' : ` (${fechaTxt})`}`;
+
+        const nombreInput = document.getElementById('inputNombreVotacionNominal');
+        const nombreVotacion = nombreInput ? nombreInput.value.trim() : '';
+        const tituloCustom = document.getElementById('pr-titulo-custom');
+        if (tituloCustom) {
+            tituloCustom.style.display = nombreVotacion ? 'block' : 'none';
+            tituloCustom.innerText = nombreVotacion;
+        }
+
+        const votos = recolectarVotos(camara);
+        const resumenEl = document.getElementById('pr-resumen');
+        if (resumenEl) {
+            if (modoActivo === 'quorum') {
+                const hayQuorum = votos.totalPresentes >= camara.quorum;
+                resumenEl.className = 'placa-nominal-resumen ' + (hayQuorum ? 'ok' : 'no');
+                resumenEl.innerText = `${hayQuorum ? '✅ Con Quórum' : '❌ Sin Quórum'} — ${votos.totalPresentes} / ${camara.total} presentes`;
+            } else {
+                const mayoria = calcularMayoria(camara, votos);
+                resumenEl.className = 'placa-nominal-resumen ' + (mayoria.hayQuorum && mayoria.alcanzada ? 'ok' : (mayoria.hayQuorum ? 'no' : 'neutro'));
+                resumenEl.innerText = mayoria.resultadoTexto.replace(/[✅❌⏳⚖️]/g, '').trim();
+            }
+        }
+
+        const svgContainer = document.getElementById('pr-svg-container');
+        if (svgContainer) {
+            svgContainer.innerHTML = '';
+            const svgOriginal = document.querySelector('#recintoContainer svg');
+            if (svgOriginal) {
+                                const wrapper = document.createElement('div');
+                wrapper.style.cssText = 'position:relative; width:100%; max-width:1300px; background:#0f172a; border-radius:16px; padding:18px 60px; box-sizing:border-box; overflow:hidden;';
+                const clon = svgOriginal.cloneNode(true);
+                clon.setAttribute('style', 'width:100%; height:auto; display:block; position:relative; z-index:1;');
+                const marcaAguaInterna = document.createElement('div');
+                marcaAguaInterna.style.cssText = 'position:absolute; inset:0; pointer-events:none; z-index:2; background-image:url("data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'900\' height=\'500\' viewBox=\'0 0 900 500\'><text x=\'450\' y=\'250\' text-anchor=\'middle\' font-family=\'Inter, sans-serif\' font-size=\'26\' font-weight=\'800\' fill=\'rgba(255,255,255,0.06)\' transform=\'rotate(-28 450 250)\'>Sólo para difusión</text></svg>"); background-repeat:repeat;';
+                wrapper.appendChild(clon);
+                wrapper.appendChild(marcaAguaInterna);
+                svgContainer.appendChild(wrapper);
+            }
+        }
+        const leyenda = document.getElementById('pr-leyenda');
+        if (leyenda) {
+            leyenda.innerHTML = '';
+const items = modoActivo === 'quorum'
+                ? [['PRESENTE', votos.totalPresentes, 'rgba(16, 185, 129, 0.15)', '#166534', 'rgba(16, 185, 129, 0.3)'], ['EN DUDA', votos.t_duda || 0, 'rgba(100, 116, 139, 0.2)', '#334155', 'rgba(100, 116, 139, 0.4)'], ['AUSENTE', votos.t_aus, 'rgba(148, 163, 184, 0.15)', '#334155', 'rgba(148, 163, 184, 0.3)']]
+                : [['AFIRMATIVOS', votos.t_af, 'rgba(16, 185, 129, 0.15)', '#166534', 'rgba(16, 185, 129, 0.3)'], ['NEGATIVOS', votos.t_neg, 'rgba(239, 68, 68, 0.15)', '#991b1b', 'rgba(239, 68, 68, 0.3)'], ['ABSTENCIÓN', votos.t_abs, 'rgba(234, 179, 8, 0.15)', '#854d0e', 'rgba(234, 179, 8, 0.3)'], ['SIN VOTAR', votos.t_sv || 0, 'rgba(37, 99, 235, 0.15)', '#1e40af', 'rgba(37, 99, 235, 0.3)'], ['AUSENTE', votos.t_aus, 'rgba(148, 163, 184, 0.15)', '#334155', 'rgba(148, 163, 184, 0.3)']];
+                        items.forEach(([label, val, bg, color, borderColor]) => {
+                const box = document.createElement('div');
+                box.style.cssText = `background:${bg}; border:1px solid ${borderColor}; border-left:5px solid ${borderColor}; border-radius:8px; padding:10px 16px; display:flex; justify-content:space-between; align-items:center;`;
+                box.innerHTML = `<span style="font-size:15px; font-weight:800; color:#334155; letter-spacing:.03em;">${label}</span><span style="font-size:24px; font-weight:900; color:#0f172a;">${val}</span>`;
+                leyenda.appendChild(box);
+            });
+        }
+    }
+
+	    function armarContenidoPlacaInstagram(camara, votos, mayoria) {
+        const { t_af, t_neg, t_abs, t_aus, t_sv } = votos;
+        const hoy = new Date();
+        const fechaTxt = fechaPlacaTexto();
+        const camaraNombre = camaraActiva.charAt(0).toUpperCase() + camaraActiva.slice(1);
+
+                        document.getElementById('igv-volanta').innerText = `${camaraNombre} — Votación${fechaOcultaPlacas ? '' : ` (${fechaTxt})`}`;
+        const inputTitulo = document.getElementById('inputTituloVotacion');
+        const tituloVotacion = inputTitulo ? inputTitulo.value.trim() : '';
+        const tituloCustomEl = document.getElementById('igv-titulo-custom');
+        if (tituloCustomEl) {
+            tituloCustomEl.style.display = tituloVotacion ? 'block' : 'none';
+            tituloCustomEl.innerText = tituloVotacion;
+        }
+
+        const resEl = document.getElementById('igv-resultado');
+        const { hayQuorum, alcanzada, empateDesempatable, resultadoTexto } = mayoria;
+        let claseRes = 'esperando';
+        if (hayQuorum) {
+            if (empateDesempatable && !desempateManual) claseRes = 'esperando';
+            else if (empateDesempatable && desempateManual === 'favor') claseRes = 'aprobado';
+            else if (empateDesempatable && desempateManual === 'contra') claseRes = 'rechazado';
+            else claseRes = alcanzada ? 'aprobado' : 'rechazado';
+        }
+        resEl.className = 'igv-resultado ' + claseRes;
+        resEl.innerText = resultadoTexto.replace(/[✅❌⏳⚖️]/g, '').trim();
+
+        const total = camara.total;
+        document.getElementById('igv-seg-af').style.width = `${(t_af/total)*100}%`;
+        document.getElementById('igv-seg-neg').style.width = `${(t_neg/total)*100}%`;
+        document.getElementById('igv-seg-abs').style.width = `${(t_abs/total)*100}%`;
+        document.getElementById('igv-seg-sv').style.width = `${Math.max((t_sv||0)/total*100, t_sv ? 1.5 : 0)}%`;
+
+        const legend = document.getElementById('igv-legend');
+        legend.innerHTML = '';
+        const items = [
+            ['af','Afirmativos', t_af], ['neg','Negativos', t_neg], ['abs','Abstenciones', t_abs]
+        ];
+        if (t_sv) items.push(['sv','Sin Votar', t_sv]);
+        items.push(['aus','Ausentes', t_aus]);
+        items.forEach(([cls,label,val]) => {
+            const div = document.createElement('div');
+            div.className = `igv-legend-item ${cls}`;
+            div.innerHTML = `<span class="igv-l-label">${label}</span><span class="igv-l-val">${val}</span>`;
+            legend.appendChild(div);
+        });
+
+        const idxPresidente = presidenciaSinVotar ? obtenerIndicePresidente(camaraActiva) : -1;
+        const blocksEl = document.getElementById('igv-blocks');
+        blocksEl.innerHTML = '';
+        camara.blocks.forEach((bloque, idx) => {
+            const valAf = document.getElementById(`v-af-${idx}`) ? (parseInt(document.getElementById(`v-af-${idx}`).value) || 0) : 0;
+            const valNeg = document.getElementById(`v-neg-${idx}`) ? (parseInt(document.getElementById(`v-neg-${idx}`).value) || 0) : 0;
+            const valAbs = document.getElementById(`v-abs-${idx}`) ? (parseInt(document.getElementById(`v-abs-${idx}`).value) || 0) : 0;
+            let valAus = bloque.max - (valAf + valNeg + valAbs);
+            let valSv = 0;
+            if (idx === idxPresidente && valAus > 0) { valSv = 1; valAus -= 1; }
+
+            const row = document.createElement('div');
+            row.className = 'igv-block-row';
+            row.style.borderLeftColor = bloque.color || '#64748b';
+            row.innerHTML = `
+                <span class="igv-block-nombre">${bloque.name}${valSv > 0 ? ' <span style="color:#1e40af;font-size:11px;">S/V1</span>' : ''}</span>
+                <div class="igv-block-votos">
+                    <span style="background:rgba(16,185,129,.15); color:#059669;">${valAf}</span>
+                    <span style="background:rgba(239,68,68,.15); color:#dc2626;">${valNeg}</span>
+                    <span style="background:rgba(234,179,8,.15); color:#a16207;">${valAbs}</span>
+                    <span style="background:rgba(226,232,240,.9); color:#94a3b8;">${valAus}</span>
+                </div>`;
+            blocksEl.appendChild(row);
+        });
+    }
+
+function sincronizarTituloVotacion() {
+    const input = document.getElementById('inputTituloVotacion');
+    const t = document.getElementById('placa-titulo-principal');
+    if (input && t) t.innerText = input.value.trim() || 'Título de la votación';
+}
+
+    function capturarPlacaInstagram(onListo) {
+    const camara = dataCongreso[camaraActiva];
+    const votos = recolectarVotos(camara);
+    const mayoria = calcularMayoria(camara, votos);
+    armarContenidoPlacaInstagram(camara, votos, mayoria);
+    const placa = document.getElementById('placaInstagramEntity');
+
+    setTimeout(async () => {
+        try {
+            const canvas = await html2canvas(placa, {
+                scale: 1, backgroundColor: '#f8fafc', width: 1080, height: 1350, useCORS: true, allowTaint: true,
+                windowWidth: 1080, windowHeight: 1350, scrollX: 0, scrollY: 0,
+                onclone: (doc) => {
+                    const c = doc.getElementById('placaInstagramEntity');
+                    c.style.left = '0'; c.style.top = '0';
+                }
+            });
+            onListo(canvas);
+        } catch (err) {
+            alert('Error al generar la placa Instagram: ' + err.message);
+        }
+    }, 150);
+}
+
+    function previsualizarPlacaInstagram() {
+        capturarPlacaInstagram(canvas => {
+            document.getElementById('galleryStaticImage').src = canvas.toDataURL('image/png');
+            document.getElementById('galleryModalEntity').style.display = 'flex';
+        });
+    }
+
+    function exportarPlacaInstagram() {
+        capturarPlacaInstagram(canvas => {
+            const hoy = new Date();
+            const fecha = `${hoy.getFullYear()}${String(hoy.getMonth()+1).padStart(2,'0')}${String(hoy.getDate()).padStart(2,'0')}`;
+            const link = document.createElement('a');
+            link.download = `votacion-ig-${camaraActiva}-${fecha}-argelecciones.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        });
+    }
+
+        function capturarPlacaRecinto(onListo) {
+    const camara = dataCongreso[camaraActiva];
+    armarContenidoPlacaRecinto(camara);
+    const placa = document.getElementById('placaRecintoEntity');
+
+    setTimeout(async () => {
+        try {
+            const canvas = await html2canvas(placa, {
+                scale: 1, backgroundColor: '#f8fafc', width: 1920, height: 1080, useCORS: true, allowTaint: true,
+                windowWidth: 1920, windowHeight: 1080, scrollX: 0, scrollY: 0,
+                onclone: (doc) => {
+                    const c = doc.getElementById('placaRecintoEntity');
+                    c.style.left = '0'; c.style.top = '0';
+                }
+            });
+            onListo(canvas);
+        } catch (err) {
+            alert('Error al generar la placa de recinto: ' + err.message);
+        }
+    }, 150);
+}
+
+        function previsualizarPlacaRecinto() {
+        capturarPlacaRecinto(canvas => {
+            document.getElementById('galleryStaticImage').src = canvas.toDataURL('image/png');
+            document.getElementById('galleryModalEntity').style.display = 'flex';
+            document.body.classList.add('modal-abierto');
+        });
+    }
+
+    function exportarPlacaRecinto() {
+        capturarPlacaRecinto(canvas => {
+            const hoy = new Date();
+            const fecha = `${hoy.getFullYear()}${String(hoy.getMonth() + 1).padStart(2, '0')}${String(hoy.getDate()).padStart(2, '0')}`;
+            const link = document.createElement('a');
+            link.download = `recinto-${camaraActiva}-${modoActivo}-${fecha}-argelecciones.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        });
+    }
+
+				function renderizarVistaRecinto(camara) {
+        const container = document.getElementById('recintoContainer');
+        if (!container) return;
+        container.innerHTML = '';
+
+        const resultado = generarOrdenRecinto(camaraActiva);
+        const datos = resultado.bancas;
+        const presidente = resultado.presidente;
+        if (datos.length === 0) {
+            container.innerHTML = `<div style="padding:20px; color:#64748b; font-size:13px;">No hay legisladores cargados todavía para esta cámara.</div>`;
+            return;
+        }
+
+        const svgns = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(svgns, 'svg');
+        svg.setAttribute('viewBox', '0 -18 360 223');
+        svg.setAttribute('style', 'width:100%; max-width:640px; height:auto; background:#0f172a; border-radius:8px; display:block; margin:0 auto;');
+
+        const defs = document.createElementNS(svgns, 'defs');
+                const glowsConfig = [
+            ['glow-verde', '#16a34a'],
+            ['glow-rojo', '#b91c1c'],
+            ['glow-amarillo', '#ca8a04'],
+            ['glow-azul', '#2563eb'],
+            ['glow-gris', '#94a3b8']
+        ];
+        glowsConfig.forEach(([id, color]) => {
+            const filtro = document.createElementNS(svgns, 'filter');
+            filtro.setAttribute('id', id);
+            filtro.setAttribute('x', '-200%');
+            filtro.setAttribute('y', '-200%');
+            filtro.setAttribute('width', '500%');
+            filtro.setAttribute('height', '500%');
+            const feFlood = document.createElementNS(svgns, 'feFlood');
+            feFlood.setAttribute('flood-color', color);
+            feFlood.setAttribute('result', 'floodColor');
+            const feComposite = document.createElementNS(svgns, 'feComposite');
+            feComposite.setAttribute('in', 'floodColor');
+            feComposite.setAttribute('in2', 'SourceAlpha');
+            feComposite.setAttribute('operator', 'in');
+            feComposite.setAttribute('result', 'coloredAlpha');
+            const feGaussianBlur = document.createElementNS(svgns, 'feGaussianBlur');
+            feGaussianBlur.setAttribute('in', 'coloredAlpha');
+            feGaussianBlur.setAttribute('stdDeviation', '1.6');
+            feGaussianBlur.setAttribute('result', 'blur');
+            const feMerge = document.createElementNS(svgns, 'feMerge');
+            const feMergeNode1 = document.createElementNS(svgns, 'feMergeNode');
+            feMergeNode1.setAttribute('in', 'blur');
+            const feMergeNode2 = document.createElementNS(svgns, 'feMergeNode');
+            feMergeNode2.setAttribute('in', 'SourceGraphic');
+            feMerge.appendChild(feMergeNode1);
+            feMerge.appendChild(feMergeNode2);
+            filtro.appendChild(feFlood);
+            filtro.appendChild(feComposite);
+            filtro.appendChild(feGaussianBlur);
+            filtro.appendChild(feMerge);
+            defs.appendChild(filtro);
+        });
+        svg.appendChild(defs);
+
+        const coloresEstado = {
+            presente: '#16a34a',
+            af: '#16a34a',
+            neg: '#b91c1c',
+            abs: '#ca8a04',
+            sinvotar: '#2563eb',
+            duda: '#94a3b8',
+            ausente: null
+        };
+
+        const filtrosGlow = {
+            '#16a34a': 'glow-verde',
+            '#b91c1c': 'glow-rojo',
+            '#ca8a04': 'glow-amarillo',
+            '#2563eb': 'glow-azul',
+            '#94a3b8': 'glow-gris'
+        };
+        datos.forEach(persona => {
+            const estado = estadoIndividual(camaraActiva, persona.nombre);
+            const colorGlow = coloresEstado[estado];
+            const rBase = Math.max(persona.r - 0.3, 0.8);
+
+           const c = document.createElementNS(svgns, 'circle');
+            c.setAttribute('cx', persona.x);
+            c.setAttribute('cy', persona.y);
+            c.setAttribute('r', rBase);
+            c.setAttribute('fill', persona.color);
+            c.setAttribute('style', `cursor:pointer; ${!colorGlow ? 'opacity:0.35;' : ''}`);
+            if (colorGlow) {
+                c.setAttribute('stroke', colorGlow);
+                c.setAttribute('stroke-width', 0.5);
+                const filtroId = filtrosGlow[colorGlow];
+                if (filtroId) c.setAttribute('filter', `url(#${filtroId})`);
+            }
+                        c.addEventListener('mouseenter', (evt) => {
+                abrirPopoverRecinto(persona.nombre, persona.bloque, evt, false);
+            });
+            c.addEventListener('mouseleave', () => {
+                programarCierrePopover();
+            });
+
+            svg.appendChild(c);
+        });
+                if (presidente) {
+            const estadoPres = estadoIndividual(camaraActiva, presidente.nombre);
+            const colorGlowPres = coloresEstado[estadoPres];
+            const rPres = 6;
+
+            const pres = document.createElementNS(svgns, 'circle');
+            pres.setAttribute('cx', 180);
+            pres.setAttribute('cy', 160);
+            pres.setAttribute('r', rPres);
+            pres.setAttribute('fill', presidente.color);
+            pres.setAttribute('stroke', colorGlowPres || '#f8fafc');
+            pres.setAttribute('stroke-dasharray', '2,1.5');
+            pres.setAttribute('stroke-width', 1);
+            pres.setAttribute('style', `cursor:pointer; ${!colorGlowPres ? 'opacity:0.35;' : ''}`);
+            if (colorGlowPres) {
+                const filtroIdPres = filtrosGlow[colorGlowPres];
+                if (filtroIdPres) pres.setAttribute('filter', `url(#${filtroIdPres})`);
+            }
+            pres.addEventListener('mouseenter', (evt) => {
+                abrirPopoverRecinto(presidente.nombre, presidente.bloque + ' (Presidencia)', evt, true);
+            });
+            pres.addEventListener('mouseleave', () => {
+                programarCierrePopover();
+            });
+
+            svg.appendChild(pres);
+        }
+
+        container.appendChild(svg);
+    }
+
+    function marcarPersonaEstado(nombre, estado) {
+    setEstadoIndividual(camaraActiva, nombre, estado);
+    renderizarVistaRecinto(dataCongreso[camaraActiva]);
+    renderizarVistaDetallada(dataCongreso[camaraActiva]);
+    ejecutarCalculos();
+}
+
+   function marcarBloqueDetallado(bloqueName, estado) {
+        legisladores
+            .filter(p => p.camara === camaraActiva && p.bloque === bloqueName)
+            .forEach(p => setEstadoIndividual(camaraActiva, p.nombre, estado));
+        renderizarVistaRecinto(dataCongreso[camaraActiva]);
+        renderizarVistaDetallada(dataCongreso[camaraActiva]);
+        ejecutarCalculos();
+    }
+
+		let timeoutCierrePopover = null;
+
+	function programarCierrePopover() {
+        timeoutCierrePopover = setTimeout(() => {
+            const pop = document.getElementById('recintoPopover');
+            if (pop) pop.style.display = 'none';
+        }, 250);
+    }
+
+	function cancelarCierrePopover() {
+        if (timeoutCierrePopover) {
+            clearTimeout(timeoutCierrePopover);
+            timeoutCierrePopover = null;
+        }
+    }
+
+			function abrirPopoverRecinto(nombre, bloque, evt, esPresidente) {
+        cancelarCierrePopover();
+        const pop = document.getElementById('recintoPopover');
+        const estados = modoActivo === 'quorum'
+            ? [['presente', 'PRES'], ['duda', 'EN DUDA'], ['ausente', 'AUS']]
+            : [['af', 'AF'], ['neg', 'NEG'], ['abs', 'ABS'], ['ausente', 'AUS']];
+        if (esPresidente && modoActivo === 'vote') estados.push(['sinvotar', 'S/V']);
+        let html = `<div style="font-size:12px;font-weight:800;color:#f8fafc;margin-bottom:2px;">${nombre}</div><div style="font-size:10px;color:#94a3b8;margin-bottom:8px;">${bloque}</div><div style="display:flex;gap:4px;flex-wrap:wrap;">`;
+        estados.forEach(([val, label]) => {
+            html += `<button class="btn-estado-persona" onclick="elegirEstadoRecinto('${nombre.replace(/'/g, "\\'")}','${val}')">${label}</button>`;
+        });
+        html += '</div>';
+        pop.innerHTML = html;
+        pop.style.display = 'block';
+        pop.onmouseenter = cancelarCierrePopover;
+        pop.onmouseleave = programarCierrePopover;
+        const x = evt.clientX, y = evt.clientY;
+        pop.style.left = Math.min(x + 8, window.innerWidth - 180) + 'px';
+        pop.style.top = Math.min(y + 8, window.innerHeight - 90) + 'px';
+    }
+
+        function elegirEstadoRecinto(nombre, estado) {
+        setEstadoIndividual(camaraActiva, nombre, estado);
+        renderizarVistaRecinto(dataCongreso[camaraActiva]);
+        renderizarVistaDetallada(dataCongreso[camaraActiva]);
+        ejecutarCalculos();
+    }
+
+    document.addEventListener('click', (e) => {
+        const pop = document.getElementById('recintoPopover');
+        if (pop && pop.style.display !== 'none' && !pop.contains(e.target) && e.target.tagName !== 'circle') {
+            pop.style.display = 'none';
+        }
+    });
+	
+    function inicializarEstructura() {
+        const camara = dataCongreso[camaraActiva];
+        document.getElementById('panel-title').innerText = 'Elegí la vista';
+		        const majorityBody = document.getElementById('majorityPanelBody');
+        if (majorityBody && !majorityBody.dataset.inicializado) {
+            majorityBody.style.display = 'none';
+            document.getElementById('majorityPanelIcono').textContent = '▸';
+            majorityBody.dataset.inicializado = 'true';
+        }
+        
+        const qPercent = (camara.quorum / camara.total) * 100;
+        document.getElementById('qLine').style.left = `${qPercent}%`;
+        document.getElementById('qLabel').style.left = `${qPercent}%`;
+        document.getElementById('qLabel').innerText = `Quórum (${camara.quorum})`;
+        
+        // En modo quórum, la línea superior es siempre 2/3 del total
+        // En modo votación, se actualiza dinámicamente según la mayoría elegida
+        actualizarLineaReferencia();
+
+        document.getElementById('qMax').innerText = `/${camara.total}`;
+        
+        const container = document.getElementById('blocksContainer');
+        container.innerHTML = '';
+        container.classList.toggle('blocks-columnas', vistaActiva === 'detallada');
+
+        const accionesNominal = document.getElementById('accionesVistaDetallada');
+        if (accionesNominal) accionesNominal.style.display = (vistaActiva === 'detallada') ? 'flex' : 'none';
+                        const accionesRecinto = document.getElementById('accionesRecinto');
+        if (accionesRecinto) accionesRecinto.style.display = (vistaActiva === 'detallada') ? 'flex' : 'none';
+
+        const filtroBar = document.getElementById('filtroEstadoBar');
+        if (filtroBar) {
+            filtroBar.style.display = (vistaActiva === 'detallada') ? 'flex' : 'none';
+            if (vistaActiva === 'detallada') pintarBotonesFiltroEstado();
+        }
+
+		        const btnOcultarFecha = document.getElementById('btn-ocultar-fecha');
+        if (btnOcultarFecha) btnOcultarFecha.style.display = (vistaActiva === 'detallada') ? 'inline-block' : 'none';
+
+                const idxPresBtn = obtenerIndicePresidente(camaraActiva);
+        const btnPresidenciaSV = document.getElementById('btn-presidencia-sv');
+        if (btnPresidenciaSV) btnPresidenciaSV.style.display = (vistaActiva === 'bloques' && modoActivo === 'vote' && idxPresBtn >= 0) ? 'inline-block' : 'none';
+		
+        const dashboardLayout = document.getElementById('dashboardLayout');
+        const monitorPanel = document.getElementById('monitorPanel');
+        const columnaControles = document.getElementById('columnaControles');
+        const esUnificado = (vistaActiva === 'detallada');
+        if (dashboardLayout) dashboardLayout.classList.toggle('layout-unificado', esUnificado);
+        if (esUnificado && columnaControles && monitorPanel && monitorPanel.parentElement !== columnaControles) {
+            columnaControles.insertBefore(monitorPanel, columnaControles.firstChild);
+        } else if (!esUnificado && dashboardLayout && monitorPanel && monitorPanel.parentElement !== dashboardLayout) {
+            dashboardLayout.appendChild(monitorPanel);
+        }
+
+		const filaTituloQ = document.getElementById('filaTituloQuorum');
+if (filaTituloQ) filaTituloQ.style.display = (vistaActiva === 'bloques' && modoActivo === 'quorum') ? 'flex' : 'none';
+
+        const placaWrapper = document.getElementById('placaWrapperBlock');
+        const placaQuorumWrapper = document.getElementById('placaQuorumWrapperBlock');
+        if (vistaActiva === 'detallada') {
+            if (placaWrapper) placaWrapper.style.display = 'none';
+            if (placaQuorumWrapper) placaQuorumWrapper.style.display = 'none';
+        } else {
+            if (placaWrapper) placaWrapper.style.display = (modoActivo === 'vote') ? 'block' : 'none';
+            if (placaQuorumWrapper) placaQuorumWrapper.style.display = (modoActivo === 'quorum') ? 'block' : 'none';
+        }
+
+                const recintoContainer = document.getElementById('recintoContainer');
+        if (vistaActiva === 'detallada') {
+            if (recintoContainer) recintoContainer.style.display = 'block';
+            renderizarVistaRecinto(camara);
+            renderizarVistaDetallada(camara);
+            ejecutarCalculos();
+            return;
+        } else {
+            if (recintoContainer) { recintoContainer.style.display = 'none'; recintoContainer.innerHTML = ''; }
+        }
+
+                camara.blocks.forEach((bloque, idx) => {
+            const card = document.createElement('div');
+            card.className = 'block-card';
+            card.style.borderLeftColor = bloque.color;
+
+            if (modoActivo === 'quorum') {
+                const controlesHtml = `
+                    <div class="quorum-control-compact">
+                        <button class="btn-action" onclick="setQuorumInput(${idx}, 0)">0</button>
+                        <button class="btn-action" onclick="ajustarQuorum(${idx}, -1)">-</button>
+                        <input type="number" id="q-num-${idx}" class="quorum-num-input" min="0" max="${bloque.max}" value="0" onchange="setQuorumInput(${idx}, this.value)" oninput="if(this.value.length>0) setQuorumInput(${idx}, this.value)">
+                        <button class="btn-action" onclick="ajustarQuorum(${idx}, 1)">+</button>
+<button class="btn-action" onclick="todosPresentes(${idx}, ${bloque.max})">Todos</button>
+<button class="btn-duda-bloque" onclick="ciclarDuda(${idx})" title="En duda: no cuenta para el quórum (+1 por click)">❔</button>
+<input type="number" id="d-num-${idx}" class="quorum-num-input" min="0" max="${bloque.max}" value="${getDudaBloque(camaraActiva, idx)}" onchange="setDudaInput(${idx}, this.value)">
+  <input type="range" id="q-slide-${idx}" min="0" max="${bloque.max}" value="0" style="display: none;">
+                    </div>`;
+                card.classList.add('block-card-fila');
+card.innerHTML = `
+    <div class="block-header">
+        <span title="${bloque.name}">${bloque.name}</span>
+        <small>${bloque.max}</small>
+    </div>
+    ${controlesHtml}
+`;
+            } else {
+                card.classList.add('block-card-compact');
+                card.innerHTML = `
+                    <div class="compact-fila-superior">
+                        <span class="block-compact-nombre">${bloque.name} <small>(${bloque.max})</small></span>
+                        <div class="vote-quick-actions-compact">
+                            <button class="btn-action btn-quick-af" onclick="marcarBloqueVoto(${idx}, 'af')">Todos AF</button>
+                            <button class="btn-action btn-quick-neg" onclick="marcarBloqueVoto(${idx}, 'neg')">Todos NEG</button>
+                        </div>
+                    </div>
+                    <div class="vote-control-compact">
+                        <span>AF</span><input type="number" id="v-af-${idx}" min="0" max="${bloque.max}" value="0" oninput="ejecutarCalculos()">
+                        <span>NEG</span><input type="number" id="v-neg-${idx}" min="0" max="${bloque.max}" value="0" oninput="ejecutarCalculos()">
+                        <span>ABS</span><input type="number" id="v-abs-${idx}" min="0" max="${bloque.max}" value="0" oninput="ejecutarCalculos()">
+                    </div>
+                `;
+            }
+            container.appendChild(card);
+        });
+		
+		reubicarMonitorMobile();
+        ejecutarCalculos();
+    }
+	
+	function marcarBloqueVoto(idx, tipo) {
+        const camara = dataCongreso[camaraActiva];
+        const bloque = camara.blocks[idx];
+        const inputAf = document.getElementById(`v-af-${idx}`);
+        const inputNeg = document.getElementById(`v-neg-${idx}`);
+        const inputAbs = document.getElementById(`v-abs-${idx}`);
+        if (!inputAf || !inputNeg || !inputAbs || !bloque) return;
+
+        inputAf.value = tipo === 'af' ? bloque.max : 0;
+        inputNeg.value = tipo === 'neg' ? bloque.max : 0;
+        inputAbs.value = 0;
+
+        ejecutarCalculos();
+    }
+
+function setQuorumInput(idx, valor) {
+    let v = parseInt(valor);
+    if (isNaN(v) || v < 0) v = 0;
+    const slider = document.getElementById(`q-slide-${idx}`);
+    const max = slider ? parseInt(slider.max) : Infinity;
+    if (v > max) v = max;
+    if (slider) slider.value = v;
+    const numInput = document.getElementById(`q-num-${idx}`);
+    if (numInput && parseInt(numInput.value) !== v) numInput.value = v;
+
+    // Si presentes + duda supera el máximo, baja la duda
+    const duda = getDudaBloque(camaraActiva, idx);
+    if (v + duda > max) {
+        dudaPorBloque[claveDuda(camaraActiva, idx)] = max - v;
+        pintarBotonDuda(idx);
+    }
+    ejecutarCalculos();
+}
+
+ // Actualiza la línea de referencia superior según modo y mayoría elegida
+    function actualizarLineaReferencia() {
+        const camara = dataCongreso[camaraActiva];
+        const bLine = document.getElementById('bLine');
+        const bLabel = document.getElementById('bLabel');
+
+        if (modoActivo !== 'vote') {
+            bLine.style.display = 'none';
+            bLabel.style.display = 'none';
+            return;
+        }
+
+        const radioSel = document.querySelector('input[name="tipoMayoria"]:checked');
+        const tipo = radioSel ? radioSel.value : 'simple';
+
+        if (tipo === 'simple' || tipo === '23presentes' || tipo === '23emitidos' || tipo === '34presentes') {
+            bLine.style.display = 'none';
+            bLabel.style.display = 'none';
+            return;
+        }
+
+        bLine.style.display = 'block';
+        bLabel.style.display = 'block';
+
+        let metaRef, etiquetaRef;
+        if (tipo === 'absoluta') {
+            metaRef = Math.floor(camara.total / 2) + 1;
+            etiquetaRef = `Abs. (${metaRef})`;
+        } else if (tipo === '23total') {
+            metaRef = Math.ceil((camara.total * 2) / 3);
+            etiquetaRef = `2/3 total (${metaRef})`;
+        }
+
+        const bPercent = (metaRef / camara.total) * 100;
+        bLine.style.left = `${bPercent}%`;
+        bLabel.style.left = `${bPercent}%`;
+        bLabel.innerText = etiquetaRef;
+    }
+
+    function ajustarEscalaPlacaQuorum() {
+        const container = document.querySelector('.placa-quorum-preview-container');
+        const placa = document.getElementById('placaQuorumEntity');
+        const wrapper = document.getElementById('placaQuorumWrapperBlock');
+        if (container && placa && wrapper && wrapper.style.display !== 'none') {
+            const containerWidth = container.offsetWidth;
+            if (containerWidth > 0) {
+                const escala = containerWidth / 1920;
+                placa.style.transform = `scale(${escala})`;
+                container.style.height = `${1080 * escala}px`;
+            }
+        }
+    }
+    window.addEventListener('resize', ajustarEscalaPlacaQuorum);
+
+    // Renderiza la placa de quórum con los datos actuales
+    function renderizarPlacaQuorum(totalPresentes, tDuda, reporteDetalle) {
+        const camara = dataCongreso[camaraActiva];
+        const hoy = new Date();
+        const fechaTxt = fechaPlacaTexto();
+        const hayQuorum = totalPresentes >= camara.quorum;
+
+                // Volanta
+        const inputTQ = document.getElementById('inputTituloQuorum');
+if (inputTQ && inputTQ.dataset.editado !== 'true') {
+    inputTQ.value = `Cámara de ${camara.label} — Sesión${fechaOcultaPlacas ? '' : ' del ' + fechaPlacaTexto()}`;
+}
+const pqVolanta = document.getElementById('pq-volanta');
+if (pqVolanta && inputTQ) pqVolanta.innerText = inputTQ.value;
+
+        // Badge
+        const pqBadge = document.getElementById('pq-badge');
+        if (pqBadge) {
+            pqBadge.className = 'placa-quorum-badge-grande ' + (hayQuorum ? 'con' : 'sin');
+            pqBadge.innerText = hayQuorum ? '✅ Hay Quórum' : '⏳ Aún no hay quórum';
+        }
+
+        // Falta texto
+        const pqFaltaTxt = document.getElementById('pq-falta-txt');
+        if (pqFaltaTxt) {
+            if (hayQuorum) {
+                pqFaltaTxt.innerText = `${(totalPresentes - camara.quorum)} POR ENCIMA DEL QUÓRUM`;
+            } else {
+                const falt = camara.quorum - totalPresentes;
+                let texto = `FALTAN ${falt} PARA EL QUÓRUM`;
+                if (tDuda > 0) texto += ` · HAY ${tDuda} EN DUDA`;
+                pqFaltaTxt.innerText = texto;
+            }
+        }
+
+        // Marker de quórum
+        const pqMarker = document.getElementById('pq-marker');
+        const pqMarkerLabel = document.getElementById('pq-marker-label');
+        const qPct = (camara.quorum / camara.total) * 100;
+        if (pqMarker) pqMarker.style.left = `${qPct}%`;
+        if (pqMarkerLabel) {
+            pqMarkerLabel.style.left = '50%';
+            pqMarkerLabel.innerText = `Quórum (${camara.quorum})`;
+        }
+
+        // Barra segmentada
+        const pqFillConfirmados = document.getElementById('pq-fill-confirmados');
+        const pqFillDuda = document.getElementById('pq-fill-duda');
+        const pctConfirmados = Math.min((totalPresentes / camara.total) * 100, 100);
+        const pctDuda = Math.min((tDuda / camara.total) * 100, 100 - pctConfirmados);
+        if (pqFillConfirmados) {
+            pqFillConfirmados.style.width = `${pctConfirmados}%`;
+            pqFillConfirmados.innerText = pctConfirmados > 18 ? 'Presentes confirmados' : '';
+        }
+        if (pqFillDuda) pqFillDuda.style.width = `${pctDuda}%`;
+
+        // Totales
+        const statConfirmados = document.getElementById('pq-stat-confirmados');
+        const statDuda = document.getElementById('pq-stat-duda');
+        const statQuorum = document.getElementById('pq-stat-quorum');
+        const statTotal = document.getElementById('pq-stat-total');
+        if (statConfirmados) statConfirmados.innerText = totalPresentes;
+        if (statDuda) statDuda.innerText = tDuda;
+        if (statQuorum) statQuorum.innerText = camara.quorum;
+        if (statTotal) statTotal.innerText = camara.total;
+
+                // Bloques
+        const pqBloques = document.getElementById('pq-bloques');
+        if (pqBloques) {
+            pqBloques.innerHTML = '';
+            const bloquesConValor = camara.blocks
+                .map((bloque, idx) => {
+                    const slider = document.getElementById(`q-slide-${idx}`);
+                    const srcVal = slider ? (parseInt(slider.value) || 0) : 0;
+                    const dudaBloque = getDudaBloque(camaraActiva, idx);
+                    const ausentesDisponibles = bloque.max - srcVal;
+                    const dudaDeAusentes = Math.min(dudaBloque, ausentesDisponibles);
+                    const dudaDePresentes = dudaBloque - dudaDeAusentes;
+                    const val = srcVal - dudaDePresentes;
+                    return { bloque, val, dudaBloque };
+                })
+                .filter(b => b.val > 0 || b.dudaBloque > 0)
+                .sort((a, b) => b.val - a.val);
+
+                        const n = bloquesConValor.length;
+            let tamanoNombre, tamanoNum, paddingFila;
+            if (n <= 8) { tamanoNombre = 28; tamanoNum = 36; paddingFila = '14px 16px'; }
+            else if (n <= 12) { tamanoNombre = 25; tamanoNum = 32; paddingFila = '11px 14px'; }
+            else if (n <= 16) { tamanoNombre = 22; tamanoNum = 28; paddingFila = '9px 13px'; }
+            else if (n <= 20) { tamanoNombre = 19; tamanoNum = 24; paddingFila = '7px 12px'; }
+            else { tamanoNombre = 17; tamanoNum = 21; paddingFila = '6px 10px'; }
+
+            bloquesConValor.forEach(({ bloque, val, dudaBloque }) => {
+                const fila = document.createElement('div');
+                fila.className = 'placa-quorum-bloque-fila';
+                fila.style.borderLeftColor = bloque.color;
+                fila.style.padding = paddingFila;
+                fila.innerHTML = `
+                    <span class="placa-quorum-bloque-nombre" style="font-size:${tamanoNombre}px;">${bloque.name}</span>
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        ${dudaBloque > 0 ? `<span class="pq-duda-pill">❔${dudaBloque}</span>` : ''}
+                        <span class="placa-quorum-bloque-num" style="font-size:${tamanoNum}px;">${val}</span>
+                    </div>
+                `;
+                pqBloques.appendChild(fila);
+            });
+        }
+    }
+
+    function previsualizarPlacaQuorum() {
+    const target = document.getElementById('placaQuorumEntity');
+    html2canvas(target, {
+        scale: 2, backgroundColor: '#f8fafc', width: 1920, height: 1080,
+        onclone: (doc) => { doc.getElementById('placaQuorumEntity').style.transform = 'none'; }
+    }).then(canvas => {
+        document.getElementById('galleryStaticImage').src = canvas.toDataURL('image/png');
+        document.body.classList.add('modal-abierto');
+        document.getElementById('galleryModalEntity').style.display = 'flex';
+    }).catch(err => console.error('Error al capturar placa quórum:', err));
+}
+
+    function exportarPlacaQuorum() {
+    const target = document.getElementById('placaQuorumEntity');
+    html2canvas(target, {
+        scale: 2, backgroundColor: '#f8fafc', width: 1920, height: 1080,
+        onclone: (doc) => { doc.getElementById('placaQuorumEntity').style.transform = 'none'; }
+    }).then(canvas => {
+        const hoy = new Date();
+        const fecha = `${hoy.getFullYear()}${String(hoy.getMonth()+1).padStart(2,'0')}${String(hoy.getDate()).padStart(2,'0')}`;
+        const a = document.createElement('a');
+        a.download = `quorum-${camaraActiva}-${fecha}-argelecciones.png`;
+        a.href = canvas.toDataURL('image/png');
+        a.click();
+    }).catch(err => console.error(err));
+}
+
+    function recolectarVotos(camara) {
+        let totalPresentes = 0;
+        let t_af = 0, t_neg = 0, t_abs = 0, t_aus = 0, t_sv = 0, t_duda = 0;
+        let reporteBloques = [];
+
+                if (vistaActiva === 'detallada') {
+            const personasCamara = legisladores.filter(p => p.camara === camaraActiva);
+
+                        camara.blocks.forEach(bloque => {
+                const personas = personasCamara.filter(p => p.bloque === bloque.name);
+                let af = 0, neg = 0, abs = 0, aus = 0, sv = 0, duda = 0, presentes = 0;
+
+                personas.forEach(p => {
+                    const estado = estadoIndividual(camaraActiva, p.nombre);
+                    if (modoActivo === 'quorum') {
+                        if (estado === 'presente') presentes++;
+                        else if (estado === 'duda') duda++;
+                    } else {
+                        if (estado === 'af') af++;
+                        else if (estado === 'neg') neg++;
+                        else if (estado === 'abs') abs++;
+                        else if (estado === 'sinvotar') sv++;
+                        else aus++;
+                    }
+                });
+
+                if (modoActivo === 'quorum') {
+                    totalPresentes += presentes;
+                    t_duda += duda;
+                    if (presentes > 0) reporteBloques.push(`${bloque.name}: ${presentes}`);
+                } else {
+                    t_af += af; t_neg += neg; t_abs += abs; t_aus += aus; t_sv += sv;
+                    totalPresentes += (af + neg + abs + sv);
+                    if (af > 0 || neg > 0 || abs > 0 || sv > 0) {
+                        reporteBloques.push(`${bloque.name} [AF:${af} | NEG:${neg} | ABS:${abs}${sv > 0 ? ' | SV:' + sv : ''}]`);
+                    }
+                }
+            });
+
+            if (modoActivo === 'quorum') {
+                t_aus = camara.total - totalPresentes - t_duda;
+            }
+
+            return { totalPresentes, t_af, t_neg, t_abs, t_aus, t_sv, t_duda, reporteBloques };
+        }
+
+        const idxPresidente = (modoActivo === 'vote' && presidenciaSinVotar) ? obtenerIndicePresidente(camaraActiva) : -1;
+
+        camara.blocks.forEach((bloque, idx) => {
+            if (modoActivo === 'quorum') {
+                const slider = document.getElementById(`q-slide-${idx}`);
+                const srcVal = slider ? (parseInt(slider.value) || 0) : 0;
+
+                const numInput = document.getElementById(`q-num-${idx}`);
+                if (numInput && parseInt(numInput.value) !== srcVal) numInput.value = srcVal;
+
+                const dudaBloque = getDudaBloque(camaraActiva, idx);
+                const ausentesDisponibles = bloque.max - srcVal;
+                const dudaDeAusentes = Math.min(dudaBloque, ausentesDisponibles);
+                const dudaDePresentes = dudaBloque - dudaDeAusentes;
+                const presentesEfectivos = srcVal - dudaDePresentes;
+
+                totalPresentes += presentesEfectivos;
+                t_duda += dudaBloque;
+                if (presentesEfectivos > 0) reporteBloques.push(`${bloque.name}: ${presentesEfectivos}${dudaBloque > 0 ? ` (+${dudaBloque} en duda)` : ''}`);
+            } else {
+                const inputAf = document.getElementById(`v-af-${idx}`);
+                const inputNeg = document.getElementById(`v-neg-${idx}`);
+                const inputAbs = document.getElementById(`v-abs-${idx}`);
+
+                let af = inputAf ? (parseInt(inputAf.value) || 0) : 0;
+                let neg = inputNeg ? (parseInt(inputNeg.value) || 0) : 0;
+                let abs = inputAbs ? (parseInt(inputAbs.value) || 0) : 0;
+
+                if ((af + neg + abs) > bloque.max) {
+                    alert(`Exceso de bancas en ${bloque.name}. El bloque cuenta con un tope de ${bloque.max}.`);
+                    if (inputAf) inputAf.value = 0;
+                    if (inputNeg) inputNeg.value = 0;
+                    if (inputAbs) inputAbs.value = 0;
+                    af = neg = abs = 0;
+                }
+
+                                let aus = bloque.max - (af + neg + abs);
+                let sv = 0;
+                if (idx === idxPresidente && aus > 0) {
+                    sv = 1;
+                    aus -= 1;
+                }
+
+                t_af += af; t_neg += neg; t_abs += abs; t_aus += aus; t_sv += sv;
+                totalPresentes += (bloque.max - aus);
+
+                if (af > 0 || neg > 0 || abs > 0 || sv > 0) {
+                    reporteBloques.push(`${bloque.name} [AF:${af} | NEG:${neg} | ABS:${abs}${sv > 0 ? ' | SV:' + sv : ''}]`);
+                }
+            }
+        });
+
+        if (modoActivo === 'quorum') {
+            t_aus = camara.total - totalPresentes - t_duda;
+        }
+
+        return { totalPresentes, t_af, t_neg, t_abs, t_aus, t_sv, t_duda, reporteBloques };
+    }
+	
+    function calcularMayoria(camara, votos) {
+        const { t_af, t_neg, t_abs } = votos;
+
+        const radioSel = document.querySelector('input[name="tipoMayoria"]:checked');
+        const tipoMayoria = radioSel ? radioSel.value : 'simple';
+
+        const presentes = t_af + t_neg + t_abs;
+        const emitidos = t_af + t_neg;
+        const totalCamara = camara.total;
+
+        let metaVotos = 0;
+        let etiquetaMayoria = '';
+        switch (tipoMayoria) {
+            case 'absoluta':
+                metaVotos = Math.floor(totalCamara / 2) + 1;
+                etiquetaMayoria = 'Mayoría absoluta';
+                break;
+            case '23presentes':
+                metaVotos = Math.ceil((presentes * 2) / 3);
+                etiquetaMayoria = '2/3 de presentes';
+                break;
+            case '23emitidos':
+                metaVotos = Math.ceil((emitidos * 2) / 3);
+                etiquetaMayoria = '2/3 de votos emitidos';
+                break;
+        	case '23total':
+                metaVotos = Math.ceil((totalCamara * 2) / 3);
+                etiquetaMayoria = '2/3 del total';
+                break;
+            case '34presentes':
+                metaVotos = Math.ceil((presentes * 3) / 4);
+                etiquetaMayoria = '3/4 de presentes';
+                break;
+            default:
+                metaVotos = t_neg + 1;
+                etiquetaMayoria = 'Mayoría simple';
+                break;
+        }
+
+        const totalPresentesActual = t_af + t_neg + t_abs;
+        const hayQuorum = totalPresentesActual >= camara.quorum;
+        const alcanzada = hayQuorum && (t_af >= metaVotos);
+        const faltan = Math.max(0, metaVotos - t_af);
+        const plural = (faltan === 1) ? '' : 's';
+        const esEmpate = hayQuorum && t_af === t_neg && t_af > 0;
+        const empateTxt = esEmpate ? ` (empate ${t_af}-${t_neg})` : '';
+        const empateDesempatable = tipoMayoria === 'simple' && esEmpate;
+        const etiquetaPresidencia = camaraActiva === 'senadores' ? 'Presidente del Senado' : 'Presidente de la Cámara de Diputados';
+
+        if (!empateDesempatable && desempateManual !== null) desempateManual = null;
+
+        let resultadoTexto = "";
+        if (!hayQuorum) {
+            resultadoTexto = "⏳ Esperando votos para calcular el resultado…";
+        } else if (empateDesempatable && !desempateManual) {
+            resultadoTexto = `⚖️ Empate (${t_af}-${t_neg}). Pendiente del desempate del/la ${etiquetaPresidencia}`;
+        } else if (empateDesempatable && desempateManual === 'favor') {
+            resultadoTexto = `✅ Aprobado por desempate del/la ${etiquetaPresidencia} (${t_af}-${t_neg})`;
+        } else if (empateDesempatable && desempateManual === 'contra') {
+            resultadoTexto = `❌ Rechazado por desempate del/la ${etiquetaPresidencia} (${t_af}-${t_neg})`;
+        } else if (alcanzada) {
+            resultadoTexto = `✅ Reúne la mayoría requerida (${etiquetaMayoria.toLowerCase()}: ${t_af}/${metaVotos})`;
+        } else {
+            resultadoTexto = `❌ No reúne la mayoría requerida. Faltan ${faltan} voto${plural} afirmativo${plural} (${t_af}/${metaVotos})${empateTxt}`;
+        }
+
+        return { tipoMayoria, metaVotos, etiquetaMayoria, hayQuorum, alcanzada, faltan, plural, esEmpate, empateTxt, empateDesempatable, etiquetaPresidencia, resultadoTexto };
+    }
+
+    function renderizarPanelIzquierdo(camara, votos, mayoria) {
+        const { t_af, t_neg, t_abs, t_aus, t_sv, t_duda, totalPresentes } = votos;
+        const { tipoMayoria, metaVotos, etiquetaMayoria, hayQuorum, alcanzada, faltan, plural, empateTxt, empateDesempatable, etiquetaPresidencia, resultadoTexto } = mayoria;
+
+        const banner = document.getElementById('appResultadoBanner');
+
+        const desempateSelector = document.getElementById('desempateSelector');
+        if (desempateSelector) {
+            desempateSelector.style.display = empateDesempatable ? 'block' : 'none';
+            if (empateDesempatable && !desempateManual) {
+                const body = document.getElementById('majorityPanelBody');
+                const icono = document.getElementById('majorityPanelIcono');
+                if (body && body.style.display === 'none') {
+                    body.style.display = 'block';
+                    if (icono) icono.textContent = '▾';
+                }
+            }
+            const btnFavor = document.getElementById('btnDesempateFavor');
+            const btnContra = document.getElementById('btnDesempateContra');
+            if (btnFavor) btnFavor.classList.toggle('active', desempateManual === 'favor');
+            if (btnContra) btnContra.classList.toggle('active', desempateManual === 'contra');
+        }
+
+        const metaVotosTxt = document.getElementById('metaVotosTxt');
+        const metaFaltanTxt = document.getElementById('metaFaltanTxt');
+        if (metaVotosTxt) {
+            metaVotosTxt.innerText = tipoMayoria === 'simple' ? `Mayoría simple: superar votos negativos (${t_neg})` : `${etiquetaMayoria}: ${metaVotos} votos`;
+        }
+        if (metaFaltanTxt) {
+            if (!hayQuorum) {
+                metaFaltanTxt.className = 'meta-faltan';
+                metaFaltanTxt.innerText = 'Esperando votos para calcular…';
+            } else if (alcanzada) {
+                metaFaltanTxt.className = 'meta-ok';
+                metaFaltanTxt.innerText = '✅ Meta alcanzada';
+            } else {
+                metaFaltanTxt.className = 'meta-faltan';
+                metaFaltanTxt.innerText = `Faltan ${faltan} voto${plural}${empateTxt}`;
+            }
+        }
+
+                if (banner) {
+            if (modoActivo === 'vote') {
+                banner.style.display = 'block';
+                const tag = `<span class="majority-tag">${etiquetaMayoria}</span>`;
+                if (!hayQuorum) {
+                    banner.className = 'app-result-banner esperando';
+                    banner.innerHTML = `<div class="banner-top-row">${tag}<span class="banner-status-text">⏳ Esperando votos para calcular…</span></div><div class="banner-subtext">Se necesita quórum (${camara.quorum} de ${camara.total}) para definir el resultado.</div>`;
+                } else if (empateDesempatable && !desempateManual) {
+                    banner.className = 'app-result-banner esperando';
+                    banner.innerHTML = `<div class="banner-top-row">${tag}<span class="banner-status-text">⚖️ Empate (${t_af}-${t_neg})</span></div><div class="banner-subtext">Elegí abajo cómo desempató el/la ${etiquetaPresidencia}</div>`;
+                } else if (empateDesempatable && desempateManual === 'favor') {
+                    banner.className = 'app-result-banner aprobado';
+                    banner.innerHTML = `<div class="banner-top-row">${tag}<span class="banner-status-text">✅ Aprobado por desempate del/la Presidente</span></div><div class="banner-subtext">${t_af}-${t_neg}, desempató a favor</div>`;
+                } else if (empateDesempatable && desempateManual === 'contra') {
+                    banner.className = 'app-result-banner rechazado';
+                    banner.innerHTML = `<div class="banner-top-row">${tag}<span class="banner-status-text">❌ Rechazado por desempate del/la Presidente</span></div><div class="banner-subtext">${t_af}-${t_neg}, desempató en contra</div>`;
+                } else if (alcanzada) {
+                    banner.className = 'app-result-banner aprobado';
+                    banner.innerHTML = `<div class="banner-top-row">${tag}<span class="banner-status-text">✅ Reúne la mayoría requerida</span></div><div class="banner-subtext">${t_af} de ${metaVotos} votos afirmativos necesarios</div>`;
+                } else {
+                    banner.className = 'app-result-banner rechazado';
+                    banner.innerHTML = `<div class="banner-top-row">${tag}<span class="banner-status-text">❌ No reúne la mayoría requerida</span></div><div class="banner-subtext">Faltan ${faltan} voto${plural} afirmativo${plural} (${t_af}/${metaVotos})${empateTxt}</div>`;
+                }
+            } else {
+                banner.style.display = 'none';
+            }
+        }
+
+        const voteSummary = document.getElementById('voteSummaryLine');
+        if (voteSummary) {
+            if (modoActivo === 'vote') {
+                voteSummary.style.display = 'flex';
+                voteSummary.innerHTML =
+                    `<span class="vs-item vs-si">Af.: ${t_af}</span>` +
+                    `<span class="vs-item vs-no">Neg.: ${t_neg}</span>` +
+                    `<span class="vs-item vs-abs">Abst.: ${t_abs}</span>` +
+                    (votos.t_sv ? `<span class="vs-item vs-sv">S/V: ${votos.t_sv}</span>` : '') +
+                    `<span class="vs-item vs-aus">Aus.: ${t_aus}</span>`;
+            } else if (modoActivo === 'quorum' && t_duda > 0) {
+                voteSummary.style.display = 'flex';
+                voteSummary.innerHTML = `<span class="vs-item vs-duda">En duda: ${t_duda}</span>`;
+            } else {
+                voteSummary.style.display = 'none';
+            }
+        }
+
+                if (document.getElementById('qTotal')) document.getElementById('qTotal').innerText = totalPresentes;
+
+        const barFill = document.getElementById('qFill');
+        const progressBg = document.getElementById('qProgressBg');
+
+                if (modoActivo === 'vote') {
+            if (progressBg) progressBg.classList.add('segmentado');
+            if (barFill) barFill.style.display = 'none';
+            const pctAf = (t_af / camara.total) * 100;
+            const pctNeg = (t_neg / camara.total) * 100;
+            const pctAbsQ = (t_abs / camara.total) * 100;
+            const pctSvQ = ((t_sv || 0) / camara.total) * 100;
+            const segAfEl = document.getElementById('qSegAf');
+            const segNegEl = document.getElementById('qSegNeg');
+            const segAbsEl = document.getElementById('qSegAbs');
+            const segSvEl = document.getElementById('qSegSv');
+            if (segAfEl) segAfEl.style.width = `${pctAf}%`;
+            if (segNegEl) segNegEl.style.width = `${pctNeg}%`;
+            if (segAbsEl) segAbsEl.style.width = `${pctAbsQ}%`;
+            if (segSvEl) segSvEl.style.width = `${pctSvQ}%`;
+        } else {
+            if (progressBg) progressBg.classList.remove('segmentado');
+            if (barFill) barFill.style.display = 'block';
+            const fillPercent = (totalPresentes / camara.total) * 100;
+            if (barFill) barFill.style.width = `${Math.min(fillPercent, 100)}%`;
+        }
+
+        const badge = document.getElementById('qBadge');
+        if (totalPresentes >= camara.quorum) {
+            if (badge) { badge.innerText = "Con Quórum"; badge.className = "q-badge yes"; }
+            if (barFill) barFill.style.backgroundColor = "#10b981";
+        } else {
+            if (badge) { badge.innerText = "Sin Quórum"; badge.className = "q-badge no"; }
+            if (barFill) barFill.style.backgroundColor = "#3b82f6";
+        }
+    }
+
+        function renderizarPlaca(camara, votos, mayoria) {
+        const { t_af, t_neg, t_abs, t_aus, t_sv, totalPresentes, reporteBloques } = votos;
+        const { hayQuorum, alcanzada, empateDesempatable, resultadoTexto } = mayoria;
+
+        if (modoActivo === 'quorum') {
+            renderizarPlacaQuorum(totalPresentes, votos.t_duda, reporteBloques);
+            return;
+        }
+
+        try {
+            const bancasTotales = camara.total;
+
+                        if(document.getElementById('lbl-placa-af')) document.getElementById('lbl-placa-af').innerText = t_af;
+            if(document.getElementById('lbl-placa-neg')) document.getElementById('lbl-placa-neg').innerText = t_neg;
+            if(document.getElementById('lbl-placa-abs')) document.getElementById('lbl-placa-abs').innerText = t_abs;
+            if(document.getElementById('lbl-placa-aus')) document.getElementById('lbl-placa-aus').innerText = t_aus;
+            const legendSV = document.getElementById('legendCardSV');
+            if (legendSV) legendSV.style.display = (t_sv > 0) ? 'flex' : 'none';
+            if(document.getElementById('lbl-placa-sv')) document.getElementById('lbl-placa-sv').innerText = t_sv || 0;
+
+            const pctAf = (t_af / bancasTotales) * 100;
+            const pctNeg = (t_neg / bancasTotales) * 100;
+            const pctAbs = (t_abs / bancasTotales) * 100;
+            const pctSv = ((t_sv || 0) / bancasTotales) * 100;
+            const pctAus = (t_aus / bancasTotales) * 100;
+
+            if(document.getElementById('seg-af')) document.getElementById('seg-af').style.width = `${pctAf}%`;
+            if(document.getElementById('seg-neg')) document.getElementById('seg-neg').style.width = `${pctNeg}%`;
+            if(document.getElementById('seg-abs')) document.getElementById('seg-abs').style.width = `${pctAbs}%`;
+            if(document.getElementById('seg-sv')) document.getElementById('seg-sv').style.width = `${Math.max(pctSv, t_sv > 0 ? 1.5 : 0)}%`;
+            if(document.getElementById('seg-aus')) document.getElementById('seg-aus').style.width = `${pctAus}%`;
+
+            const badgeRes = document.getElementById('placaResultadoBadge');
+            if (badgeRes) {
+                if (!hayQuorum) {
+                    badgeRes.style.display = 'none';
+                } else {
+                    badgeRes.style.display = 'block';
+                    let claseBadge = 'resultado-rechazado';
+                    if (empateDesempatable && !desempateManual) claseBadge = 'resultado-empate';
+                    else if (empateDesempatable && desempateManual === 'favor') claseBadge = 'resultado-aprobado';
+                    else if (empateDesempatable && desempateManual === 'contra') claseBadge = 'resultado-rechazado';
+                    else if (alcanzada) claseBadge = 'resultado-aprobado';
+                    badgeRes.className = 'placa-resultado-badge ' + claseBadge;
+                    badgeRes.innerHTML = resultadoTexto;
+                }
+            }
+
+            const hoy = new Date();
+            const dia = String(hoy.getDate()).padStart(2, '0');
+            const mes = String(hoy.getMonth() + 1).padStart(2, '0');
+            const anio = hoy.getFullYear();
+            const camaraNombre = camaraActiva.charAt(0).toUpperCase() + camaraActiva.slice(1);
+
+            if(document.getElementById('placaVolantaText')) {
+                document.getElementById('placaVolantaText').innerText = `Resultado votación - ${camaraNombre}${fechaOcultaPlacas ? '' : ` (${fechaPlacaTexto()})`}`;
+            }
+
+                        const placaBlocksDetail = document.getElementById('placaBlocksDetail');
+            if (placaBlocksDetail) {
+                placaBlocksDetail.innerHTML = '';
+                const idxPresidenteRender = presidenciaSinVotar ? obtenerIndicePresidente(camaraActiva) : -1;
+
+                camara.blocks.forEach((bloque, idx) => {
+                    const valAf = document.getElementById(`v-af-${idx}`) ? (parseInt(document.getElementById(`v-af-${idx}`).value) || 0) : 0;
+                    const valNeg = document.getElementById(`v-neg-${idx}`) ? (parseInt(document.getElementById(`v-neg-${idx}`).value) || 0) : 0;
+                    const valAbs = document.getElementById(`v-abs-${idx}`) ? (parseInt(document.getElementById(`v-abs-${idx}`).value) || 0) : 0;
+
+                    let valAus = bloque.max - (valAf + valNeg + valAbs);
+                    let valSv = 0;
+                    if (idx === idxPresidenteRender && valAus > 0) {
+                        valSv = 1;
+                        valAus -= 1;
+                    }
+
+                    const fila = document.createElement('div');
+                    fila.className = 'placa-partido-row';
+                    fila.style.borderLeftColor = bloque.color || '#64748b';
+
+                                        fila.innerHTML = `
+                        <span class="partido-nombre">${bloque.name}${valSv > 0 ? ' <span class="badge-sv">S/V 1</span>' : ''}</span>
+                        <div class="partido-votos-grupo">
+                            <span class="voto-item v-af" title="A Favor">${valAf}</span>
+                            <span class="voto-item v-neg" title="En Contra">${valNeg}</span>
+                            <span class="voto-item v-abs" title="Abstención">${valAbs}</span>
+                            <span class="voto-item v-aus" title="Ausentes">${valAus}</span>
+                        </div>
+                    `;
+                    placaBlocksDetail.appendChild(fila);
+                });
+            }
+
+            ajustarEscalaPlaca();
+
+        } catch (error) {
+            console.log("Error al renderizar la placa gráfica:", error);
+        }
+    }
+
+        function armarTextoRedes(camara, votos, mayoria) {
+        const { t_af, t_neg, t_abs, t_aus, t_sv, totalPresentes, reporteBloques } = votos;
+        const { resultadoTexto } = mayoria;
+
+        window.__resultadoVotacionTexto = resultadoTexto;
+
+        let statusTextReport = "";
+        if (totalPresentes >= camara.quorum) {
+            statusTextReport = "✅ SESIÓN HABILITADA. Hay quórum en el recinto.";
+        } else {
+            statusTextReport = `❌ SIN QUÓRUM. Faltan ${camara.quorum - totalPresentes} legisladores para arrancar.`;
+        }
+
+        const txArea = document.getElementById('socialText');
+        if (txArea) {
+            const camLabel = camara.label;
+            if (modoActivo === 'quorum') {
+                txArea.value = `🏛 CONGRESO | Sesión en ${camLabel}:\n\n${statusTextReport}\nPresentes en sus bancas: ${totalPresentes}/${camara.total}\n\nDetalle de asistencia:\n${reporteBloques.join('\n') || 'Ninguno en el recinto'}\n\n#Congresómetro vía @ArgElecciones`;
+            } else {
+                                const lineaResultado = resultadoTexto ? `${resultadoTexto}\n\n` : '';
+                const lineaSV = t_sv ? `🔵 Sin Votar: ${t_sv}\n` : '';
+                txArea.value = `🏛 ${camLabel} - Votación:\n\n${lineaResultado}🟢 A Favor: ${t_af}\n🔴 En Contra: ${t_neg}\n⚪ Abstenciones: ${t_abs}\n${lineaSV}⚫ Ausentes: ${t_aus}\n\nDetalle estructural por bloques:\n${reporteBloques.join('\n') || 'Sin votos registrados'}\n\n#Congresómetro vía @ArgElecciones`;
+            }
+        }
+    }
+
+        let categoriaResultadoAnterior = null;
+
+    function categorizarResultado(mayoria) {
+        if (!mayoria.hayQuorum) return 'esperando';
+        if (mayoria.empateDesempatable && !desempateManual) return 'empate';
+        if (mayoria.empateDesempatable && desempateManual === 'favor') return 'aprobado';
+        if (mayoria.empateDesempatable && desempateManual === 'contra') return 'rechazado';
+        return mayoria.alcanzada ? 'aprobado' : 'rechazado';
+    }
+
+    function ejecutarCalculos() {
+        const camara = dataCongreso[camaraActiva];
+        const votos = recolectarVotos(camara);
+        const mayoria = calcularMayoria(camara, votos);
+        renderizarPanelIzquierdo(camara, votos, mayoria);
+        renderizarPlaca(camara, votos, mayoria);
+        armarTextoRedes(camara, votos, mayoria);
+
+        if (modoActivo === 'vote') {
+            const categoriaActual = categorizarResultado(mayoria);
+            if (categoriaActual !== categoriaResultadoAnterior && categoriaResultadoAnterior !== null) {
+                const mensajes = {
+                    aprobado: '✅ Reúne la mayoría requerida',
+                    rechazado: '❌ No reúne la mayoría requerida',
+                    empate: '⚖️ Empate — requiere desempate de la Presidencia',
+                };
+                mostrarToastResultado(mensajes[categoriaActual] || '');
+            }
+            categoriaResultadoAnterior = categoriaActual;
+        } else {
+            categoriaResultadoAnterior = null;
+        }
+    }
+
+    function mostrarToastResultado(texto) {
+        if (!texto) return;
+        const existente = document.getElementById('toastResultado');
+        if (existente) existente.remove();
+        const toast = document.createElement('div');
+        toast.id = 'toastResultado';
+        toast.style.cssText = 'position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:#1e293b; color:#fff; padding:12px 22px; border-radius:8px; font-size:14px; font-weight:800; box-shadow:0 8px 20px rgba(0,0,0,.3); z-index:10001; max-width:90%; text-align:center; opacity:0; transition:opacity .3s;';
+        toast.textContent = texto;
+        document.body.appendChild(toast);
+        requestAnimationFrame(() => { toast.style.opacity = '1'; });
+        setTimeout(() => {
+            toast.style.opacity = '0';
+            setTimeout(() => toast.remove(), 300);
+        }, 2000);
+    }
+
+    function generarPrevisualizacionGaleria() {
+    const target = document.getElementById('placaHtmlEntity');
+    html2canvas(target, {
+        scale: 2, backgroundColor: '#f8fafc', width: 1920, height: 1080,
+        onclone: (doc) => { doc.getElementById('placaHtmlEntity').style.transform = 'none'; }
+    }).then(canvas => {
+        document.getElementById('galleryStaticImage').src = canvas.toDataURL('image/png');
+        document.body.classList.add('modal-abierto');
+        document.getElementById('galleryModalEntity').style.display = 'flex';
+    }).catch(err => console.error('Error al procesar la captura:', err));
+}
+
+            function cerrarModalGaleria() {
+        document.getElementById('galleryModalEntity').style.display = 'none';
+        document.body.classList.remove('modal-abierto');
+    }
+    window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') cerrarModalGaleria();
+    });
+
+    function exportarPlacaAImagen() {
+    const target = document.getElementById('placaHtmlEntity');
+    html2canvas(target, {
+        scale: 2, backgroundColor: '#f8fafc', width: 1920, height: 1080,
+        onclone: (doc) => { doc.getElementById('placaHtmlEntity').style.transform = 'none'; }
+    }).then(canvas => {
+        const a = document.createElement('a');
+        a.download = `votacion-${camaraActiva}-argelecciones.png`;
+        a.href = canvas.toDataURL('image/png');
+        a.click();
+    }).catch(err => console.error(err));
+}
+
+
+    function atajoLimpiarTodo() {
+        desempateManual = null;
+
+      if (vistaActiva === 'detallada') {
+            const personasCamara = legisladores.filter(p => p.camara === camaraActiva);
+            personasCamara.forEach(p => setEstadoIndividual(camaraActiva, p.nombre, 'ausente'));
+            renderizarVistaRecinto(dataCongreso[camaraActiva]);
+            renderizarVistaDetallada(dataCongreso[camaraActiva]);
+            ejecutarCalculos();
+            return;
+        }
+        const sliders = document.querySelectorAll('input[id^="q-slide-"]');
+        sliders.forEach(slider => {
+            slider.value = 0;
+            const idx = slider.id.replace('q-slide-', '');
+            const valSpan = document.getElementById(`q-val-${idx}`);
+            if (valSpan) valSpan.innerText = 0;
+        });
+        
+        const voteInputs = document.querySelectorAll('input[id^="v-af-"], input[id^="v-neg-"], input[id^="v-abs-"]');
+        voteInputs.forEach(input => { input.value = 0; });
+		dudaPorBloque = {};
+dataCongreso[camaraActiva].blocks.forEach((_, i) => pintarBotonDuda(i));
+        
+        ejecutarCalculos();
+    }
+
+    function atajoMarcarTodos() {
+        if (vistaActiva === 'detallada') {
+            if (modoActivo !== 'quorum') return;
+            const personasCamara = legisladores.filter(p => p.camara === camaraActiva);
+            personasCamara.forEach(p => setEstadoIndividual(camaraActiva, p.nombre, 'presente'));
+            renderizarVistaRecinto(dataCongreso[camaraActiva]);
+            renderizarVistaDetallada(dataCongreso[camaraActiva]);
+            ejecutarCalculos();
+            return;
+        }
+
+        const sliders = document.querySelectorAll('input[id^="q-slide-"]');
+        sliders.forEach(slider => {
+            slider.value = slider.max;
+            const idx = slider.id.replace('q-slide-', '');
+            const valSpan = document.getElementById(`q-val-${idx}`);
+            if (valSpan) valSpan.innerText = slider.max;
+        });
+        
+        ejecutarCalculos();
+    }
+
+function ajustarQuorum(idx, cambio) {
+    const slider = document.getElementById(`q-slide-${idx}`);
+    if (!slider) return;
+    setQuorumInput(idx, parseInt(slider.value) + cambio);
+}
+
+   const observadorModo = new MutationObserver(() => {
+        const btnMarcar = document.getElementById('btn-marcar-todos');
+        if (btnMarcar) {
+            if (vistaActiva === 'detallada') {
+                btnMarcar.style.display = (modoActivo === 'quorum') ? 'inline-block' : 'none';
+            } else {
+                const esModoVotacion = document.querySelector('input[id^="v-af-"]') !== null;
+                btnMarcar.style.display = esModoVotacion ? 'none' : 'inline-block';
+            }
+        }
+    });
+        const contenedorBloques = document.getElementById('blocksContainer');
+    if (contenedorBloques) {
+        observadorModo.observe(contenedorBloques, { childList: true });
+    }
+    document.getElementById('opcion34presentes').style.display = (camaraActiva === 'diputados') ? 'flex' : 'none';
+    cargarLegisladores();
+	document.getElementById('inputFechaPlaca').value = fechaPlacaISO;
+</script>
+
+</body>
+</html>
