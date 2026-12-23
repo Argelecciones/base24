@@ -3149,12 +3149,12 @@ if (pqVolanta && inputTQ) pqVolanta.innerText = inputTQ.value;
     }
 	
     function calcularMayoria(camara, votos) {
-        const { t_af, t_neg, t_abs } = votos;
+        const { t_af, t_neg, t_abs, t_sv } = votos;
 
         const radioSel = document.querySelector('input[name="tipoMayoria"]:checked');
         const tipoMayoria = radioSel ? radioSel.value : 'simple';
 
-        const presentes = t_af + t_neg + t_abs;
+        const presentes = t_af + t_neg + t_abs + (t_sv || 0);
         const emitidos = t_af + t_neg;
         const totalCamara = camara.total;
 
@@ -3187,7 +3187,7 @@ if (pqVolanta && inputTQ) pqVolanta.innerText = inputTQ.value;
                 break;
         }
 
-        const totalPresentesActual = t_af + t_neg + t_abs;
+        const totalPresentesActual = presentes;
         const hayQuorum = totalPresentesActual >= camara.quorum;
         const alcanzada = hayQuorum && (t_af >= metaVotos);
         const faltan = Math.max(0, metaVotos - t_af);
