@@ -27,8 +27,25 @@ jobs:
       - name: Guardar fotos
         continue-on-error: true
         run: python3 .github/bajar-fotos.py
+      - name: Miniaturas de las fotos
+        continue-on-error: true
+        run: |
+          pip install pillow
+          python3 .github/miniaturas.py
+      - name: Recinto del Senado
+        continue-on-error: true
+        run: |
+          curl -sf --retry 3 https://api.argentinadatos.com/v1/senado/recinto -o data/senado-recinto.tmp
+          python3 - <<'PY'
+          import json, sys
+          d = json.load(open('data/senado-recinto.tmp'))
+          if not isinstance(d, dict) or len(d.get('bancaById', {})) < 60 or len(d.get('asientos', [])) < 60:
+              sys.exit('recinto del Senado: datos inválidos')
+          PY
+          mv data/senado-recinto.tmp data/senado-recinto.json
       - name: Guardar si hubo cambios
         run: |
+          rm -f data/*.tmp
           git config user.name "github-actions"
           git config user.email "actions@github.com"
           git add data
