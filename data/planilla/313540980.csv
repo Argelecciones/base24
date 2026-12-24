@@ -155,10 +155,10 @@ TRA-COR-LEG-PLANTA-2026,CAM-COR-LEG,Planta de personal prevista (presupuesto),46
 TRA-MIS-LEG-PLANTA-2027,CAM-MIS-LEG,Planta de personal prevista (presupuesto),1351,cargos,2027,FTE-037,Verificado en fuente oficial,"Cargos de planta previstos en el presupuesto 2026 de la Legislatura. Es una previsión, no un dato de ejecución. No se tomaron en cuenta legisladores ni autoridades.",Personal
 TRA-MIS-LEG-PLANTAPERM-2027,CAM-MIS-LEG,Planta de personal por tipo (2027): permanente,1059,cargos,2027,FTE-037,Verificado en fuente oficial,,Personal
 TRA-MIS-LEG-PLANTATEMP-2027,CAM-MIS-LEG,Planta de personal por tipo (2027): temporaria,292,cargos,2027,FTE-037,Verificado en fuente oficial,,Personal
-TRA-RN-LEG-PLANTA-2026,CAM-RN-LEG,Planta de personal prevista (presupuesto),1046,cargos,2026,FTE-038,Verificado en fuente oficial,"Cargos de planta previstos en el presupuesto 2027 de la Legislatura. Es una previsión, no un dato de ejecución. No se tomaron en cuenta legisladores ni autoridades.",Personal
-TRA-RN-LEG-PLANTAPERM-2026,CAM-RN-LEG,Planta de personal por tipo (2027): permanente,481,cargos,2026,FTE-038,Verificado en fuente oficial,,Personal
-TRA-RN-LEG-PLANTATEMP-2026,CAM-RN-LEG,Planta de personal por tipo (2027): temporaria,550,cargos,2026,FTE-038,Verificado en fuente oficial,,Personal
-TRA-RN-LEG-PLANTARET-2026,CAM-RN-LEG,Planta de personal por tipo (2027): retenidas,15,cargos,2026,FTE-038,Verificado en fuente oficial,,Personal
+TRA-RN-LEG-PLANTA-2026,CAM-RN-LEG,Planta de personal prevista (presupuesto),1046,cargos,2026,FTE-038,Verificado en fuente oficial,"Cargos de planta previstos en el presupuesto 2026 de la Legislatura. Es una previsión, no un dato de ejecución. No se tomaron en cuenta legisladores ni autoridades.",Personal
+TRA-RN-LEG-PLANTAPERM-2026,CAM-RN-LEG,Planta de personal por tipo (2026): permanente,481,cargos,2026,FTE-038,Verificado en fuente oficial,,Personal
+TRA-RN-LEG-PLANTATEMP-2026,CAM-RN-LEG,Planta de personal por tipo (2026): temporaria,550,cargos,2026,FTE-038,Verificado en fuente oficial,,Personal
+TRA-RN-LEG-PLANTARET-2026,CAM-RN-LEG,Planta de personal por tipo (2026): retenidas,15,cargos,2026,FTE-038,Verificado en fuente oficial,,Personal
 TRA-RN-LEG-PLANTA-2027,CAM-RN-LEG,Planta de personal prevista (presupuesto),1031,cargos,2027,FTE-038,Verificado en fuente oficial,"Cargos de planta previstos en el presupuesto 2027 de la Legislatura. Es una previsión, no un dato de ejecución. No se tomaron en cuenta legisladores ni autoridades.",Personal
 TRA-RN-LEG-PLANTAPERM-2027,CAM-RN-LEG,Planta de personal por tipo (2027): permanente,462,cargos,2027,FTE-038,Verificado en fuente oficial,,Personal
 TRA-RN-LEG-PLANTATEMP-2027,CAM-RN-LEG,Planta de personal por tipo (2027): temporaria,550,cargos,2027,FTE-038,Verificado en fuente oficial,,Personal
