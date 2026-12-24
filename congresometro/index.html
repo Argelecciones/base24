@@ -17,7 +17,7 @@
 
     <!-- Librerías Gratuitas: Captura de pantalla y Tipografía Profesional -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
-    <script src="../arches.js"></script>
+    <script src="../arches.js"></script> <script src="datos-id.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">    
@@ -1901,7 +1901,7 @@ function todosPresentes(idx, max) {
             const r = await fetch(CSV_URL_LEGISLADORES);
             if (!r.ok) throw new Error('No se pudo conectar con el listado');
             const csv = await r.text();
-            legisladores = parseCSVLegisladores(csv);
+            legisladores = parseCSVLegisladores(csv); if (window.enriquecerLegisladores) { try { await window.enriquecerLegisladores(legisladores); } catch (err) { console.warn('Sin datos de identificación:', err); } }
             reconstruirBloques();
         } catch (e) {
             console.error('Error cargando legisladores, se usan los bloques por defecto:', e);
