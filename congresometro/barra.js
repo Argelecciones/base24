@@ -18,7 +18,8 @@
     '#barraHerramientas .tab-btn-sub{font-size:12px;padding:6px 10px}' +
     '#barraHerramientas .btn-shortcut{background:transparent;border:0;box-shadow:none;padding:7px 10px;border-radius:7px;font:700 12px Inter,sans-serif;color:#334155;white-space:nowrap}' +
     '#barraHerramientas .btn-shortcut:hover{background:#f1f5f9}' +
-    '#barraHerramientas #majorityPanel{position:relative;margin:0;padding:0;border:0;background:none;box-shadow:none}' +
+    '#barraHerramientas #majorityPanel{position:relative;margin:0;padding:0;border:0;background:none;box-shadow:none;width:auto;flex:0 0 auto}' +
+    '#barraHerramientas .tab-group-sub{flex:0 0 auto}' +
     '#barraHerramientas #majorityPanelTitle{display:inline-flex!important;align-items:center;gap:6px;padding:7px 10px;border-radius:7px;font:700 12px Inter,sans-serif;color:#334155;text-transform:none;letter-spacing:0;margin:0}' +
     '#barraHerramientas #majorityPanelTitle:hover{background:#f1f5f9}' +
     '#barraHerramientas #majorityPanelBody{position:absolute;top:100%;left:0;z-index:60;margin-top:6px;background:#fff;border:1px solid #cbd5e1;border-radius:10px;box-shadow:0 10px 30px rgba(15,23,42,.18);padding:10px;min-width:280px}' +
