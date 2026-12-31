@@ -32,6 +32,9 @@
     '#menuPlacas .mnp .global-shortcuts-bar:first-child{border-top:0}' +
     '#menuPlacas .mnp .btn-shortcut{border:1px solid #cbd5e1;background:#f8fafc}' +
     '#menuPlacas .mnp .input-nombre-votacion{width:100%;flex:1 1 100%}' +
+     '#menuPlacas .mnp #accionesPlacaBloques .export-label{margin:8px 0 4px}' +
+'#menuPlacas .mnp #accionesPlacaBloques .export-row{display:grid;grid-template-columns:1fr 1fr;gap:6px}' +
+'#menuPlacas .mnp #accionesPlacaBloques .btn-export{font-size:11px;padding:9px 5px}' +
     '#barraDesempate{margin:0 0 12px}' +
     '#barraDesempate .desempate-selector{margin:0;padding:10px 12px;border:1px solid #fdba74;border-top:1px solid #fdba74;background:#fff7ed;border-radius:10px}';
   document.head.appendChild(css);
@@ -88,9 +91,45 @@
     '<svg class="ico"><use href="#i-download"/></svg>Placas ▾</button><div class="mnp" id="mnpPlacas"></div>';
   barra.appendChild(menu);
   const cuerpo = $('mnpPlacas');
+
   ['accionesVistaDetallada', 'accionesRecinto', 'barraDatosPlaca', 'filaTituloQuorum'].forEach(function (id) {
     const el = $(id); if (el) cuerpo.appendChild(el);
   });
+
+  // Opciones de descarga de la Vista por bloques
+  const placaBlock = $('placaWrapperBlock');
+  if (placaBlock) {
+    const accionesBloques = document.createElement('div');
+    accionesBloques.id = 'accionesPlacaBloques';
+    accionesBloques.style.cssText = 'display:none;flex-direction:column;gap:5px;border-top:1px solid #e2e8f0;padding-top:10px;margin-top:8px;';
+
+    const tituloVotacion = $('inputTituloVotacion');
+    if (tituloVotacion) accionesBloques.appendChild(tituloVotacion);
+
+    const etiquetas = placaBlock.querySelectorAll('.export-label');
+    etiquetas.forEach(function (etiqueta) {
+      const fila = etiqueta.nextElementSibling;
+      if (fila && fila.classList.contains('export-row')) {
+        accionesBloques.appendChild(etiqueta);
+        accionesBloques.appendChild(fila);
+      }
+    });
+
+    cuerpo.appendChild(accionesBloques);
+
+    function sincronizarAccionesBloques() {
+      accionesBloques.style.display =
+        placaBlock.style.display === 'none' ? 'none' : 'flex';
+    }
+
+    new MutationObserver(sincronizarAccionesBloques).observe(
+      placaBlock,
+      { attributes: true, attributeFilter: ['style'] }
+    );
+
+    sincronizarAccionesBloques();
+  }
+
   $('btnMenuPlacas').addEventListener('click', function (e) { e.stopPropagation(); menu.classList.toggle('abierto'); });
 
   // el cálculo abre solo el menú de mayoría cuando hay empate; como el desempate ahora está en el banner, se mantiene cerrado
