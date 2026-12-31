@@ -129,6 +129,30 @@
 
     sincronizarAccionesBloques();
   }
+   
+  // Opciones de descarga de Busca quórum
+  const placaQuorum = $('placaQuorumWrapperBlock');
+  if (placaQuorum) {
+    const accionesQuorum = placaQuorum.querySelector('.export-row');
+
+    if (accionesQuorum) {
+      accionesQuorum.id = 'accionesPlacaQuorum';
+      cuerpo.appendChild(accionesQuorum);
+
+      function sincronizarAccionesQuorum() {
+        accionesQuorum.style.display =
+          placaQuorum.style.display === 'none' ? 'none' : 'flex';
+      }
+
+      new MutationObserver(sincronizarAccionesQuorum).observe(
+        placaQuorum,
+        { attributes: true, attributeFilter: ['style'] }
+      );
+
+      sincronizarAccionesQuorum();
+    }
+  }
+
 
   $('btnMenuPlacas').addEventListener('click', function (e) { e.stopPropagation(); menu.classList.toggle('abierto'); });
 
