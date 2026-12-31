@@ -38,6 +38,14 @@
     '#barraDesempate{margin:0 0 12px}' +
     '#barraDesempate .desempate-selector{margin:0;padding:10px 12px;border:1px solid #fdba74;border-top:1px solid #fdba74;background:#fff7ed;border-radius:10px}';
   document.head.appendChild(css);
+     // Evitar que los banners sticky tapen el menú Placas en responsive
+  const cssCapas = document.createElement('style');
+  cssCapas.textContent =
+    '@media(max-width:899px){' +
+    '#menuPlacas.abierto{z-index:110}' +
+    '#menuPlacas.abierto .mnp{z-index:120}' +
+    '}';
+  document.head.appendChild(cssCapas);
 
   const barra = document.createElement('div');
   barra.id = 'barraHerramientas';
