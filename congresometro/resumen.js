@@ -22,13 +22,13 @@
     '#barraResumen .banner-top-row{font-size:15px;font-weight:800}' +
     '#barraResumen .banner-subtext{font-size:12px;color:#cbd5e1;margin-top:2px}' +
     '#barraResumen .quorum-box{flex:2 1 420px;background:none;border:0;padding:0;border-radius:0;position:static}' +
-    '#barraResumen .progress-bg{background:rgba(255,255,255,.2);height:14px}' +
+    '#barraResumen .progress-bg{background:rgba(255,255,255,.2);height:14px}' +     '#barraResumen .progress-wrapper{padding-top:24px;margin-bottom:34px}' +     '#barraResumen .line-marker{top:19px;bottom:-3px;border-left-color:#e2e8f0}' +     '#barraResumen .line-label.two-thirds{top:3px;color:#cbd5e1}' +     '#barraResumen .vote-summary-line .vs-si{background:#10b981;border-color:#059669;color:#fff}' +     '#barraResumen .vote-summary-line .vs-no{background:#ef4444;border-color:#dc2626;color:#fff}' +     '#barraResumen .vote-summary-line .vs-abs{background:#eab308;border-color:#ca8a04;color:#422006}' +     '#barraResumen .vote-summary-line .vs-aus,#barraResumen .vote-summary-line .vs-duda{background:#e2e8f0;border-color:#94a3b8;color:#334155}' +
     '#barraResumen .line-label{color:#cbd5e1}' +
     '#barraResumen #qMax{color:#cbd5e1!important}' +
     '#barraResumen .q-counter{color:#fff;font-size:26px}' +
     '#barraResumen .q-status-bar{margin-top:6px}' +
     '#barraResumen.pegada .banner-subtext,#barraResumen.pegada .line-label{display:none}' +
-    '#barraResumen.pegada .progress-bg{height:8px}' +
+    '#barraResumen.pegada .progress-bg{height:8px}' +     '#barraResumen.pegada .progress-wrapper{padding-top:5px;margin-bottom:6px}' +     '#barraResumen.pegada .line-marker{top:-3px}' +
     '#barraResumen.pegada .q-counter{font-size:20px}' +
     '#barraResumen.pegada .q-status-bar{margin-top:3px}' +
     '@media(max-width:640px){#barraResumen{padding:8px 10px}#barraResumen .banner-top-row{font-size:13px}#barraResumen.pegada .banner-top-row{font-size:12px}}';
