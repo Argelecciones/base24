@@ -358,11 +358,38 @@ header h1{margin:0;font-size:22px;font-weight:900;color:#fff;letter-spacing:-.3p
             overflow: hidden; 
         }
 
-        .placa-header { display: flex; flex-direction: column; gap: 10px; }
-        .placa-volanta { font-size: 22px; text-transform: uppercase; letter-spacing: 0.1em; color: #2563eb; font-weight: 700; }
-        
-        #placa-titulo-principal { font-size: 90px; font-weight: 800; line-height: 1.2; color: #0f172a; border-bottom: 2px dashed #cbd5e1; padding-bottom: 12px; cursor: pointer; margin: 0; }
-        #placa-titulo-principal:focus { outline: none; border-bottom: 2px solid #2563eb; }
+.placa-header {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: #1d3546;
+    padding: 30px;
+    border-radius: 12px;
+}
+
+.placa-volanta {
+    font-size: 18px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #cbd5e1;
+    font-weight: 700;
+}
+
+#placa-titulo-principal {
+    font-size: 76px;
+    font-weight: 800;
+    line-height: 1.15;
+    color: #ffffff;
+    border-bottom: 2px dashed #64748b;
+    padding-bottom: 12px;
+    cursor: pointer;
+    margin: 0;
+}
+
+#placa-titulo-principal:focus {
+    outline: none;
+    border-bottom: 2px solid #ffffff;
+}
 
         #placaBlocksDetail { 
             display: grid; 
