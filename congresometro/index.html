@@ -932,15 +932,53 @@ header h1{margin:0;font-size:22px;font-weight:900;color:#fff;letter-spacing:-.3p
     }
     .placa-nominal-header { display:flex; justify-content:space-between; align-items:flex-start; border-bottom:2px solid #e2e8f0; padding-bottom:20px; margin-bottom:25px; }
 		
-/* Identidad visual de la placa nominal */
+
+/* Encabezado de la placa nominal */
 #placaNominalEntity .placa-nominal-header {
     background: #1d3546;
     border: none;
     border-radius: 12px;
     padding: 28px 32px;
-    margin-bottom: 25px;
-    align-items: center;
+    margin-bottom: 22px;
+    align-items: flex-start;
+    gap: 20px;
 }
+
+#placaNominalEntity .placa-nominal-header > div:first-child {
+    flex: 1;
+    min-width: 0;
+}
+
+#placaNominalEntity .placa-nominal-subtitulo {
+    color: #cbd5e1;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+#placaNominalEntity .placa-nominal-titulo-custom {
+    color: #ffffff;
+    font-size: 32px;
+    font-weight: 800;
+    margin-top: 8px;
+}
+
+#placaNominalEntity #pn-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 18px 0 0 !important;
+}
+
+#placaNominalEntity .placa-nominal-chip {
+    padding: 8px 16px;
+    font-size: 16px;
+    border-radius: 7px;
+}
+
+#placaNominalEntity .placa-nominal-footer-txt {
+    color: #64748b;
+}
+
 
 #placaNominalEntity .placa-nominal-subtitulo {
     color: #cbd5e1;
@@ -1517,15 +1555,16 @@ header h1{margin:0;font-size:22px;font-weight:900;color:#fff;letter-spacing:-.3p
     Hemiciclo basado en la herramienta original del diagrama del Parlamento de Wikipedia (<a href="https://github.com/elexnuk/arches" target="_blank" style="color:#64748b;">Arches en GitHub</a>) · Adaptado por @ArgElecciones.
 </div>
 
-	<div id="placaNominalEntity">
+
+<div id="placaNominalEntity">
     <div class="placa-nominal-header">
         <div>
             <div class="placa-nominal-subtitulo" id="pn-volanta">Cámara — Detalle nominal</div>
+            <div class="placa-nominal-chips" id="pn-chips" style="display:flex; gap:12px; margin-bottom:0;"></div>
         </div>
         <div class="placa-nominal-badge">Sólo para difusión</div>
     </div>
-        <div class="placa-nominal-resumen" id="pn-resumen"></div>
-    <div class="placa-nominal-chips" id="pn-chips" style="display:flex; gap:12px; margin-bottom:20px;"></div>
+    <div class="placa-nominal-resumen" id="pn-resumen"></div>
     <div class="placa-nominal-body" id="placaNominalBody"></div>
     <div class="placa-nominal-footer">
     <img class="placa-nominal-footer-logo" src="../logo.png" alt="Logo">
