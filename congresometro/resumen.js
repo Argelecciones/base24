@@ -28,6 +28,7 @@
     '#barraResumen .q-counter{color:#fff;font-size:26px}' +
     '#barraResumen .q-status-bar{margin-top:6px}' +
     '#barraResumen.pegada .banner-subtext,#barraResumen.pegada .line-label{display:none}' +
+    '#barraResumen.pegada #bLabel,#barraResumen.pegada #bLine{display:none!important}' +
     '#barraResumen.pegada .progress-bg{height:8px}' +     '#barraResumen.pegada .progress-wrapper{padding-top:5px;margin-bottom:6px}' +     '#barraResumen.pegada .line-marker{top:-3px}' +
     '#barraResumen.pegada .q-counter{font-size:20px}' +
     '#barraResumen.pegada .q-status-bar{margin-top:3px}' +
